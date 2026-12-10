@@ -1,0 +1,404 @@
+# LinkyHub.Api.LinksApi
+
+All URIs are relative to *https://linkyhub.net/api/v3*
+
+| Method | HTTP request | Description |
+|--------|--------------|-------------|
+| [**LinksCreate**](LinksApi.md#linkscreate) | **POST** /links | Create a short link to a public URL. The slug is generated unless given. |
+| [**LinksDelete**](LinksApi.md#linksdelete) | **DELETE** /links/{linkId} | Delete a short link. Anyone following it afterwards gets a 404. |
+| [**LinksList**](LinksApi.md#linkslist) | **GET** /links | Short links with click counts, and how many the plan allows. |
+| [**LinksUpdate**](LinksApi.md#linksupdate) | **PATCH** /links/{linkId} | Change where a short link points, its title, or switch it off. |
+
+<a id="linkscreate"></a>
+# **LinksCreate**
+> Object LinksCreate (LinksCreateRequest linksCreateRequest)
+
+Create a short link to a public URL. The slug is generated unless given.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using LinkyHub.Api;
+using LinkyHub.Client;
+using LinkyHub.Model;
+
+namespace Example
+{
+    public class LinksCreateExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://linkyhub.net/api/v3";
+            // Configure Bearer token for authorization: personalKey
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+            // Configure OAuth2 access token for authorization: atlas
+            config.AccessToken = "YOUR_ACCESS_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new LinksApi(httpClient, config, httpClientHandler);
+            var linksCreateRequest = new LinksCreateRequest(); // LinksCreateRequest | 
+
+            try
+            {
+                // Create a short link to a public URL. The slug is generated unless given.
+                Object result = apiInstance.LinksCreate(linksCreateRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling LinksApi.LinksCreate: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the LinksCreateWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Create a short link to a public URL. The slug is generated unless given.
+    ApiResponse<Object> response = apiInstance.LinksCreateWithHttpInfo(linksCreateRequest);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling LinksApi.LinksCreateWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **linksCreateRequest** | [**LinksCreateRequest**](LinksCreateRequest.md) |  |  |
+
+### Return type
+
+**Object**
+
+### Authorization
+
+[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | Done. |  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  |
+| **0** | An error. |  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="linksdelete"></a>
+# **LinksDelete**
+> Object LinksDelete (string linkId)
+
+Delete a short link. Anyone following it afterwards gets a 404.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using LinkyHub.Api;
+using LinkyHub.Client;
+using LinkyHub.Model;
+
+namespace Example
+{
+    public class LinksDeleteExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://linkyhub.net/api/v3";
+            // Configure Bearer token for authorization: personalKey
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+            // Configure OAuth2 access token for authorization: atlas
+            config.AccessToken = "YOUR_ACCESS_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new LinksApi(httpClient, config, httpClientHandler);
+            var linkId = "linkId_example";  // string | 
+
+            try
+            {
+                // Delete a short link. Anyone following it afterwards gets a 404.
+                Object result = apiInstance.LinksDelete(linkId);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling LinksApi.LinksDelete: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the LinksDeleteWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Delete a short link. Anyone following it afterwards gets a 404.
+    ApiResponse<Object> response = apiInstance.LinksDeleteWithHttpInfo(linkId);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling LinksApi.LinksDeleteWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **linkId** | **string** |  |  |
+
+### Return type
+
+**Object**
+
+### Authorization
+
+[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Done. |  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  |
+| **0** | An error. |  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="linkslist"></a>
+# **LinksList**
+> PagesList200Response LinksList ()
+
+Short links with click counts, and how many the plan allows.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using LinkyHub.Api;
+using LinkyHub.Client;
+using LinkyHub.Model;
+
+namespace Example
+{
+    public class LinksListExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://linkyhub.net/api/v3";
+            // Configure Bearer token for authorization: personalKey
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+            // Configure OAuth2 access token for authorization: atlas
+            config.AccessToken = "YOUR_ACCESS_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new LinksApi(httpClient, config, httpClientHandler);
+
+            try
+            {
+                // Short links with click counts, and how many the plan allows.
+                PagesList200Response result = apiInstance.LinksList();
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling LinksApi.LinksList: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the LinksListWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Short links with click counts, and how many the plan allows.
+    ApiResponse<PagesList200Response> response = apiInstance.LinksListWithHttpInfo();
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling LinksApi.LinksListWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+### Return type
+
+[**PagesList200Response**](PagesList200Response.md)
+
+### Authorization
+
+[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Done. |  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  |
+| **0** | An error. |  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="linksupdate"></a>
+# **LinksUpdate**
+> Object LinksUpdate (string linkId, LinksUpdateRequest linksUpdateRequest)
+
+Change where a short link points, its title, or switch it off.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using LinkyHub.Api;
+using LinkyHub.Client;
+using LinkyHub.Model;
+
+namespace Example
+{
+    public class LinksUpdateExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://linkyhub.net/api/v3";
+            // Configure Bearer token for authorization: personalKey
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+            // Configure OAuth2 access token for authorization: atlas
+            config.AccessToken = "YOUR_ACCESS_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new LinksApi(httpClient, config, httpClientHandler);
+            var linkId = "linkId_example";  // string | 
+            var linksUpdateRequest = new LinksUpdateRequest(); // LinksUpdateRequest | 
+
+            try
+            {
+                // Change where a short link points, its title, or switch it off.
+                Object result = apiInstance.LinksUpdate(linkId, linksUpdateRequest);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling LinksApi.LinksUpdate: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the LinksUpdateWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Change where a short link points, its title, or switch it off.
+    ApiResponse<Object> response = apiInstance.LinksUpdateWithHttpInfo(linkId, linksUpdateRequest);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling LinksApi.LinksUpdateWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **linkId** | **string** |  |  |
+| **linksUpdateRequest** | [**LinksUpdateRequest**](LinksUpdateRequest.md) |  |  |
+
+### Return type
+
+**Object**
+
+### Authorization
+
+[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Done. |  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  |
+| **0** | An error. |  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
