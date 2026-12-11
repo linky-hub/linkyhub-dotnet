@@ -1,0 +1,29 @@
+name: regenerate
+on:
+  schedule:
+    - cron: "47 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Regenerate from the latest spec
+        run: bash scripts/regenerate.sh
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: regenerate/openapi
+          commit-message: "Regenerate from the latest OpenAPI spec"
+          title: "Regenerate from the latest OpenAPI spec"
+          body: "The Linky Hub API spec changed. Generated code only; CI runs on this PR."
+          delete-branch: true
