@@ -15,7 +15,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="dealscreate"></a>
 # **DealsCreate**
-> Object DealsCreate (DealsCreateRequest dealsCreateRequest)
+> Object DealsCreate (DealsCreateRequest dealsCreateRequest, string? idempotencyKey = null)
 
 Start tracking a brand deal.
 
@@ -46,11 +46,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new DealsApi(httpClient, config, httpClientHandler);
             var dealsCreateRequest = new DealsCreateRequest(); // DealsCreateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Start tracking a brand deal.
-                Object result = apiInstance.DealsCreate(dealsCreateRequest);
+                Object result = apiInstance.DealsCreate(dealsCreateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -71,7 +72,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Start tracking a brand deal.
-    ApiResponse<Object> response = apiInstance.DealsCreateWithHttpInfo(dealsCreateRequest);
+    ApiResponse<Object> response = apiInstance.DealsCreateWithHttpInfo(dealsCreateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -89,6 +90,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **dealsCreateRequest** | [**DealsCreateRequest**](DealsCreateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -114,7 +116,7 @@ catch (ApiException e)
 
 <a id="dealsdelete"></a>
 # **DealsDelete**
-> Object DealsDelete (string dealId)
+> Object DealsDelete (string dealId, string? idempotencyKey = null)
 
 Delete a deal. An invoice raised from it stays.
 
@@ -145,11 +147,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new DealsApi(httpClient, config, httpClientHandler);
             var dealId = "dealId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Delete a deal. An invoice raised from it stays.
-                Object result = apiInstance.DealsDelete(dealId);
+                Object result = apiInstance.DealsDelete(dealId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -170,7 +173,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete a deal. An invoice raised from it stays.
-    ApiResponse<Object> response = apiInstance.DealsDeleteWithHttpInfo(dealId);
+    ApiResponse<Object> response = apiInstance.DealsDeleteWithHttpInfo(dealId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -188,6 +191,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **dealId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -312,7 +316,7 @@ catch (ApiException e)
 
 <a id="dealsinvoice"></a>
 # **DealsInvoice**
-> Object DealsInvoice (string dealId)
+> Object DealsInvoice (string dealId, string? idempotencyKey = null)
 
 Raise a draft invoice from a deal’s brand, contact, value and deliverables. Once per deal.
 
@@ -343,11 +347,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new DealsApi(httpClient, config, httpClientHandler);
             var dealId = "dealId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Raise a draft invoice from a deal’s brand, contact, value and deliverables. Once per deal.
-                Object result = apiInstance.DealsInvoice(dealId);
+                Object result = apiInstance.DealsInvoice(dealId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -368,7 +373,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Raise a draft invoice from a deal’s brand, contact, value and deliverables. Once per deal.
-    ApiResponse<Object> response = apiInstance.DealsInvoiceWithHttpInfo(dealId);
+    ApiResponse<Object> response = apiInstance.DealsInvoiceWithHttpInfo(dealId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -386,6 +391,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **dealId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -505,7 +511,7 @@ This endpoint does not need any parameter.
 
 <a id="dealsnotescreate"></a>
 # **DealsNotesCreate**
-> Object DealsNotesCreate (string dealId, DealsNotesCreateRequest dealsNotesCreateRequest)
+> Object DealsNotesCreate (string dealId, DealsNotesCreateRequest dealsNotesCreateRequest, string? idempotencyKey = null)
 
 Add a note to a deal.
 
@@ -537,11 +543,12 @@ namespace Example
             var apiInstance = new DealsApi(httpClient, config, httpClientHandler);
             var dealId = "dealId_example";  // string | 
             var dealsNotesCreateRequest = new DealsNotesCreateRequest(); // DealsNotesCreateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Add a note to a deal.
-                Object result = apiInstance.DealsNotesCreate(dealId, dealsNotesCreateRequest);
+                Object result = apiInstance.DealsNotesCreate(dealId, dealsNotesCreateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -562,7 +569,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Add a note to a deal.
-    ApiResponse<Object> response = apiInstance.DealsNotesCreateWithHttpInfo(dealId, dealsNotesCreateRequest);
+    ApiResponse<Object> response = apiInstance.DealsNotesCreateWithHttpInfo(dealId, dealsNotesCreateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -581,6 +588,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **dealId** | **string** |  |  |
 | **dealsNotesCreateRequest** | [**DealsNotesCreateRequest**](DealsNotesCreateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -606,7 +614,7 @@ catch (ApiException e)
 
 <a id="dealsreplace"></a>
 # **DealsReplace**
-> Object DealsReplace (string dealId, DealsReplaceRequest dealsReplaceRequest)
+> Object DealsReplace (string dealId, DealsReplaceRequest dealsReplaceRequest, string? idempotencyKey = null)
 
 Rewrite a deal’s details. Omitted optional fields are cleared; stage is kept unless sent.
 
@@ -638,11 +646,12 @@ namespace Example
             var apiInstance = new DealsApi(httpClient, config, httpClientHandler);
             var dealId = "dealId_example";  // string | 
             var dealsReplaceRequest = new DealsReplaceRequest(); // DealsReplaceRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Rewrite a deal’s details. Omitted optional fields are cleared; stage is kept unless sent.
-                Object result = apiInstance.DealsReplace(dealId, dealsReplaceRequest);
+                Object result = apiInstance.DealsReplace(dealId, dealsReplaceRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -663,7 +672,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Rewrite a deal’s details. Omitted optional fields are cleared; stage is kept unless sent.
-    ApiResponse<Object> response = apiInstance.DealsReplaceWithHttpInfo(dealId, dealsReplaceRequest);
+    ApiResponse<Object> response = apiInstance.DealsReplaceWithHttpInfo(dealId, dealsReplaceRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -682,6 +691,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **dealId** | **string** |  |  |
 | **dealsReplaceRequest** | [**DealsReplaceRequest**](DealsReplaceRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -707,7 +717,7 @@ catch (ApiException e)
 
 <a id="dealsupdate"></a>
 # **DealsUpdate**
-> Object DealsUpdate (string dealId, DealsUpdateRequest dealsUpdateRequest)
+> Object DealsUpdate (string dealId, DealsUpdateRequest dealsUpdateRequest, string? idempotencyKey = null)
 
 Move a deal to another stage.
 
@@ -739,11 +749,12 @@ namespace Example
             var apiInstance = new DealsApi(httpClient, config, httpClientHandler);
             var dealId = "dealId_example";  // string | 
             var dealsUpdateRequest = new DealsUpdateRequest(); // DealsUpdateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Move a deal to another stage.
-                Object result = apiInstance.DealsUpdate(dealId, dealsUpdateRequest);
+                Object result = apiInstance.DealsUpdate(dealId, dealsUpdateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -764,7 +775,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Move a deal to another stage.
-    ApiResponse<Object> response = apiInstance.DealsUpdateWithHttpInfo(dealId, dealsUpdateRequest);
+    ApiResponse<Object> response = apiInstance.DealsUpdateWithHttpInfo(dealId, dealsUpdateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -783,6 +794,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **dealId** | **string** |  |  |
 | **dealsUpdateRequest** | [**DealsUpdateRequest**](DealsUpdateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

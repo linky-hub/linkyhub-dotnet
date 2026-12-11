@@ -9,7 +9,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="aibio"></a>
 # **AiBio**
-> Object AiBio (AiBioRequest aiBioRequest)
+> Object AiBio (AiBioRequest aiBioRequest, string? idempotencyKey = null)
 
 Draft bios, calls to action and improvements. Nothing is saved; apply a bio with profile.update.
 
@@ -40,11 +40,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AiApi(httpClient, config, httpClientHandler);
             var aiBioRequest = new AiBioRequest(); // AiBioRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Draft bios, calls to action and improvements. Nothing is saved; apply a bio with profile.update.
-                Object result = apiInstance.AiBio(aiBioRequest);
+                Object result = apiInstance.AiBio(aiBioRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -65,7 +66,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Draft bios, calls to action and improvements. Nothing is saved; apply a bio with profile.update.
-    ApiResponse<Object> response = apiInstance.AiBioWithHttpInfo(aiBioRequest);
+    ApiResponse<Object> response = apiInstance.AiBioWithHttpInfo(aiBioRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -83,6 +84,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **aiBioRequest** | [**AiBioRequest**](AiBioRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -108,7 +110,7 @@ catch (ApiException e)
 
 <a id="aioptimize"></a>
 # **AiOptimize**
-> Object AiOptimize ()
+> Object AiOptimize (string? idempotencyKey = null)
 
 Review the creator’s page and suggest improvements. Nothing is changed.
 
@@ -138,11 +140,12 @@ namespace Example
             HttpClient httpClient = new HttpClient();
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AiApi(httpClient, config, httpClientHandler);
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Review the creator’s page and suggest improvements. Nothing is changed.
-                Object result = apiInstance.AiOptimize();
+                Object result = apiInstance.AiOptimize(idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -163,7 +166,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Review the creator’s page and suggest improvements. Nothing is changed.
-    ApiResponse<Object> response = apiInstance.AiOptimizeWithHttpInfo();
+    ApiResponse<Object> response = apiInstance.AiOptimizeWithHttpInfo(idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -177,7 +180,11 @@ catch (ApiException e)
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
+
 ### Return type
 
 **Object**

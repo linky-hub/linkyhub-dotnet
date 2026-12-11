@@ -9,7 +9,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="importapply"></a>
 # **ImportApply**
-> Object ImportApply (ImportApplyRequest importApplyRequest)
+> Object ImportApply (ImportApplyRequest importApplyRequest, string? idempotencyKey = null)
 
 Add reviewed links to the page as link blocks; replaceExisting first deletes every link block.
 
@@ -40,11 +40,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new ImportApi(httpClient, config, httpClientHandler);
             var importApplyRequest = new ImportApplyRequest(); // ImportApplyRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Add reviewed links to the page as link blocks; replaceExisting first deletes every link block.
-                Object result = apiInstance.ImportApply(importApplyRequest);
+                Object result = apiInstance.ImportApply(importApplyRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -65,7 +66,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Add reviewed links to the page as link blocks; replaceExisting first deletes every link block.
-    ApiResponse<Object> response = apiInstance.ImportApplyWithHttpInfo(importApplyRequest);
+    ApiResponse<Object> response = apiInstance.ImportApplyWithHttpInfo(importApplyRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -83,6 +84,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **importApplyRequest** | [**ImportApplyRequest**](ImportApplyRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -108,7 +110,7 @@ catch (ApiException e)
 
 <a id="importpreview"></a>
 # **ImportPreview**
-> Object ImportPreview (ImportPreviewRequest importPreviewRequest)
+> Object ImportPreview (ImportPreviewRequest importPreviewRequest, string? idempotencyKey = null)
 
 Read the links off a public Linktree, Beacons or bio.link page. Writes nothing.
 
@@ -139,11 +141,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new ImportApi(httpClient, config, httpClientHandler);
             var importPreviewRequest = new ImportPreviewRequest(); // ImportPreviewRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Read the links off a public Linktree, Beacons or bio.link page. Writes nothing.
-                Object result = apiInstance.ImportPreview(importPreviewRequest);
+                Object result = apiInstance.ImportPreview(importPreviewRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -164,7 +167,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Read the links off a public Linktree, Beacons or bio.link page. Writes nothing.
-    ApiResponse<Object> response = apiInstance.ImportPreviewWithHttpInfo(importPreviewRequest);
+    ApiResponse<Object> response = apiInstance.ImportPreviewWithHttpInfo(importPreviewRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -182,6 +185,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **importPreviewRequest** | [**ImportPreviewRequest**](ImportPreviewRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

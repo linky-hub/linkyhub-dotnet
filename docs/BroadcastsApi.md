@@ -14,7 +14,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="broadcastscancel"></a>
 # **BroadcastsCancel**
-> Object BroadcastsCancel (string broadcastId)
+> Object BroadcastsCancel (string broadcastId, string? idempotencyKey = null)
 
 Stop a broadcast that has not started going out.
 
@@ -45,11 +45,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new BroadcastsApi(httpClient, config, httpClientHandler);
             var broadcastId = "broadcastId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Stop a broadcast that has not started going out.
-                Object result = apiInstance.BroadcastsCancel(broadcastId);
+                Object result = apiInstance.BroadcastsCancel(broadcastId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -70,7 +71,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Stop a broadcast that has not started going out.
-    ApiResponse<Object> response = apiInstance.BroadcastsCancelWithHttpInfo(broadcastId);
+    ApiResponse<Object> response = apiInstance.BroadcastsCancelWithHttpInfo(broadcastId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -88,6 +89,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **broadcastId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -113,7 +115,7 @@ catch (ApiException e)
 
 <a id="broadcastscreate"></a>
 # **BroadcastsCreate**
-> Object BroadcastsCreate (BroadcastsCreateRequest broadcastsCreateRequest)
+> Object BroadcastsCreate (BroadcastsCreateRequest broadcastsCreateRequest, string? idempotencyKey = null)
 
 Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
 
@@ -144,11 +146,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new BroadcastsApi(httpClient, config, httpClientHandler);
             var broadcastsCreateRequest = new BroadcastsCreateRequest(); // BroadcastsCreateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
-                Object result = apiInstance.BroadcastsCreate(broadcastsCreateRequest);
+                Object result = apiInstance.BroadcastsCreate(broadcastsCreateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -169,7 +172,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
-    ApiResponse<Object> response = apiInstance.BroadcastsCreateWithHttpInfo(broadcastsCreateRequest);
+    ApiResponse<Object> response = apiInstance.BroadcastsCreateWithHttpInfo(broadcastsCreateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -187,6 +190,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **broadcastsCreateRequest** | [**BroadcastsCreateRequest**](BroadcastsCreateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -405,7 +409,7 @@ This endpoint does not need any parameter.
 
 <a id="broadcastsschedule"></a>
 # **BroadcastsSchedule**
-> Object BroadcastsSchedule (string broadcastId, BroadcastsScheduleRequest broadcastsScheduleRequest)
+> Object BroadcastsSchedule (string broadcastId, BroadcastsScheduleRequest broadcastsScheduleRequest, string? idempotencyKey = null)
 
 Send a broadcast now, or at a time. It goes to every subscribed address.
 
@@ -437,11 +441,12 @@ namespace Example
             var apiInstance = new BroadcastsApi(httpClient, config, httpClientHandler);
             var broadcastId = "broadcastId_example";  // string | 
             var broadcastsScheduleRequest = new BroadcastsScheduleRequest(); // BroadcastsScheduleRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Send a broadcast now, or at a time. It goes to every subscribed address.
-                Object result = apiInstance.BroadcastsSchedule(broadcastId, broadcastsScheduleRequest);
+                Object result = apiInstance.BroadcastsSchedule(broadcastId, broadcastsScheduleRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -462,7 +467,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Send a broadcast now, or at a time. It goes to every subscribed address.
-    ApiResponse<Object> response = apiInstance.BroadcastsScheduleWithHttpInfo(broadcastId, broadcastsScheduleRequest);
+    ApiResponse<Object> response = apiInstance.BroadcastsScheduleWithHttpInfo(broadcastId, broadcastsScheduleRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -481,6 +486,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **broadcastId** | **string** |  |  |
 | **broadcastsScheduleRequest** | [**BroadcastsScheduleRequest**](BroadcastsScheduleRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -506,7 +512,7 @@ catch (ApiException e)
 
 <a id="broadcaststest"></a>
 # **BroadcastsTest**
-> Object BroadcastsTest (string broadcastId)
+> Object BroadcastsTest (string broadcastId, string? idempotencyKey = null)
 
 Email a broadcast to the creator’s own address only, marked as a test.
 
@@ -537,11 +543,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new BroadcastsApi(httpClient, config, httpClientHandler);
             var broadcastId = "broadcastId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Email a broadcast to the creator’s own address only, marked as a test.
-                Object result = apiInstance.BroadcastsTest(broadcastId);
+                Object result = apiInstance.BroadcastsTest(broadcastId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -562,7 +569,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Email a broadcast to the creator’s own address only, marked as a test.
-    ApiResponse<Object> response = apiInstance.BroadcastsTestWithHttpInfo(broadcastId);
+    ApiResponse<Object> response = apiInstance.BroadcastsTestWithHttpInfo(broadcastId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -580,6 +587,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **broadcastId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -605,7 +613,7 @@ catch (ApiException e)
 
 <a id="broadcastsupdate"></a>
 # **BroadcastsUpdate**
-> Object BroadcastsUpdate (string broadcastId, BroadcastsUpdateRequest broadcastsUpdateRequest)
+> Object BroadcastsUpdate (string broadcastId, BroadcastsUpdateRequest broadcastsUpdateRequest, string? idempotencyKey = null)
 
 Rewrite a draft broadcast. Cancel a scheduled one first, as the dashboard does.
 
@@ -637,11 +645,12 @@ namespace Example
             var apiInstance = new BroadcastsApi(httpClient, config, httpClientHandler);
             var broadcastId = "broadcastId_example";  // string | 
             var broadcastsUpdateRequest = new BroadcastsUpdateRequest(); // BroadcastsUpdateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Rewrite a draft broadcast. Cancel a scheduled one first, as the dashboard does.
-                Object result = apiInstance.BroadcastsUpdate(broadcastId, broadcastsUpdateRequest);
+                Object result = apiInstance.BroadcastsUpdate(broadcastId, broadcastsUpdateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -662,7 +671,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Rewrite a draft broadcast. Cancel a scheduled one first, as the dashboard does.
-    ApiResponse<Object> response = apiInstance.BroadcastsUpdateWithHttpInfo(broadcastId, broadcastsUpdateRequest);
+    ApiResponse<Object> response = apiInstance.BroadcastsUpdateWithHttpInfo(broadcastId, broadcastsUpdateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -681,6 +690,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **broadcastId** | **string** |  |  |
 | **broadcastsUpdateRequest** | [**BroadcastsUpdateRequest**](BroadcastsUpdateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

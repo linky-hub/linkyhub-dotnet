@@ -48,8 +48,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="affiliateId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object AffiliatesMarkPaid(string affiliateId);
+        Object AffiliatesMarkPaid(string affiliateId, string? idempotencyKey = default);
 
         /// <summary>
         /// Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
@@ -59,8 +60,9 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="affiliateId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> AffiliatesMarkPaidWithHttpInfo(string affiliateId);
+        ApiResponse<Object> AffiliatesMarkPaidWithHttpInfo(string affiliateId, string? idempotencyKey = default);
         /// <summary>
         /// The creator’s affiliate programme terms, or null if they have never run one.
         /// </summary>
@@ -82,8 +84,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="affiliatesProgramSetRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object AffiliatesProgramSet(AffiliatesProgramSetRequest affiliatesProgramSetRequest);
+        Object AffiliatesProgramSet(AffiliatesProgramSetRequest affiliatesProgramSetRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
@@ -93,16 +96,18 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="affiliatesProgramSetRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> AffiliatesProgramSetWithHttpInfo(AffiliatesProgramSetRequest affiliatesProgramSetRequest);
+        ApiResponse<Object> AffiliatesProgramSetWithHttpInfo(AffiliatesProgramSetRequest affiliatesProgramSetRequest, string? idempotencyKey = default);
         /// <summary>
         /// Approve, reject or suspend an affiliate.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="affiliateId"></param>
         /// <param name="affiliatesUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object AffiliatesUpdate(string affiliateId, AffiliatesUpdateRequest affiliatesUpdateRequest);
+        Object AffiliatesUpdate(string affiliateId, AffiliatesUpdateRequest affiliatesUpdateRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Approve, reject or suspend an affiliate.
@@ -113,8 +118,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="affiliateId"></param>
         /// <param name="affiliatesUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> AffiliatesUpdateWithHttpInfo(string affiliateId, AffiliatesUpdateRequest affiliatesUpdateRequest);
+        ApiResponse<Object> AffiliatesUpdateWithHttpInfo(string affiliateId, AffiliatesUpdateRequest affiliatesUpdateRequest, string? idempotencyKey = default);
         #endregion Synchronous Operations
     }
 
@@ -153,9 +159,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="affiliateId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> AffiliatesMarkPaidAsync(string affiliateId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> AffiliatesMarkPaidAsync(string affiliateId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
@@ -165,9 +172,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="affiliateId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> AffiliatesMarkPaidWithHttpInfoAsync(string affiliateId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> AffiliatesMarkPaidWithHttpInfoAsync(string affiliateId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// The creator’s affiliate programme terms, or null if they have never run one.
         /// </summary>
@@ -197,9 +205,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="affiliatesProgramSetRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> AffiliatesProgramSetAsync(AffiliatesProgramSetRequest affiliatesProgramSetRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> AffiliatesProgramSetAsync(AffiliatesProgramSetRequest affiliatesProgramSetRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
@@ -209,9 +218,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="affiliatesProgramSetRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> AffiliatesProgramSetWithHttpInfoAsync(AffiliatesProgramSetRequest affiliatesProgramSetRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> AffiliatesProgramSetWithHttpInfoAsync(AffiliatesProgramSetRequest affiliatesProgramSetRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Approve, reject or suspend an affiliate.
         /// </summary>
@@ -221,9 +231,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="affiliateId"></param>
         /// <param name="affiliatesUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> AffiliatesUpdateAsync(string affiliateId, AffiliatesUpdateRequest affiliatesUpdateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> AffiliatesUpdateAsync(string affiliateId, AffiliatesUpdateRequest affiliatesUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Approve, reject or suspend an affiliate.
@@ -234,9 +245,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="affiliateId"></param>
         /// <param name="affiliatesUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> AffiliatesUpdateWithHttpInfoAsync(string affiliateId, AffiliatesUpdateRequest affiliatesUpdateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> AffiliatesUpdateWithHttpInfoAsync(string affiliateId, AffiliatesUpdateRequest affiliatesUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -580,10 +592,11 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="affiliateId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object AffiliatesMarkPaid(string affiliateId)
+        public Object AffiliatesMarkPaid(string affiliateId, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = AffiliatesMarkPaidWithHttpInfo(affiliateId);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = AffiliatesMarkPaidWithHttpInfo(affiliateId, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -592,8 +605,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="affiliateId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> AffiliatesMarkPaidWithHttpInfo(string affiliateId)
+        public LinkyHub.Client.ApiResponse<Object> AffiliatesMarkPaidWithHttpInfo(string affiliateId, string? idempotencyKey = default)
         {
             // verify the required parameter 'affiliateId' is set
             if (affiliateId == null)
@@ -616,6 +630,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("affiliateId", LinkyHub.Client.ClientUtils.ParameterToString(affiliateId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -647,11 +665,12 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="affiliateId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> AffiliatesMarkPaidAsync(string affiliateId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> AffiliatesMarkPaidAsync(string affiliateId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await AffiliatesMarkPaidWithHttpInfoAsync(affiliateId, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await AffiliatesMarkPaidWithHttpInfoAsync(affiliateId, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -660,9 +679,10 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="affiliateId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> AffiliatesMarkPaidWithHttpInfoAsync(string affiliateId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> AffiliatesMarkPaidWithHttpInfoAsync(string affiliateId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'affiliateId' is set
             if (affiliateId == null)
@@ -687,6 +707,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("affiliateId", LinkyHub.Client.ClientUtils.ParameterToString(affiliateId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -844,10 +868,11 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="affiliatesProgramSetRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object AffiliatesProgramSet(AffiliatesProgramSetRequest affiliatesProgramSetRequest)
+        public Object AffiliatesProgramSet(AffiliatesProgramSetRequest affiliatesProgramSetRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = AffiliatesProgramSetWithHttpInfo(affiliatesProgramSetRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = AffiliatesProgramSetWithHttpInfo(affiliatesProgramSetRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -856,8 +881,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="affiliatesProgramSetRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> AffiliatesProgramSetWithHttpInfo(AffiliatesProgramSetRequest affiliatesProgramSetRequest)
+        public LinkyHub.Client.ApiResponse<Object> AffiliatesProgramSetWithHttpInfo(AffiliatesProgramSetRequest affiliatesProgramSetRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'affiliatesProgramSetRequest' is set
             if (affiliatesProgramSetRequest == null)
@@ -880,6 +906,10 @@ namespace LinkyHub.Api
             var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = affiliatesProgramSetRequest;
 
             // authentication (personalKey) required
@@ -912,11 +942,12 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="affiliatesProgramSetRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> AffiliatesProgramSetAsync(AffiliatesProgramSetRequest affiliatesProgramSetRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> AffiliatesProgramSetAsync(AffiliatesProgramSetRequest affiliatesProgramSetRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await AffiliatesProgramSetWithHttpInfoAsync(affiliatesProgramSetRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await AffiliatesProgramSetWithHttpInfoAsync(affiliatesProgramSetRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -925,9 +956,10 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="affiliatesProgramSetRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> AffiliatesProgramSetWithHttpInfoAsync(AffiliatesProgramSetRequest affiliatesProgramSetRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> AffiliatesProgramSetWithHttpInfoAsync(AffiliatesProgramSetRequest affiliatesProgramSetRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'affiliatesProgramSetRequest' is set
             if (affiliatesProgramSetRequest == null)
@@ -952,6 +984,10 @@ namespace LinkyHub.Api
             var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = affiliatesProgramSetRequest;
 
             // authentication (personalKey) required
@@ -986,10 +1022,11 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="affiliateId"></param>
         /// <param name="affiliatesUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object AffiliatesUpdate(string affiliateId, AffiliatesUpdateRequest affiliatesUpdateRequest)
+        public Object AffiliatesUpdate(string affiliateId, AffiliatesUpdateRequest affiliatesUpdateRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = AffiliatesUpdateWithHttpInfo(affiliateId, affiliatesUpdateRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = AffiliatesUpdateWithHttpInfo(affiliateId, affiliatesUpdateRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -999,8 +1036,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="affiliateId"></param>
         /// <param name="affiliatesUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> AffiliatesUpdateWithHttpInfo(string affiliateId, AffiliatesUpdateRequest affiliatesUpdateRequest)
+        public LinkyHub.Client.ApiResponse<Object> AffiliatesUpdateWithHttpInfo(string affiliateId, AffiliatesUpdateRequest affiliatesUpdateRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'affiliateId' is set
             if (affiliateId == null)
@@ -1028,6 +1066,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("affiliateId", LinkyHub.Client.ClientUtils.ParameterToString(affiliateId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = affiliatesUpdateRequest;
 
             // authentication (personalKey) required
@@ -1061,11 +1103,12 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="affiliateId"></param>
         /// <param name="affiliatesUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> AffiliatesUpdateAsync(string affiliateId, AffiliatesUpdateRequest affiliatesUpdateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> AffiliatesUpdateAsync(string affiliateId, AffiliatesUpdateRequest affiliatesUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await AffiliatesUpdateWithHttpInfoAsync(affiliateId, affiliatesUpdateRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await AffiliatesUpdateWithHttpInfoAsync(affiliateId, affiliatesUpdateRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1075,9 +1118,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="affiliateId"></param>
         /// <param name="affiliatesUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> AffiliatesUpdateWithHttpInfoAsync(string affiliateId, AffiliatesUpdateRequest affiliatesUpdateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> AffiliatesUpdateWithHttpInfoAsync(string affiliateId, AffiliatesUpdateRequest affiliatesUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'affiliateId' is set
             if (affiliateId == null)
@@ -1107,6 +1151,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("affiliateId", LinkyHub.Client.ClientUtils.ParameterToString(affiliateId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = affiliatesUpdateRequest;
 
             // authentication (personalKey) required

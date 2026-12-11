@@ -28,11 +28,32 @@ namespace LinkyHub.Api
     {
         #region Synchronous Operations
         /// <summary>
+        /// Connect Printful or Printify with the provider’s API key, then call printOnDemand.sync.
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="printOnDemandConnectRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <returns>Object</returns>
+        Object PrintOnDemandConnect(PrintOnDemandConnectRequest printOnDemandConnectRequest, string? idempotencyKey = default);
+
+        /// <summary>
+        /// Connect Printful or Printify with the provider’s API key, then call printOnDemand.sync.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="printOnDemandConnectRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <returns>ApiResponse of Object</returns>
+        ApiResponse<Object> PrintOnDemandConnectWithHttpInfo(PrintOnDemandConnectRequest printOnDemandConnectRequest, string? idempotencyKey = default);
+        /// <summary>
         /// Disconnect the print provider and delete the products it created.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object PrintOnDemandDisconnect();
+        Object PrintOnDemandDisconnect(string? idempotencyKey = default);
 
         /// <summary>
         /// Disconnect the print provider and delete the products it created.
@@ -41,8 +62,9 @@ namespace LinkyHub.Api
         /// 
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> PrintOnDemandDisconnectWithHttpInfo();
+        ApiResponse<Object> PrintOnDemandDisconnectWithHttpInfo(string? idempotencyKey = default);
         /// <summary>
         /// The connected print provider, if any, and how its last sync went. Never the API key.
         /// </summary>
@@ -63,8 +85,9 @@ namespace LinkyHub.Api
         /// Pull the print provider’s catalogue into products, updating ones already synced.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object PrintOnDemandSync();
+        Object PrintOnDemandSync(string? idempotencyKey = default);
 
         /// <summary>
         /// Pull the print provider’s catalogue into products, updating ones already synced.
@@ -73,8 +96,9 @@ namespace LinkyHub.Api
         /// 
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> PrintOnDemandSyncWithHttpInfo();
+        ApiResponse<Object> PrintOnDemandSyncWithHttpInfo(string? idempotencyKey = default);
         #endregion Synchronous Operations
     }
 
@@ -85,15 +109,41 @@ namespace LinkyHub.Api
     {
         #region Asynchronous Operations
         /// <summary>
+        /// Connect Printful or Printify with the provider’s API key, then call printOnDemand.sync.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="printOnDemandConnectRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Object</returns>
+        System.Threading.Tasks.Task<Object> PrintOnDemandConnectAsync(PrintOnDemandConnectRequest printOnDemandConnectRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Connect Printful or Printify with the provider’s API key, then call printOnDemand.sync.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="printOnDemandConnectRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Object)</returns>
+        System.Threading.Tasks.Task<ApiResponse<Object>> PrintOnDemandConnectWithHttpInfoAsync(PrintOnDemandConnectRequest printOnDemandConnectRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Disconnect the print provider and delete the products it created.
         /// </summary>
         /// <remarks>
         /// 
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> PrintOnDemandDisconnectAsync(System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> PrintOnDemandDisconnectAsync(string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Disconnect the print provider and delete the products it created.
@@ -102,9 +152,10 @@ namespace LinkyHub.Api
         /// 
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> PrintOnDemandDisconnectWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> PrintOnDemandDisconnectWithHttpInfoAsync(string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// The connected print provider, if any, and how its last sync went. Never the API key.
         /// </summary>
@@ -133,9 +184,10 @@ namespace LinkyHub.Api
         /// 
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> PrintOnDemandSyncAsync(System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> PrintOnDemandSyncAsync(string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Pull the print provider’s catalogue into products, updating ones already synced.
@@ -144,9 +196,10 @@ namespace LinkyHub.Api
         /// 
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> PrintOnDemandSyncWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> PrintOnDemandSyncWithHttpInfoAsync(string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -361,13 +414,167 @@ namespace LinkyHub.Api
         }
 
         /// <summary>
+        /// Connect Printful or Printify with the provider’s API key, then call printOnDemand.sync. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="printOnDemandConnectRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <returns>Object</returns>
+        public Object PrintOnDemandConnect(PrintOnDemandConnectRequest printOnDemandConnectRequest, string? idempotencyKey = default)
+        {
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = PrintOnDemandConnectWithHttpInfo(printOnDemandConnectRequest, idempotencyKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Connect Printful or Printify with the provider’s API key, then call printOnDemand.sync. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="printOnDemandConnectRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <returns>ApiResponse of Object</returns>
+        public LinkyHub.Client.ApiResponse<Object> PrintOnDemandConnectWithHttpInfo(PrintOnDemandConnectRequest printOnDemandConnectRequest, string? idempotencyKey = default)
+        {
+            // verify the required parameter 'printOnDemandConnectRequest' is set
+            if (printOnDemandConnectRequest == null)
+                throw new LinkyHub.Client.ApiException(400, "Missing required parameter 'printOnDemandConnectRequest' when calling PrintOnDemandApi->PrintOnDemandConnect");
+
+            LinkyHub.Client.RequestOptions localVarRequestOptions = new LinkyHub.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LinkyHub.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = printOnDemandConnectRequest;
+
+            // authentication (personalKey) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+            // authentication (atlas) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Put<Object>("/print-on-demand", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PrintOnDemandConnect", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Connect Printful or Printify with the provider’s API key, then call printOnDemand.sync. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="printOnDemandConnectRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Object</returns>
+        public async System.Threading.Tasks.Task<Object> PrintOnDemandConnectAsync(PrintOnDemandConnectRequest printOnDemandConnectRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await PrintOnDemandConnectWithHttpInfoAsync(printOnDemandConnectRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Connect Printful or Printify with the provider’s API key, then call printOnDemand.sync. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="printOnDemandConnectRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Object)</returns>
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> PrintOnDemandConnectWithHttpInfoAsync(PrintOnDemandConnectRequest printOnDemandConnectRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'printOnDemandConnectRequest' is set
+            if (printOnDemandConnectRequest == null)
+                throw new LinkyHub.Client.ApiException(400, "Missing required parameter 'printOnDemandConnectRequest' when calling PrintOnDemandApi->PrintOnDemandConnect");
+
+
+            LinkyHub.Client.RequestOptions localVarRequestOptions = new LinkyHub.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LinkyHub.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = printOnDemandConnectRequest;
+
+            // authentication (personalKey) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+            // authentication (atlas) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PutAsync<Object>("/print-on-demand", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PrintOnDemandConnect", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Disconnect the print provider and delete the products it created. 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object PrintOnDemandDisconnect()
+        public Object PrintOnDemandDisconnect(string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = PrintOnDemandDisconnectWithHttpInfo();
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = PrintOnDemandDisconnectWithHttpInfo(idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -375,8 +582,9 @@ namespace LinkyHub.Api
         /// Disconnect the print provider and delete the products it created. 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> PrintOnDemandDisconnectWithHttpInfo()
+        public LinkyHub.Client.ApiResponse<Object> PrintOnDemandDisconnectWithHttpInfo(string? idempotencyKey = default)
         {
             LinkyHub.Client.RequestOptions localVarRequestOptions = new LinkyHub.Client.RequestOptions();
 
@@ -394,6 +602,10 @@ namespace LinkyHub.Api
             var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -424,11 +636,12 @@ namespace LinkyHub.Api
         /// Disconnect the print provider and delete the products it created. 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> PrintOnDemandDisconnectAsync(System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> PrintOnDemandDisconnectAsync(string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await PrintOnDemandDisconnectWithHttpInfoAsync(cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await PrintOnDemandDisconnectWithHttpInfoAsync(idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -436,9 +649,10 @@ namespace LinkyHub.Api
         /// Disconnect the print provider and delete the products it created. 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> PrintOnDemandDisconnectWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> PrintOnDemandDisconnectWithHttpInfoAsync(string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
 
             LinkyHub.Client.RequestOptions localVarRequestOptions = new LinkyHub.Client.RequestOptions();
@@ -458,6 +672,10 @@ namespace LinkyHub.Api
             var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -614,10 +832,11 @@ namespace LinkyHub.Api
         /// Pull the print provider’s catalogue into products, updating ones already synced. 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object PrintOnDemandSync()
+        public Object PrintOnDemandSync(string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = PrintOnDemandSyncWithHttpInfo();
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = PrintOnDemandSyncWithHttpInfo(idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -625,8 +844,9 @@ namespace LinkyHub.Api
         /// Pull the print provider’s catalogue into products, updating ones already synced. 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> PrintOnDemandSyncWithHttpInfo()
+        public LinkyHub.Client.ApiResponse<Object> PrintOnDemandSyncWithHttpInfo(string? idempotencyKey = default)
         {
             LinkyHub.Client.RequestOptions localVarRequestOptions = new LinkyHub.Client.RequestOptions();
 
@@ -644,6 +864,10 @@ namespace LinkyHub.Api
             var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -674,11 +898,12 @@ namespace LinkyHub.Api
         /// Pull the print provider’s catalogue into products, updating ones already synced. 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> PrintOnDemandSyncAsync(System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> PrintOnDemandSyncAsync(string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await PrintOnDemandSyncWithHttpInfoAsync(cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await PrintOnDemandSyncWithHttpInfoAsync(idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -686,9 +911,10 @@ namespace LinkyHub.Api
         /// Pull the print provider’s catalogue into products, updating ones already synced. 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> PrintOnDemandSyncWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> PrintOnDemandSyncWithHttpInfoAsync(string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
 
             LinkyHub.Client.RequestOptions localVarRequestOptions = new LinkyHub.Client.RequestOptions();
@@ -708,6 +934,10 @@ namespace LinkyHub.Api
             var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required

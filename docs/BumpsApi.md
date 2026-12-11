@@ -11,7 +11,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="bumpscreate"></a>
 # **BumpsCreate**
-> Object BumpsCreate (BumpsCreateRequest bumpsCreateRequest)
+> Object BumpsCreate (BumpsCreateRequest bumpsCreateRequest, string? idempotencyKey = null)
 
 Offer one of the creator’s products as a checkout add-on.
 
@@ -42,11 +42,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new BumpsApi(httpClient, config, httpClientHandler);
             var bumpsCreateRequest = new BumpsCreateRequest(); // BumpsCreateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Offer one of the creator’s products as a checkout add-on.
-                Object result = apiInstance.BumpsCreate(bumpsCreateRequest);
+                Object result = apiInstance.BumpsCreate(bumpsCreateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -67,7 +68,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Offer one of the creator’s products as a checkout add-on.
-    ApiResponse<Object> response = apiInstance.BumpsCreateWithHttpInfo(bumpsCreateRequest);
+    ApiResponse<Object> response = apiInstance.BumpsCreateWithHttpInfo(bumpsCreateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -85,6 +86,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **bumpsCreateRequest** | [**BumpsCreateRequest**](BumpsCreateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -110,7 +112,7 @@ catch (ApiException e)
 
 <a id="bumpsdelete"></a>
 # **BumpsDelete**
-> Object BumpsDelete (string bumpId)
+> Object BumpsDelete (string bumpId, string? idempotencyKey = null)
 
 Delete an order bump.
 
@@ -141,11 +143,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new BumpsApi(httpClient, config, httpClientHandler);
             var bumpId = "bumpId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Delete an order bump.
-                Object result = apiInstance.BumpsDelete(bumpId);
+                Object result = apiInstance.BumpsDelete(bumpId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -166,7 +169,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete an order bump.
-    ApiResponse<Object> response = apiInstance.BumpsDeleteWithHttpInfo(bumpId);
+    ApiResponse<Object> response = apiInstance.BumpsDeleteWithHttpInfo(bumpId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -184,6 +187,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **bumpId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -303,7 +307,7 @@ This endpoint does not need any parameter.
 
 <a id="bumpsupdate"></a>
 # **BumpsUpdate**
-> Object BumpsUpdate (string bumpId, DiscountsUpdateRequest discountsUpdateRequest)
+> Object BumpsUpdate (string bumpId, DiscountsUpdateRequest discountsUpdateRequest, string? idempotencyKey = null)
 
 Switch an order bump on or off.
 
@@ -335,11 +339,12 @@ namespace Example
             var apiInstance = new BumpsApi(httpClient, config, httpClientHandler);
             var bumpId = "bumpId_example";  // string | 
             var discountsUpdateRequest = new DiscountsUpdateRequest(); // DiscountsUpdateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Switch an order bump on or off.
-                Object result = apiInstance.BumpsUpdate(bumpId, discountsUpdateRequest);
+                Object result = apiInstance.BumpsUpdate(bumpId, discountsUpdateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -360,7 +365,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Switch an order bump on or off.
-    ApiResponse<Object> response = apiInstance.BumpsUpdateWithHttpInfo(bumpId, discountsUpdateRequest);
+    ApiResponse<Object> response = apiInstance.BumpsUpdateWithHttpInfo(bumpId, discountsUpdateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -379,6 +384,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **bumpId** | **string** |  |  |
 | **discountsUpdateRequest** | [**DiscountsUpdateRequest**](DiscountsUpdateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

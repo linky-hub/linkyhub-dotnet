@@ -8,7 +8,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="inventoryset"></a>
 # **InventorySet**
-> Object InventorySet (string productId, InventorySetRequest inventorySetRequest)
+> Object InventorySet (string productId, InventorySetRequest inventorySetRequest, string? idempotencyKey = null)
 
 Set a product’s stock. 0 marks it sold out; null means unlimited.
 
@@ -40,11 +40,12 @@ namespace Example
             var apiInstance = new InventoryApi(httpClient, config, httpClientHandler);
             var productId = "productId_example";  // string | 
             var inventorySetRequest = new InventorySetRequest(); // InventorySetRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Set a product’s stock. 0 marks it sold out; null means unlimited.
-                Object result = apiInstance.InventorySet(productId, inventorySetRequest);
+                Object result = apiInstance.InventorySet(productId, inventorySetRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -65,7 +66,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Set a product’s stock. 0 marks it sold out; null means unlimited.
-    ApiResponse<Object> response = apiInstance.InventorySetWithHttpInfo(productId, inventorySetRequest);
+    ApiResponse<Object> response = apiInstance.InventorySetWithHttpInfo(productId, inventorySetRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -84,6 +85,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **productId** | **string** |  |  |
 | **inventorySetRequest** | [**InventorySetRequest**](InventorySetRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

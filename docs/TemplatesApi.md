@@ -199,7 +199,7 @@ This endpoint does not need any parameter.
 
 <a id="templatessubmit"></a>
 # **TemplatesSubmit**
-> Object TemplatesSubmit (TemplatesSubmitRequest templatesSubmitRequest)
+> Object TemplatesSubmit (TemplatesSubmitRequest templatesSubmitRequest, string? idempotencyKey = null)
 
 Submit the page’s layout and look to the template gallery. Links and text are stripped first.
 
@@ -230,11 +230,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new TemplatesApi(httpClient, config, httpClientHandler);
             var templatesSubmitRequest = new TemplatesSubmitRequest(); // TemplatesSubmitRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Submit the page’s layout and look to the template gallery. Links and text are stripped first.
-                Object result = apiInstance.TemplatesSubmit(templatesSubmitRequest);
+                Object result = apiInstance.TemplatesSubmit(templatesSubmitRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -255,7 +256,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Submit the page’s layout and look to the template gallery. Links and text are stripped first.
-    ApiResponse<Object> response = apiInstance.TemplatesSubmitWithHttpInfo(templatesSubmitRequest);
+    ApiResponse<Object> response = apiInstance.TemplatesSubmitWithHttpInfo(templatesSubmitRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -273,6 +274,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **templatesSubmitRequest** | [**TemplatesSubmitRequest**](TemplatesSubmitRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -298,7 +300,7 @@ catch (ApiException e)
 
 <a id="templateswithdraw"></a>
 # **TemplatesWithdraw**
-> Object TemplatesWithdraw (string templateId)
+> Object TemplatesWithdraw (string templateId, string? idempotencyKey = null)
 
 Withdraw a submission that is still waiting for review.
 
@@ -329,11 +331,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new TemplatesApi(httpClient, config, httpClientHandler);
             var templateId = "templateId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Withdraw a submission that is still waiting for review.
-                Object result = apiInstance.TemplatesWithdraw(templateId);
+                Object result = apiInstance.TemplatesWithdraw(templateId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -354,7 +357,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Withdraw a submission that is still waiting for review.
-    ApiResponse<Object> response = apiInstance.TemplatesWithdrawWithHttpInfo(templateId);
+    ApiResponse<Object> response = apiInstance.TemplatesWithdrawWithHttpInfo(templateId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -372,6 +375,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **templateId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

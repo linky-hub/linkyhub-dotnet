@@ -119,7 +119,7 @@ catch (ApiException e)
 
 <a id="teamsbrandingupdate"></a>
 # **TeamsBrandingUpdate**
-> Object TeamsBrandingUpdate (string teamId, TeamsBrandingUpdateRequest teamsBrandingUpdateRequest)
+> Object TeamsBrandingUpdate (string teamId, TeamsBrandingUpdateRequest teamsBrandingUpdateRequest, string? idempotencyKey = null)
 
 Set the logo and colours. Colours replace the whole set; anything but #rgb or #rrggbb is dropped.
 
@@ -151,11 +151,12 @@ namespace Example
             var apiInstance = new TeamsApi(httpClient, config, httpClientHandler);
             var teamId = "teamId_example";  // string | 
             var teamsBrandingUpdateRequest = new TeamsBrandingUpdateRequest(); // TeamsBrandingUpdateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Set the logo and colours. Colours replace the whole set; anything but #rgb or #rrggbb is dropped.
-                Object result = apiInstance.TeamsBrandingUpdate(teamId, teamsBrandingUpdateRequest);
+                Object result = apiInstance.TeamsBrandingUpdate(teamId, teamsBrandingUpdateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -176,7 +177,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Set the logo and colours. Colours replace the whole set; anything but #rgb or #rrggbb is dropped.
-    ApiResponse<Object> response = apiInstance.TeamsBrandingUpdateWithHttpInfo(teamId, teamsBrandingUpdateRequest);
+    ApiResponse<Object> response = apiInstance.TeamsBrandingUpdateWithHttpInfo(teamId, teamsBrandingUpdateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -195,6 +196,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **teamId** | **string** |  |  |
 | **teamsBrandingUpdateRequest** | [**TeamsBrandingUpdateRequest**](TeamsBrandingUpdateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -220,7 +222,7 @@ catch (ApiException e)
 
 <a id="teamscreate"></a>
 # **TeamsCreate**
-> Object TeamsCreate (TeamsCreateRequest teamsCreateRequest)
+> Object TeamsCreate (TeamsCreateRequest teamsCreateRequest, string? idempotencyKey = null)
 
 Create a team, owned by the creator (Business).
 
@@ -251,11 +253,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new TeamsApi(httpClient, config, httpClientHandler);
             var teamsCreateRequest = new TeamsCreateRequest(); // TeamsCreateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Create a team, owned by the creator (Business).
-                Object result = apiInstance.TeamsCreate(teamsCreateRequest);
+                Object result = apiInstance.TeamsCreate(teamsCreateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -276,7 +279,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Create a team, owned by the creator (Business).
-    ApiResponse<Object> response = apiInstance.TeamsCreateWithHttpInfo(teamsCreateRequest);
+    ApiResponse<Object> response = apiInstance.TeamsCreateWithHttpInfo(teamsCreateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -294,6 +297,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **teamsCreateRequest** | [**TeamsCreateRequest**](TeamsCreateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -319,7 +323,7 @@ catch (ApiException e)
 
 <a id="teamsdelete"></a>
 # **TeamsDelete**
-> Object TeamsDelete (string teamId)
+> Object TeamsDelete (string teamId, string? idempotencyKey = null)
 
 Delete a team. Its profiles survive, detached from it.
 
@@ -350,11 +354,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new TeamsApi(httpClient, config, httpClientHandler);
             var teamId = "teamId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Delete a team. Its profiles survive, detached from it.
-                Object result = apiInstance.TeamsDelete(teamId);
+                Object result = apiInstance.TeamsDelete(teamId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -375,7 +380,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete a team. Its profiles survive, detached from it.
-    ApiResponse<Object> response = apiInstance.TeamsDeleteWithHttpInfo(teamId);
+    ApiResponse<Object> response = apiInstance.TeamsDeleteWithHttpInfo(teamId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -393,6 +398,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **teamId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -517,7 +523,7 @@ catch (ApiException e)
 
 <a id="teamsinvitescreate"></a>
 # **TeamsInvitesCreate**
-> Object TeamsInvitesCreate (string teamId, TeamsInvitesCreateRequest teamsInvitesCreateRequest)
+> Object TeamsInvitesCreate (string teamId, TeamsInvitesCreateRequest teamsInvitesCreateRequest, string? idempotencyKey = null)
 
 Invite someone to a team.
 
@@ -549,11 +555,12 @@ namespace Example
             var apiInstance = new TeamsApi(httpClient, config, httpClientHandler);
             var teamId = "teamId_example";  // string | 
             var teamsInvitesCreateRequest = new TeamsInvitesCreateRequest(); // TeamsInvitesCreateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Invite someone to a team.
-                Object result = apiInstance.TeamsInvitesCreate(teamId, teamsInvitesCreateRequest);
+                Object result = apiInstance.TeamsInvitesCreate(teamId, teamsInvitesCreateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -574,7 +581,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Invite someone to a team.
-    ApiResponse<Object> response = apiInstance.TeamsInvitesCreateWithHttpInfo(teamId, teamsInvitesCreateRequest);
+    ApiResponse<Object> response = apiInstance.TeamsInvitesCreateWithHttpInfo(teamId, teamsInvitesCreateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -593,6 +600,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **teamId** | **string** |  |  |
 | **teamsInvitesCreateRequest** | [**TeamsInvitesCreateRequest**](TeamsInvitesCreateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -618,7 +626,7 @@ catch (ApiException e)
 
 <a id="teamsinvitesdelete"></a>
 # **TeamsInvitesDelete**
-> Object TeamsInvitesDelete (string teamId, string inviteId)
+> Object TeamsInvitesDelete (string teamId, string inviteId, string? idempotencyKey = null)
 
 Withdraw a pending invite.
 
@@ -650,11 +658,12 @@ namespace Example
             var apiInstance = new TeamsApi(httpClient, config, httpClientHandler);
             var teamId = "teamId_example";  // string | 
             var inviteId = "inviteId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Withdraw a pending invite.
-                Object result = apiInstance.TeamsInvitesDelete(teamId, inviteId);
+                Object result = apiInstance.TeamsInvitesDelete(teamId, inviteId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -675,7 +684,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Withdraw a pending invite.
-    ApiResponse<Object> response = apiInstance.TeamsInvitesDeleteWithHttpInfo(teamId, inviteId);
+    ApiResponse<Object> response = apiInstance.TeamsInvitesDeleteWithHttpInfo(teamId, inviteId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -694,6 +703,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **teamId** | **string** |  |  |
 | **inviteId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -813,7 +823,7 @@ This endpoint does not need any parameter.
 
 <a id="teamsmembersdelete"></a>
 # **TeamsMembersDelete**
-> Object TeamsMembersDelete (string teamId, string memberUserId)
+> Object TeamsMembersDelete (string teamId, string memberUserId, string? idempotencyKey = null)
 
 Remove a member from a team.
 
@@ -845,11 +855,12 @@ namespace Example
             var apiInstance = new TeamsApi(httpClient, config, httpClientHandler);
             var teamId = "teamId_example";  // string | 
             var memberUserId = "memberUserId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Remove a member from a team.
-                Object result = apiInstance.TeamsMembersDelete(teamId, memberUserId);
+                Object result = apiInstance.TeamsMembersDelete(teamId, memberUserId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -870,7 +881,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Remove a member from a team.
-    ApiResponse<Object> response = apiInstance.TeamsMembersDeleteWithHttpInfo(teamId, memberUserId);
+    ApiResponse<Object> response = apiInstance.TeamsMembersDeleteWithHttpInfo(teamId, memberUserId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -889,6 +900,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **teamId** | **string** |  |  |
 | **memberUserId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -914,7 +926,7 @@ catch (ApiException e)
 
 <a id="teamsmembersupdate"></a>
 # **TeamsMembersUpdate**
-> Object TeamsMembersUpdate (string teamId, string memberUserId, TeamsMembersUpdateRequest teamsMembersUpdateRequest)
+> Object TeamsMembersUpdate (string teamId, string memberUserId, TeamsMembersUpdateRequest teamsMembersUpdateRequest, string? idempotencyKey = null)
 
 Change a member’s role.
 
@@ -947,11 +959,12 @@ namespace Example
             var teamId = "teamId_example";  // string | 
             var memberUserId = "memberUserId_example";  // string | 
             var teamsMembersUpdateRequest = new TeamsMembersUpdateRequest(); // TeamsMembersUpdateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Change a member’s role.
-                Object result = apiInstance.TeamsMembersUpdate(teamId, memberUserId, teamsMembersUpdateRequest);
+                Object result = apiInstance.TeamsMembersUpdate(teamId, memberUserId, teamsMembersUpdateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -972,7 +985,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Change a member’s role.
-    ApiResponse<Object> response = apiInstance.TeamsMembersUpdateWithHttpInfo(teamId, memberUserId, teamsMembersUpdateRequest);
+    ApiResponse<Object> response = apiInstance.TeamsMembersUpdateWithHttpInfo(teamId, memberUserId, teamsMembersUpdateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -992,6 +1005,7 @@ catch (ApiException e)
 | **teamId** | **string** |  |  |
 | **memberUserId** | **string** |  |  |
 | **teamsMembersUpdateRequest** | [**TeamsMembersUpdateRequest**](TeamsMembersUpdateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -1017,7 +1031,7 @@ catch (ApiException e)
 
 <a id="teamsprofilescreate"></a>
 # **TeamsProfilesCreate**
-> Object TeamsProfilesCreate (string teamId, TeamsProfilesCreateRequest teamsProfilesCreateRequest)
+> Object TeamsProfilesCreate (string teamId, TeamsProfilesCreateRequest teamsProfilesCreateRequest, string? idempotencyKey = null)
 
 Add a profile to a team, under a new username, as a draft page.
 
@@ -1049,11 +1063,12 @@ namespace Example
             var apiInstance = new TeamsApi(httpClient, config, httpClientHandler);
             var teamId = "teamId_example";  // string | 
             var teamsProfilesCreateRequest = new TeamsProfilesCreateRequest(); // TeamsProfilesCreateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Add a profile to a team, under a new username, as a draft page.
-                Object result = apiInstance.TeamsProfilesCreate(teamId, teamsProfilesCreateRequest);
+                Object result = apiInstance.TeamsProfilesCreate(teamId, teamsProfilesCreateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1074,7 +1089,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Add a profile to a team, under a new username, as a draft page.
-    ApiResponse<Object> response = apiInstance.TeamsProfilesCreateWithHttpInfo(teamId, teamsProfilesCreateRequest);
+    ApiResponse<Object> response = apiInstance.TeamsProfilesCreateWithHttpInfo(teamId, teamsProfilesCreateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -1093,6 +1108,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **teamId** | **string** |  |  |
 | **teamsProfilesCreateRequest** | [**TeamsProfilesCreateRequest**](TeamsProfilesCreateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -1217,7 +1233,7 @@ catch (ApiException e)
 
 <a id="teamsupdate"></a>
 # **TeamsUpdate**
-> Object TeamsUpdate (string teamId, TeamsCreateRequest teamsCreateRequest)
+> Object TeamsUpdate (string teamId, TeamsCreateRequest teamsCreateRequest, string? idempotencyKey = null)
 
 Rename a team.
 
@@ -1249,11 +1265,12 @@ namespace Example
             var apiInstance = new TeamsApi(httpClient, config, httpClientHandler);
             var teamId = "teamId_example";  // string | 
             var teamsCreateRequest = new TeamsCreateRequest(); // TeamsCreateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Rename a team.
-                Object result = apiInstance.TeamsUpdate(teamId, teamsCreateRequest);
+                Object result = apiInstance.TeamsUpdate(teamId, teamsCreateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1274,7 +1291,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Rename a team.
-    ApiResponse<Object> response = apiInstance.TeamsUpdateWithHttpInfo(teamId, teamsCreateRequest);
+    ApiResponse<Object> response = apiInstance.TeamsUpdateWithHttpInfo(teamId, teamsCreateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -1293,6 +1310,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **teamId** | **string** |  |  |
 | **teamsCreateRequest** | [**TeamsCreateRequest**](TeamsCreateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

@@ -32,8 +32,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoicesCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object InvoicesCreate(InvoicesCreateRequest invoicesCreateRequest);
+        Object InvoicesCreate(InvoicesCreateRequest invoicesCreateRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Create a one-line draft invoice.
@@ -43,15 +44,17 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoicesCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> InvoicesCreateWithHttpInfo(InvoicesCreateRequest invoicesCreateRequest);
+        ApiResponse<Object> InvoicesCreateWithHttpInfo(InvoicesCreateRequest invoicesCreateRequest, string? idempotencyKey = default);
         /// <summary>
         /// Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object InvoicesDelete(string invoiceId);
+        Object InvoicesDelete(string invoiceId, string? idempotencyKey = default);
 
         /// <summary>
         /// Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous.
@@ -61,8 +64,9 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> InvoicesDeleteWithHttpInfo(string invoiceId);
+        ApiResponse<Object> InvoicesDeleteWithHttpInfo(string invoiceId, string? idempotencyKey = default);
         /// <summary>
         /// One invoice in full: client, lines, tax, totals and dates.
         /// </summary>
@@ -103,8 +107,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
         /// <param name="invoicesReplaceRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object InvoicesReplace(string invoiceId, InvoicesReplaceRequest invoicesReplaceRequest);
+        Object InvoicesReplace(string invoiceId, InvoicesReplaceRequest invoicesReplaceRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Rewrite a draft or sent invoice: client, lines, tax, notes, due date. Paid and void ones are fixed.
@@ -115,15 +120,17 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
         /// <param name="invoicesReplaceRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> InvoicesReplaceWithHttpInfo(string invoiceId, InvoicesReplaceRequest invoicesReplaceRequest);
+        ApiResponse<Object> InvoicesReplaceWithHttpInfo(string invoiceId, InvoicesReplaceRequest invoicesReplaceRequest, string? idempotencyKey = default);
         /// <summary>
         /// Mark an invoice sent and email the client its link.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object InvoicesSend(string invoiceId);
+        Object InvoicesSend(string invoiceId, string? idempotencyKey = default);
 
         /// <summary>
         /// Mark an invoice sent and email the client its link.
@@ -133,16 +140,18 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> InvoicesSendWithHttpInfo(string invoiceId);
+        ApiResponse<Object> InvoicesSendWithHttpInfo(string invoiceId, string? idempotencyKey = default);
         /// <summary>
         /// Mark an invoice paid or void.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
         /// <param name="invoicesUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object InvoicesUpdate(string invoiceId, InvoicesUpdateRequest invoicesUpdateRequest);
+        Object InvoicesUpdate(string invoiceId, InvoicesUpdateRequest invoicesUpdateRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Mark an invoice paid or void.
@@ -153,8 +162,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
         /// <param name="invoicesUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> InvoicesUpdateWithHttpInfo(string invoiceId, InvoicesUpdateRequest invoicesUpdateRequest);
+        ApiResponse<Object> InvoicesUpdateWithHttpInfo(string invoiceId, InvoicesUpdateRequest invoicesUpdateRequest, string? idempotencyKey = default);
         #endregion Synchronous Operations
     }
 
@@ -172,9 +182,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoicesCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> InvoicesCreateAsync(InvoicesCreateRequest invoicesCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> InvoicesCreateAsync(InvoicesCreateRequest invoicesCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a one-line draft invoice.
@@ -184,9 +195,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoicesCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> InvoicesCreateWithHttpInfoAsync(InvoicesCreateRequest invoicesCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> InvoicesCreateWithHttpInfoAsync(InvoicesCreateRequest invoicesCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous.
         /// </summary>
@@ -195,9 +207,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> InvoicesDeleteAsync(string invoiceId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> InvoicesDeleteAsync(string invoiceId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous.
@@ -207,9 +220,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> InvoicesDeleteWithHttpInfoAsync(string invoiceId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> InvoicesDeleteWithHttpInfoAsync(string invoiceId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// One invoice in full: client, lines, tax, totals and dates.
         /// </summary>
@@ -263,9 +277,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
         /// <param name="invoicesReplaceRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> InvoicesReplaceAsync(string invoiceId, InvoicesReplaceRequest invoicesReplaceRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> InvoicesReplaceAsync(string invoiceId, InvoicesReplaceRequest invoicesReplaceRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Rewrite a draft or sent invoice: client, lines, tax, notes, due date. Paid and void ones are fixed.
@@ -276,9 +291,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
         /// <param name="invoicesReplaceRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> InvoicesReplaceWithHttpInfoAsync(string invoiceId, InvoicesReplaceRequest invoicesReplaceRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> InvoicesReplaceWithHttpInfoAsync(string invoiceId, InvoicesReplaceRequest invoicesReplaceRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Mark an invoice sent and email the client its link.
         /// </summary>
@@ -287,9 +303,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> InvoicesSendAsync(string invoiceId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> InvoicesSendAsync(string invoiceId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Mark an invoice sent and email the client its link.
@@ -299,9 +316,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> InvoicesSendWithHttpInfoAsync(string invoiceId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> InvoicesSendWithHttpInfoAsync(string invoiceId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Mark an invoice paid or void.
         /// </summary>
@@ -311,9 +329,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
         /// <param name="invoicesUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> InvoicesUpdateAsync(string invoiceId, InvoicesUpdateRequest invoicesUpdateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> InvoicesUpdateAsync(string invoiceId, InvoicesUpdateRequest invoicesUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Mark an invoice paid or void.
@@ -324,9 +343,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
         /// <param name="invoicesUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> InvoicesUpdateWithHttpInfoAsync(string invoiceId, InvoicesUpdateRequest invoicesUpdateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> InvoicesUpdateWithHttpInfoAsync(string invoiceId, InvoicesUpdateRequest invoicesUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -545,10 +565,11 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoicesCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object InvoicesCreate(InvoicesCreateRequest invoicesCreateRequest)
+        public Object InvoicesCreate(InvoicesCreateRequest invoicesCreateRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = InvoicesCreateWithHttpInfo(invoicesCreateRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = InvoicesCreateWithHttpInfo(invoicesCreateRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -557,8 +578,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoicesCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> InvoicesCreateWithHttpInfo(InvoicesCreateRequest invoicesCreateRequest)
+        public LinkyHub.Client.ApiResponse<Object> InvoicesCreateWithHttpInfo(InvoicesCreateRequest invoicesCreateRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'invoicesCreateRequest' is set
             if (invoicesCreateRequest == null)
@@ -581,6 +603,10 @@ namespace LinkyHub.Api
             var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = invoicesCreateRequest;
 
             // authentication (personalKey) required
@@ -613,11 +639,12 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoicesCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> InvoicesCreateAsync(InvoicesCreateRequest invoicesCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> InvoicesCreateAsync(InvoicesCreateRequest invoicesCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await InvoicesCreateWithHttpInfoAsync(invoicesCreateRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await InvoicesCreateWithHttpInfoAsync(invoicesCreateRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -626,9 +653,10 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoicesCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> InvoicesCreateWithHttpInfoAsync(InvoicesCreateRequest invoicesCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> InvoicesCreateWithHttpInfoAsync(InvoicesCreateRequest invoicesCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'invoicesCreateRequest' is set
             if (invoicesCreateRequest == null)
@@ -653,6 +681,10 @@ namespace LinkyHub.Api
             var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = invoicesCreateRequest;
 
             // authentication (personalKey) required
@@ -686,10 +718,11 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object InvoicesDelete(string invoiceId)
+        public Object InvoicesDelete(string invoiceId, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = InvoicesDeleteWithHttpInfo(invoiceId);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = InvoicesDeleteWithHttpInfo(invoiceId, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -698,8 +731,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> InvoicesDeleteWithHttpInfo(string invoiceId)
+        public LinkyHub.Client.ApiResponse<Object> InvoicesDeleteWithHttpInfo(string invoiceId, string? idempotencyKey = default)
         {
             // verify the required parameter 'invoiceId' is set
             if (invoiceId == null)
@@ -722,6 +756,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("invoiceId", LinkyHub.Client.ClientUtils.ParameterToString(invoiceId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -753,11 +791,12 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> InvoicesDeleteAsync(string invoiceId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> InvoicesDeleteAsync(string invoiceId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await InvoicesDeleteWithHttpInfoAsync(invoiceId, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await InvoicesDeleteWithHttpInfoAsync(invoiceId, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -766,9 +805,10 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> InvoicesDeleteWithHttpInfoAsync(string invoiceId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> InvoicesDeleteWithHttpInfoAsync(string invoiceId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'invoiceId' is set
             if (invoiceId == null)
@@ -793,6 +833,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("invoiceId", LinkyHub.Client.ClientUtils.ParameterToString(invoiceId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -1090,10 +1134,11 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
         /// <param name="invoicesReplaceRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object InvoicesReplace(string invoiceId, InvoicesReplaceRequest invoicesReplaceRequest)
+        public Object InvoicesReplace(string invoiceId, InvoicesReplaceRequest invoicesReplaceRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = InvoicesReplaceWithHttpInfo(invoiceId, invoicesReplaceRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = InvoicesReplaceWithHttpInfo(invoiceId, invoicesReplaceRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -1103,8 +1148,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
         /// <param name="invoicesReplaceRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> InvoicesReplaceWithHttpInfo(string invoiceId, InvoicesReplaceRequest invoicesReplaceRequest)
+        public LinkyHub.Client.ApiResponse<Object> InvoicesReplaceWithHttpInfo(string invoiceId, InvoicesReplaceRequest invoicesReplaceRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'invoiceId' is set
             if (invoiceId == null)
@@ -1132,6 +1178,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("invoiceId", LinkyHub.Client.ClientUtils.ParameterToString(invoiceId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = invoicesReplaceRequest;
 
             // authentication (personalKey) required
@@ -1165,11 +1215,12 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
         /// <param name="invoicesReplaceRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> InvoicesReplaceAsync(string invoiceId, InvoicesReplaceRequest invoicesReplaceRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> InvoicesReplaceAsync(string invoiceId, InvoicesReplaceRequest invoicesReplaceRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await InvoicesReplaceWithHttpInfoAsync(invoiceId, invoicesReplaceRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await InvoicesReplaceWithHttpInfoAsync(invoiceId, invoicesReplaceRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1179,9 +1230,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
         /// <param name="invoicesReplaceRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> InvoicesReplaceWithHttpInfoAsync(string invoiceId, InvoicesReplaceRequest invoicesReplaceRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> InvoicesReplaceWithHttpInfoAsync(string invoiceId, InvoicesReplaceRequest invoicesReplaceRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'invoiceId' is set
             if (invoiceId == null)
@@ -1211,6 +1263,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("invoiceId", LinkyHub.Client.ClientUtils.ParameterToString(invoiceId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = invoicesReplaceRequest;
 
             // authentication (personalKey) required
@@ -1244,10 +1300,11 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object InvoicesSend(string invoiceId)
+        public Object InvoicesSend(string invoiceId, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = InvoicesSendWithHttpInfo(invoiceId);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = InvoicesSendWithHttpInfo(invoiceId, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -1256,8 +1313,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> InvoicesSendWithHttpInfo(string invoiceId)
+        public LinkyHub.Client.ApiResponse<Object> InvoicesSendWithHttpInfo(string invoiceId, string? idempotencyKey = default)
         {
             // verify the required parameter 'invoiceId' is set
             if (invoiceId == null)
@@ -1280,6 +1338,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("invoiceId", LinkyHub.Client.ClientUtils.ParameterToString(invoiceId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -1311,11 +1373,12 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> InvoicesSendAsync(string invoiceId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> InvoicesSendAsync(string invoiceId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await InvoicesSendWithHttpInfoAsync(invoiceId, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await InvoicesSendWithHttpInfoAsync(invoiceId, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1324,9 +1387,10 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> InvoicesSendWithHttpInfoAsync(string invoiceId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> InvoicesSendWithHttpInfoAsync(string invoiceId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'invoiceId' is set
             if (invoiceId == null)
@@ -1351,6 +1415,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("invoiceId", LinkyHub.Client.ClientUtils.ParameterToString(invoiceId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -1384,10 +1452,11 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
         /// <param name="invoicesUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object InvoicesUpdate(string invoiceId, InvoicesUpdateRequest invoicesUpdateRequest)
+        public Object InvoicesUpdate(string invoiceId, InvoicesUpdateRequest invoicesUpdateRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = InvoicesUpdateWithHttpInfo(invoiceId, invoicesUpdateRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = InvoicesUpdateWithHttpInfo(invoiceId, invoicesUpdateRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -1397,8 +1466,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
         /// <param name="invoicesUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> InvoicesUpdateWithHttpInfo(string invoiceId, InvoicesUpdateRequest invoicesUpdateRequest)
+        public LinkyHub.Client.ApiResponse<Object> InvoicesUpdateWithHttpInfo(string invoiceId, InvoicesUpdateRequest invoicesUpdateRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'invoiceId' is set
             if (invoiceId == null)
@@ -1426,6 +1496,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("invoiceId", LinkyHub.Client.ClientUtils.ParameterToString(invoiceId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = invoicesUpdateRequest;
 
             // authentication (personalKey) required
@@ -1459,11 +1533,12 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
         /// <param name="invoicesUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> InvoicesUpdateAsync(string invoiceId, InvoicesUpdateRequest invoicesUpdateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> InvoicesUpdateAsync(string invoiceId, InvoicesUpdateRequest invoicesUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await InvoicesUpdateWithHttpInfoAsync(invoiceId, invoicesUpdateRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await InvoicesUpdateWithHttpInfoAsync(invoiceId, invoicesUpdateRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1473,9 +1548,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="invoiceId"></param>
         /// <param name="invoicesUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> InvoicesUpdateWithHttpInfoAsync(string invoiceId, InvoicesUpdateRequest invoicesUpdateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> InvoicesUpdateWithHttpInfoAsync(string invoiceId, InvoicesUpdateRequest invoicesUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'invoiceId' is set
             if (invoiceId == null)
@@ -1505,6 +1581,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("invoiceId", LinkyHub.Client.ClientUtils.ParameterToString(invoiceId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = invoicesUpdateRequest;
 
             // authentication (personalKey) required

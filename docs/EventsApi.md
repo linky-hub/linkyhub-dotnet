@@ -15,7 +15,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="eventscancel"></a>
 # **EventsCancel**
-> Object EventsCancel (string eventId)
+> Object EventsCancel (string eventId, string? idempotencyKey = null)
 
 Mark an event cancelled. Use this instead of delete once people have registered.
 
@@ -46,11 +46,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new EventsApi(httpClient, config, httpClientHandler);
             var eventId = "eventId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Mark an event cancelled. Use this instead of delete once people have registered.
-                Object result = apiInstance.EventsCancel(eventId);
+                Object result = apiInstance.EventsCancel(eventId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -71,7 +72,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Mark an event cancelled. Use this instead of delete once people have registered.
-    ApiResponse<Object> response = apiInstance.EventsCancelWithHttpInfo(eventId);
+    ApiResponse<Object> response = apiInstance.EventsCancelWithHttpInfo(eventId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -89,6 +90,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **eventId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -114,7 +116,7 @@ catch (ApiException e)
 
 <a id="eventscreate"></a>
 # **EventsCreate**
-> Object EventsCreate (EventsCreateRequest eventsCreateRequest)
+> Object EventsCreate (EventsCreateRequest eventsCreateRequest, string? idempotencyKey = null)
 
 Create an event. Drafts are private until published.
 
@@ -145,11 +147,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new EventsApi(httpClient, config, httpClientHandler);
             var eventsCreateRequest = new EventsCreateRequest(); // EventsCreateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Create an event. Drafts are private until published.
-                Object result = apiInstance.EventsCreate(eventsCreateRequest);
+                Object result = apiInstance.EventsCreate(eventsCreateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -170,7 +173,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Create an event. Drafts are private until published.
-    ApiResponse<Object> response = apiInstance.EventsCreateWithHttpInfo(eventsCreateRequest);
+    ApiResponse<Object> response = apiInstance.EventsCreateWithHttpInfo(eventsCreateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -188,6 +191,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **eventsCreateRequest** | [**EventsCreateRequest**](EventsCreateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -213,7 +217,7 @@ catch (ApiException e)
 
 <a id="eventsdelete"></a>
 # **EventsDelete**
-> Object EventsDelete (string eventId)
+> Object EventsDelete (string eventId, string? idempotencyKey = null)
 
 Delete an event.
 
@@ -244,11 +248,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new EventsApi(httpClient, config, httpClientHandler);
             var eventId = "eventId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Delete an event.
-                Object result = apiInstance.EventsDelete(eventId);
+                Object result = apiInstance.EventsDelete(eventId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -269,7 +274,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete an event.
-    ApiResponse<Object> response = apiInstance.EventsDeleteWithHttpInfo(eventId);
+    ApiResponse<Object> response = apiInstance.EventsDeleteWithHttpInfo(eventId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -287,6 +292,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **eventId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -604,7 +610,7 @@ catch (ApiException e)
 
 <a id="eventsstatus"></a>
 # **EventsStatus**
-> Object EventsStatus (string eventId, EventsStatusRequest eventsStatusRequest)
+> Object EventsStatus (string eventId, EventsStatusRequest eventsStatusRequest, string? idempotencyKey = null)
 
 Publish, go live, end or cancel an event, without resending its details.
 
@@ -636,11 +642,12 @@ namespace Example
             var apiInstance = new EventsApi(httpClient, config, httpClientHandler);
             var eventId = "eventId_example";  // string | 
             var eventsStatusRequest = new EventsStatusRequest(); // EventsStatusRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Publish, go live, end or cancel an event, without resending its details.
-                Object result = apiInstance.EventsStatus(eventId, eventsStatusRequest);
+                Object result = apiInstance.EventsStatus(eventId, eventsStatusRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -661,7 +668,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Publish, go live, end or cancel an event, without resending its details.
-    ApiResponse<Object> response = apiInstance.EventsStatusWithHttpInfo(eventId, eventsStatusRequest);
+    ApiResponse<Object> response = apiInstance.EventsStatusWithHttpInfo(eventId, eventsStatusRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -680,6 +687,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **eventId** | **string** |  |  |
 | **eventsStatusRequest** | [**EventsStatusRequest**](EventsStatusRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -705,7 +713,7 @@ catch (ApiException e)
 
 <a id="eventsupdate"></a>
 # **EventsUpdate**
-> Object EventsUpdate (string eventId, EventsCreateRequest eventsCreateRequest)
+> Object EventsUpdate (string eventId, EventsCreateRequest eventsCreateRequest, string? idempotencyKey = null)
 
 Replace an event’s details. Registrants see the change immediately.
 
@@ -737,11 +745,12 @@ namespace Example
             var apiInstance = new EventsApi(httpClient, config, httpClientHandler);
             var eventId = "eventId_example";  // string | 
             var eventsCreateRequest = new EventsCreateRequest(); // EventsCreateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Replace an event’s details. Registrants see the change immediately.
-                Object result = apiInstance.EventsUpdate(eventId, eventsCreateRequest);
+                Object result = apiInstance.EventsUpdate(eventId, eventsCreateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -762,7 +771,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Replace an event’s details. Registrants see the change immediately.
-    ApiResponse<Object> response = apiInstance.EventsUpdateWithHttpInfo(eventId, eventsCreateRequest);
+    ApiResponse<Object> response = apiInstance.EventsUpdateWithHttpInfo(eventId, eventsCreateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -781,6 +790,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **eventId** | **string** |  |  |
 | **eventsCreateRequest** | [**EventsCreateRequest**](EventsCreateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

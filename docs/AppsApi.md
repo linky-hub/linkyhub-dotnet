@@ -19,7 +19,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="appscreate"></a>
 # **AppsCreate**
-> Object AppsCreate (AppsCreateRequest appsCreateRequest)
+> Object AppsCreate (AppsCreateRequest appsCreateRequest, string? idempotencyKey = null)
 
 Register an OAuth app owned by this account. It starts in development. The response carries the client secret, once.
 
@@ -48,11 +48,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AppsApi(httpClient, config, httpClientHandler);
             var appsCreateRequest = new AppsCreateRequest(); // AppsCreateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Register an OAuth app owned by this account. It starts in development. The response carries the client secret, once.
-                Object result = apiInstance.AppsCreate(appsCreateRequest);
+                Object result = apiInstance.AppsCreate(appsCreateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -73,7 +74,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Register an OAuth app owned by this account. It starts in development. The response carries the client secret, once.
-    ApiResponse<Object> response = apiInstance.AppsCreateWithHttpInfo(appsCreateRequest);
+    ApiResponse<Object> response = apiInstance.AppsCreateWithHttpInfo(appsCreateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -91,6 +92,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **appsCreateRequest** | [**AppsCreateRequest**](AppsCreateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -116,7 +118,7 @@ catch (ApiException e)
 
 <a id="appsdelete"></a>
 # **AppsDelete**
-> Object AppsDelete (string appId)
+> Object AppsDelete (string appId, string? idempotencyKey = null)
 
 Delete the app. Every token it holds stops working and every creator who connected it is disconnected.
 
@@ -145,11 +147,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AppsApi(httpClient, config, httpClientHandler);
             var appId = "appId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Delete the app. Every token it holds stops working and every creator who connected it is disconnected.
-                Object result = apiInstance.AppsDelete(appId);
+                Object result = apiInstance.AppsDelete(appId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -170,7 +173,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete the app. Every token it holds stops working and every creator who connected it is disconnected.
-    ApiResponse<Object> response = apiInstance.AppsDeleteWithHttpInfo(appId);
+    ApiResponse<Object> response = apiInstance.AppsDeleteWithHttpInfo(appId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -188,6 +191,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **appId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -402,7 +406,7 @@ This endpoint does not need any parameter.
 
 <a id="appsrotatesecret"></a>
 # **AppsRotateSecret**
-> Object AppsRotateSecret (string appId)
+> Object AppsRotateSecret (string appId, string? idempotencyKey = null)
 
 A new client secret, returned once. The old one keeps working for 24 hours.
 
@@ -431,11 +435,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AppsApi(httpClient, config, httpClientHandler);
             var appId = "appId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // A new client secret, returned once. The old one keeps working for 24 hours.
-                Object result = apiInstance.AppsRotateSecret(appId);
+                Object result = apiInstance.AppsRotateSecret(appId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -456,7 +461,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // A new client secret, returned once. The old one keeps working for 24 hours.
-    ApiResponse<Object> response = apiInstance.AppsRotateSecretWithHttpInfo(appId);
+    ApiResponse<Object> response = apiInstance.AppsRotateSecretWithHttpInfo(appId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -474,6 +479,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **appId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -499,7 +505,7 @@ catch (ApiException e)
 
 <a id="appssubmit"></a>
 # **AppsSubmit**
-> Object AppsSubmit (string appId)
+> Object AppsSubmit (string appId, string? idempotencyKey = null)
 
 Ask Linky Hub to review the app. Once approved, any creator can connect it.
 
@@ -528,11 +534,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AppsApi(httpClient, config, httpClientHandler);
             var appId = "appId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Ask Linky Hub to review the app. Once approved, any creator can connect it.
-                Object result = apiInstance.AppsSubmit(appId);
+                Object result = apiInstance.AppsSubmit(appId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -553,7 +560,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Ask Linky Hub to review the app. Once approved, any creator can connect it.
-    ApiResponse<Object> response = apiInstance.AppsSubmitWithHttpInfo(appId);
+    ApiResponse<Object> response = apiInstance.AppsSubmitWithHttpInfo(appId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -571,6 +578,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **appId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -596,7 +604,7 @@ catch (ApiException e)
 
 <a id="appsupdate"></a>
 # **AppsUpdate**
-> Object AppsUpdate (string appId, AppsUpdateRequest appsUpdateRequest)
+> Object AppsUpdate (string appId, AppsUpdateRequest appsUpdateRequest, string? idempotencyKey = null)
 
 Change an app’s listing and registration. Only the fields sent change; redirectUris and scopes replace the lists.
 
@@ -626,11 +634,12 @@ namespace Example
             var apiInstance = new AppsApi(httpClient, config, httpClientHandler);
             var appId = "appId_example";  // string | 
             var appsUpdateRequest = new AppsUpdateRequest(); // AppsUpdateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Change an app’s listing and registration. Only the fields sent change; redirectUris and scopes replace the lists.
-                Object result = apiInstance.AppsUpdate(appId, appsUpdateRequest);
+                Object result = apiInstance.AppsUpdate(appId, appsUpdateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -651,7 +660,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Change an app’s listing and registration. Only the fields sent change; redirectUris and scopes replace the lists.
-    ApiResponse<Object> response = apiInstance.AppsUpdateWithHttpInfo(appId, appsUpdateRequest);
+    ApiResponse<Object> response = apiInstance.AppsUpdateWithHttpInfo(appId, appsUpdateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -670,6 +679,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **appId** | **string** |  |  |
 | **appsUpdateRequest** | [**AppsUpdateRequest**](AppsUpdateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -695,7 +705,7 @@ catch (ApiException e)
 
 <a id="appswebhookdelete"></a>
 # **AppsWebhookDelete**
-> Object AppsWebhookDelete (string appId)
+> Object AppsWebhookDelete (string appId, string? idempotencyKey = null)
 
 Remove the app’s webhook. Deliveries stop.
 
@@ -724,11 +734,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AppsApi(httpClient, config, httpClientHandler);
             var appId = "appId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Remove the app’s webhook. Deliveries stop.
-                Object result = apiInstance.AppsWebhookDelete(appId);
+                Object result = apiInstance.AppsWebhookDelete(appId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -749,7 +760,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Remove the app’s webhook. Deliveries stop.
-    ApiResponse<Object> response = apiInstance.AppsWebhookDeleteWithHttpInfo(appId);
+    ApiResponse<Object> response = apiInstance.AppsWebhookDeleteWithHttpInfo(appId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -767,6 +778,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **appId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -889,7 +901,7 @@ catch (ApiException e)
 
 <a id="appswebhookrotatesecret"></a>
 # **AppsWebhookRotateSecret**
-> Object AppsWebhookRotateSecret (string appId)
+> Object AppsWebhookRotateSecret (string appId, string? idempotencyKey = null)
 
 A new signing secret, returned once. Deliveries are signed with both secrets until previousSecretExpiresAt (24 hours).
 
@@ -918,11 +930,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AppsApi(httpClient, config, httpClientHandler);
             var appId = "appId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // A new signing secret, returned once. Deliveries are signed with both secrets until previousSecretExpiresAt (24 hours).
-                Object result = apiInstance.AppsWebhookRotateSecret(appId);
+                Object result = apiInstance.AppsWebhookRotateSecret(appId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -943,7 +956,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // A new signing secret, returned once. Deliveries are signed with both secrets until previousSecretExpiresAt (24 hours).
-    ApiResponse<Object> response = apiInstance.AppsWebhookRotateSecretWithHttpInfo(appId);
+    ApiResponse<Object> response = apiInstance.AppsWebhookRotateSecretWithHttpInfo(appId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -961,6 +974,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **appId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -986,7 +1000,7 @@ catch (ApiException e)
 
 <a id="appswebhookset"></a>
 # **AppsWebhookSet**
-> Object AppsWebhookSet (string appId, AppsWebhookSetRequest appsWebhookSetRequest)
+> Object AppsWebhookSet (string appId, AppsWebhookSetRequest appsWebhookSetRequest, string? idempotencyKey = null)
 
 Set the app’s one webhook URL and events (https on a public host). The signing secret (whsec_…) is returned only when the webhook is first created; it is null on later calls.
 
@@ -1016,11 +1030,12 @@ namespace Example
             var apiInstance = new AppsApi(httpClient, config, httpClientHandler);
             var appId = "appId_example";  // string | 
             var appsWebhookSetRequest = new AppsWebhookSetRequest(); // AppsWebhookSetRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Set the app’s one webhook URL and events (https on a public host). The signing secret (whsec_…) is returned only when the webhook is first created; it is null on later calls.
-                Object result = apiInstance.AppsWebhookSet(appId, appsWebhookSetRequest);
+                Object result = apiInstance.AppsWebhookSet(appId, appsWebhookSetRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1041,7 +1056,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Set the app’s one webhook URL and events (https on a public host). The signing secret (whsec_…) is returned only when the webhook is first created; it is null on later calls.
-    ApiResponse<Object> response = apiInstance.AppsWebhookSetWithHttpInfo(appId, appsWebhookSetRequest);
+    ApiResponse<Object> response = apiInstance.AppsWebhookSetWithHttpInfo(appId, appsWebhookSetRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -1060,6 +1075,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **appId** | **string** |  |  |
 | **appsWebhookSetRequest** | [**AppsWebhookSetRequest**](AppsWebhookSetRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -1085,7 +1101,7 @@ catch (ApiException e)
 
 <a id="appswebhooktest"></a>
 # **AppsWebhookTest**
-> Object AppsWebhookTest (string appId)
+> Object AppsWebhookTest (string appId, string? idempotencyKey = null)
 
 Send one signed `ping` event to the webhook URL, about your own account. The answer describes the delivery attempt.
 
@@ -1114,11 +1130,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AppsApi(httpClient, config, httpClientHandler);
             var appId = "appId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Send one signed `ping` event to the webhook URL, about your own account. The answer describes the delivery attempt.
-                Object result = apiInstance.AppsWebhookTest(appId);
+                Object result = apiInstance.AppsWebhookTest(appId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1139,7 +1156,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Send one signed `ping` event to the webhook URL, about your own account. The answer describes the delivery attempt.
-    ApiResponse<Object> response = apiInstance.AppsWebhookTestWithHttpInfo(appId);
+    ApiResponse<Object> response = apiInstance.AppsWebhookTestWithHttpInfo(appId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -1157,6 +1174,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **appId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

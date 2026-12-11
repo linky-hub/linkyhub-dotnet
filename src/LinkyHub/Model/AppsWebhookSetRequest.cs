@@ -81,22 +81,28 @@ namespace LinkyHub.Model
             EventRegistration = 7,
 
             /// <summary>
+            /// Enum LinkClicked for value: link.clicked
+            /// </summary>
+            [EnumMember(Value = "link.clicked")]
+            LinkClicked = 8,
+
+            /// <summary>
             /// Enum GrantRevoked for value: grant.revoked
             /// </summary>
             [EnumMember(Value = "grant.revoked")]
-            GrantRevoked = 8,
+            GrantRevoked = 9,
 
             /// <summary>
             /// Enum UserUpdated for value: user.updated
             /// </summary>
             [EnumMember(Value = "user.updated")]
-            UserUpdated = 9,
+            UserUpdated = 10,
 
             /// <summary>
             /// Enum UserDeleted for value: user.deleted
             /// </summary>
             [EnumMember(Value = "user.deleted")]
-            UserDeleted = 10
+            UserDeleted = 11
         }
 
         /// <summary>

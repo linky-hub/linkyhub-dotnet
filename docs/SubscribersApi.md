@@ -10,7 +10,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="subscribersdelete"></a>
 # **SubscribersDelete**
-> Object SubscribersDelete (string subscriberId)
+> Object SubscribersDelete (string subscriberId, string? idempotencyKey = null)
 
 Remove someone from the email list.
 
@@ -41,11 +41,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new SubscribersApi(httpClient, config, httpClientHandler);
             var subscriberId = "subscriberId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Remove someone from the email list.
-                Object result = apiInstance.SubscribersDelete(subscriberId);
+                Object result = apiInstance.SubscribersDelete(subscriberId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -66,7 +67,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Remove someone from the email list.
-    ApiResponse<Object> response = apiInstance.SubscribersDeleteWithHttpInfo(subscriberId);
+    ApiResponse<Object> response = apiInstance.SubscribersDeleteWithHttpInfo(subscriberId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -84,6 +85,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **subscriberId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

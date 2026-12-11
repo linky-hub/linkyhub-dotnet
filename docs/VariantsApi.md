@@ -11,7 +11,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="variantscreate"></a>
 # **VariantsCreate**
-> Object VariantsCreate (string productId, ProductsCreateRequestVariantsInner productsCreateRequestVariantsInner)
+> Object VariantsCreate (string productId, ProductsCreateRequestVariantsInner productsCreateRequestVariantsInner, string? idempotencyKey = null)
 
 Add a size, colour or other option. Buyers must then pick one at checkout.
 
@@ -43,11 +43,12 @@ namespace Example
             var apiInstance = new VariantsApi(httpClient, config, httpClientHandler);
             var productId = "productId_example";  // string | 
             var productsCreateRequestVariantsInner = new ProductsCreateRequestVariantsInner(); // ProductsCreateRequestVariantsInner | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Add a size, colour or other option. Buyers must then pick one at checkout.
-                Object result = apiInstance.VariantsCreate(productId, productsCreateRequestVariantsInner);
+                Object result = apiInstance.VariantsCreate(productId, productsCreateRequestVariantsInner, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -68,7 +69,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Add a size, colour or other option. Buyers must then pick one at checkout.
-    ApiResponse<Object> response = apiInstance.VariantsCreateWithHttpInfo(productId, productsCreateRequestVariantsInner);
+    ApiResponse<Object> response = apiInstance.VariantsCreateWithHttpInfo(productId, productsCreateRequestVariantsInner, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -87,6 +88,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **productId** | **string** |  |  |
 | **productsCreateRequestVariantsInner** | [**ProductsCreateRequestVariantsInner**](ProductsCreateRequestVariantsInner.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -112,7 +114,7 @@ catch (ApiException e)
 
 <a id="variantsdelete"></a>
 # **VariantsDelete**
-> Object VariantsDelete (string variantId)
+> Object VariantsDelete (string variantId, string? idempotencyKey = null)
 
 Delete a variant. Past orders keep their amounts.
 
@@ -143,11 +145,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new VariantsApi(httpClient, config, httpClientHandler);
             var variantId = "variantId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Delete a variant. Past orders keep their amounts.
-                Object result = apiInstance.VariantsDelete(variantId);
+                Object result = apiInstance.VariantsDelete(variantId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -168,7 +171,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete a variant. Past orders keep their amounts.
-    ApiResponse<Object> response = apiInstance.VariantsDeleteWithHttpInfo(variantId);
+    ApiResponse<Object> response = apiInstance.VariantsDeleteWithHttpInfo(variantId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -186,6 +189,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **variantId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -211,7 +215,7 @@ catch (ApiException e)
 
 <a id="variantsinventory"></a>
 # **VariantsInventory**
-> Object VariantsInventory (string variantId, InventorySetRequest inventorySetRequest)
+> Object VariantsInventory (string variantId, InventorySetRequest inventorySetRequest, string? idempotencyKey = null)
 
 Set one variant’s stock; null means untracked.
 
@@ -243,11 +247,12 @@ namespace Example
             var apiInstance = new VariantsApi(httpClient, config, httpClientHandler);
             var variantId = "variantId_example";  // string | 
             var inventorySetRequest = new InventorySetRequest(); // InventorySetRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Set one variant’s stock; null means untracked.
-                Object result = apiInstance.VariantsInventory(variantId, inventorySetRequest);
+                Object result = apiInstance.VariantsInventory(variantId, inventorySetRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -268,7 +273,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Set one variant’s stock; null means untracked.
-    ApiResponse<Object> response = apiInstance.VariantsInventoryWithHttpInfo(variantId, inventorySetRequest);
+    ApiResponse<Object> response = apiInstance.VariantsInventoryWithHttpInfo(variantId, inventorySetRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -287,6 +292,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **variantId** | **string** |  |  |
 | **inventorySetRequest** | [**InventorySetRequest**](InventorySetRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -312,7 +318,7 @@ catch (ApiException e)
 
 <a id="variantsupdate"></a>
 # **VariantsUpdate**
-> Object VariantsUpdate (string variantId, VariantsUpdateRequest variantsUpdateRequest)
+> Object VariantsUpdate (string variantId, VariantsUpdateRequest variantsUpdateRequest, string? idempotencyKey = null)
 
 Change a variant’s name, SKU, price, stock, order or availability.
 
@@ -344,11 +350,12 @@ namespace Example
             var apiInstance = new VariantsApi(httpClient, config, httpClientHandler);
             var variantId = "variantId_example";  // string | 
             var variantsUpdateRequest = new VariantsUpdateRequest(); // VariantsUpdateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Change a variant’s name, SKU, price, stock, order or availability.
-                Object result = apiInstance.VariantsUpdate(variantId, variantsUpdateRequest);
+                Object result = apiInstance.VariantsUpdate(variantId, variantsUpdateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -369,7 +376,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Change a variant’s name, SKU, price, stock, order or availability.
-    ApiResponse<Object> response = apiInstance.VariantsUpdateWithHttpInfo(variantId, variantsUpdateRequest);
+    ApiResponse<Object> response = apiInstance.VariantsUpdateWithHttpInfo(variantId, variantsUpdateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -388,6 +395,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **variantId** | **string** |  |  |
 | **variantsUpdateRequest** | [**VariantsUpdateRequest**](VariantsUpdateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

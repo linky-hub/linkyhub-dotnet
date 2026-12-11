@@ -4,16 +4,16 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
-| [**DomainsCreate**](DomainsApi.md#domainscreate) | **POST** /domains | Connect a custom domain (Pro). Returns the TXT token to publish; then call domains.verify. |
+| [**DomainsCreate**](DomainsApi.md#domainscreate) | **POST** /domains | Connect a custom domain (Pro). Returns the TXT token to publish, and &#x60;connectUrl&#x60; when the domain’s DNS host supports Domain Connect (one click adds both records; else null); then call domains.verify. |
 | [**DomainsDelete**](DomainsApi.md#domainsdelete) | **DELETE** /domains/{domainId} | Disconnect a custom domain. The page stays at its Linky Hub address. |
 | [**DomainsList**](DomainsApi.md#domainslist) | **GET** /domains | Custom domains, their status, and the DNS records each one needs. |
 | [**DomainsVerify**](DomainsApi.md#domainsverify) | **POST** /domains/{domainId}/verify | Check the domain’s TXT and CNAME records and advance its status. |
 
 <a id="domainscreate"></a>
 # **DomainsCreate**
-> Object DomainsCreate (DomainsCreateRequest domainsCreateRequest)
+> Object DomainsCreate (DomainsCreateRequest domainsCreateRequest, string? idempotencyKey = null)
 
-Connect a custom domain (Pro). Returns the TXT token to publish; then call domains.verify.
+Connect a custom domain (Pro). Returns the TXT token to publish, and `connectUrl` when the domain’s DNS host supports Domain Connect (one click adds both records; else null); then call domains.verify.
 
 ### Example
 ```csharp
@@ -42,11 +42,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new DomainsApi(httpClient, config, httpClientHandler);
             var domainsCreateRequest = new DomainsCreateRequest(); // DomainsCreateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
-                // Connect a custom domain (Pro). Returns the TXT token to publish; then call domains.verify.
-                Object result = apiInstance.DomainsCreate(domainsCreateRequest);
+                // Connect a custom domain (Pro). Returns the TXT token to publish, and `connectUrl` when the domain’s DNS host supports Domain Connect (one click adds both records; else null); then call domains.verify.
+                Object result = apiInstance.DomainsCreate(domainsCreateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -66,8 +67,8 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Connect a custom domain (Pro). Returns the TXT token to publish; then call domains.verify.
-    ApiResponse<Object> response = apiInstance.DomainsCreateWithHttpInfo(domainsCreateRequest);
+    // Connect a custom domain (Pro). Returns the TXT token to publish, and `connectUrl` when the domain’s DNS host supports Domain Connect (one click adds both records; else null); then call domains.verify.
+    ApiResponse<Object> response = apiInstance.DomainsCreateWithHttpInfo(domainsCreateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -85,6 +86,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **domainsCreateRequest** | [**DomainsCreateRequest**](DomainsCreateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -110,7 +112,7 @@ catch (ApiException e)
 
 <a id="domainsdelete"></a>
 # **DomainsDelete**
-> Object DomainsDelete (string domainId)
+> Object DomainsDelete (string domainId, string? idempotencyKey = null)
 
 Disconnect a custom domain. The page stays at its Linky Hub address.
 
@@ -141,11 +143,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new DomainsApi(httpClient, config, httpClientHandler);
             var domainId = "domainId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Disconnect a custom domain. The page stays at its Linky Hub address.
-                Object result = apiInstance.DomainsDelete(domainId);
+                Object result = apiInstance.DomainsDelete(domainId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -166,7 +169,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Disconnect a custom domain. The page stays at its Linky Hub address.
-    ApiResponse<Object> response = apiInstance.DomainsDeleteWithHttpInfo(domainId);
+    ApiResponse<Object> response = apiInstance.DomainsDeleteWithHttpInfo(domainId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -184,6 +187,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **domainId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -303,7 +307,7 @@ This endpoint does not need any parameter.
 
 <a id="domainsverify"></a>
 # **DomainsVerify**
-> Object DomainsVerify (string domainId)
+> Object DomainsVerify (string domainId, string? idempotencyKey = null)
 
 Check the domain’s TXT and CNAME records and advance its status.
 
@@ -334,11 +338,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new DomainsApi(httpClient, config, httpClientHandler);
             var domainId = "domainId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Check the domain’s TXT and CNAME records and advance its status.
-                Object result = apiInstance.DomainsVerify(domainId);
+                Object result = apiInstance.DomainsVerify(domainId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -359,7 +364,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Check the domain’s TXT and CNAME records and advance its status.
-    ApiResponse<Object> response = apiInstance.DomainsVerifyWithHttpInfo(domainId);
+    ApiResponse<Object> response = apiInstance.DomainsVerifyWithHttpInfo(domainId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -377,6 +382,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **domainId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

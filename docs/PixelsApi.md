@@ -10,7 +10,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="pixelsdelete"></a>
 # **PixelsDelete**
-> Object PixelsDelete (string provider)
+> Object PixelsDelete (string provider, string? idempotencyKey = null)
 
 Remove a provider’s pixel from the page.
 
@@ -41,11 +41,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new PixelsApi(httpClient, config, httpClientHandler);
             var provider = "META";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Remove a provider’s pixel from the page.
-                Object result = apiInstance.PixelsDelete(provider);
+                Object result = apiInstance.PixelsDelete(provider, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -66,7 +67,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Remove a provider’s pixel from the page.
-    ApiResponse<Object> response = apiInstance.PixelsDeleteWithHttpInfo(provider);
+    ApiResponse<Object> response = apiInstance.PixelsDeleteWithHttpInfo(provider, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -84,6 +85,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **provider** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -203,7 +205,7 @@ This endpoint does not need any parameter.
 
 <a id="pixelsset"></a>
 # **PixelsSet**
-> Object PixelsSet (string provider, PixelsSetRequest pixelsSetRequest)
+> Object PixelsSet (string provider, PixelsSetRequest pixelsSetRequest, string? idempotencyKey = null)
 
 Add or change a provider’s pixel id (paid plans). An empty id removes it.
 
@@ -235,11 +237,12 @@ namespace Example
             var apiInstance = new PixelsApi(httpClient, config, httpClientHandler);
             var provider = "META";  // string | 
             var pixelsSetRequest = new PixelsSetRequest(); // PixelsSetRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Add or change a provider’s pixel id (paid plans). An empty id removes it.
-                Object result = apiInstance.PixelsSet(provider, pixelsSetRequest);
+                Object result = apiInstance.PixelsSet(provider, pixelsSetRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -260,7 +263,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Add or change a provider’s pixel id (paid plans). An empty id removes it.
-    ApiResponse<Object> response = apiInstance.PixelsSetWithHttpInfo(provider, pixelsSetRequest);
+    ApiResponse<Object> response = apiInstance.PixelsSetWithHttpInfo(provider, pixelsSetRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -279,6 +282,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **provider** | **string** |  |  |
 | **pixelsSetRequest** | [**PixelsSetRequest**](PixelsSetRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

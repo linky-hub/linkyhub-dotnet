@@ -106,7 +106,7 @@ This endpoint does not need any parameter.
 
 <a id="affiliatesmarkpaid"></a>
 # **AffiliatesMarkPaid**
-> Object AffiliatesMarkPaid (string affiliateId)
+> Object AffiliatesMarkPaid (string affiliateId, string? idempotencyKey = null)
 
 Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
 
@@ -137,11 +137,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AffiliatesApi(httpClient, config, httpClientHandler);
             var affiliateId = "affiliateId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
-                Object result = apiInstance.AffiliatesMarkPaid(affiliateId);
+                Object result = apiInstance.AffiliatesMarkPaid(affiliateId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -162,7 +163,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
-    ApiResponse<Object> response = apiInstance.AffiliatesMarkPaidWithHttpInfo(affiliateId);
+    ApiResponse<Object> response = apiInstance.AffiliatesMarkPaidWithHttpInfo(affiliateId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -180,6 +181,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **affiliateId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -299,7 +301,7 @@ This endpoint does not need any parameter.
 
 <a id="affiliatesprogramset"></a>
 # **AffiliatesProgramSet**
-> Object AffiliatesProgramSet (AffiliatesProgramSetRequest affiliatesProgramSetRequest)
+> Object AffiliatesProgramSet (AffiliatesProgramSetRequest affiliatesProgramSetRequest, string? idempotencyKey = null)
 
 Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
 
@@ -330,11 +332,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AffiliatesApi(httpClient, config, httpClientHandler);
             var affiliatesProgramSetRequest = new AffiliatesProgramSetRequest(); // AffiliatesProgramSetRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
-                Object result = apiInstance.AffiliatesProgramSet(affiliatesProgramSetRequest);
+                Object result = apiInstance.AffiliatesProgramSet(affiliatesProgramSetRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -355,7 +358,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
-    ApiResponse<Object> response = apiInstance.AffiliatesProgramSetWithHttpInfo(affiliatesProgramSetRequest);
+    ApiResponse<Object> response = apiInstance.AffiliatesProgramSetWithHttpInfo(affiliatesProgramSetRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -373,6 +376,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **affiliatesProgramSetRequest** | [**AffiliatesProgramSetRequest**](AffiliatesProgramSetRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -398,7 +402,7 @@ catch (ApiException e)
 
 <a id="affiliatesupdate"></a>
 # **AffiliatesUpdate**
-> Object AffiliatesUpdate (string affiliateId, AffiliatesUpdateRequest affiliatesUpdateRequest)
+> Object AffiliatesUpdate (string affiliateId, AffiliatesUpdateRequest affiliatesUpdateRequest, string? idempotencyKey = null)
 
 Approve, reject or suspend an affiliate.
 
@@ -430,11 +434,12 @@ namespace Example
             var apiInstance = new AffiliatesApi(httpClient, config, httpClientHandler);
             var affiliateId = "affiliateId_example";  // string | 
             var affiliatesUpdateRequest = new AffiliatesUpdateRequest(); // AffiliatesUpdateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Approve, reject or suspend an affiliate.
-                Object result = apiInstance.AffiliatesUpdate(affiliateId, affiliatesUpdateRequest);
+                Object result = apiInstance.AffiliatesUpdate(affiliateId, affiliatesUpdateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -455,7 +460,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Approve, reject or suspend an affiliate.
-    ApiResponse<Object> response = apiInstance.AffiliatesUpdateWithHttpInfo(affiliateId, affiliatesUpdateRequest);
+    ApiResponse<Object> response = apiInstance.AffiliatesUpdateWithHttpInfo(affiliateId, affiliatesUpdateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -474,6 +479,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **affiliateId** | **string** |  |  |
 | **affiliatesUpdateRequest** | [**AffiliatesUpdateRequest**](AffiliatesUpdateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

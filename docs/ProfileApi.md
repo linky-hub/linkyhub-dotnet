@@ -15,7 +15,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="profileavatardelete"></a>
 # **ProfileAvatarDelete**
-> Object ProfileAvatarDelete ()
+> Object ProfileAvatarDelete (string? idempotencyKey = null)
 
 Remove the avatar.
 
@@ -45,11 +45,12 @@ namespace Example
             HttpClient httpClient = new HttpClient();
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new ProfileApi(httpClient, config, httpClientHandler);
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Remove the avatar.
-                Object result = apiInstance.ProfileAvatarDelete();
+                Object result = apiInstance.ProfileAvatarDelete(idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -70,7 +71,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Remove the avatar.
-    ApiResponse<Object> response = apiInstance.ProfileAvatarDeleteWithHttpInfo();
+    ApiResponse<Object> response = apiInstance.ProfileAvatarDeleteWithHttpInfo(idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -84,7 +85,11 @@ catch (ApiException e)
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
+
 ### Return type
 
 **Object**
@@ -109,7 +114,7 @@ This endpoint does not need any parameter.
 
 <a id="profileavatarupload"></a>
 # **ProfileAvatarUpload**
-> Object ProfileAvatarUpload (string file)
+> Object ProfileAvatarUpload (string file, string? idempotencyKey = null)
 
 Replace the avatar (multipart, part \"file\").
 
@@ -140,11 +145,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new ProfileApi(httpClient, config, httpClientHandler);
             var file = "file_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Replace the avatar (multipart, part \"file\").
-                Object result = apiInstance.ProfileAvatarUpload(file);
+                Object result = apiInstance.ProfileAvatarUpload(file, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -165,7 +171,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Replace the avatar (multipart, part \"file\").
-    ApiResponse<Object> response = apiInstance.ProfileAvatarUploadWithHttpInfo(file);
+    ApiResponse<Object> response = apiInstance.ProfileAvatarUploadWithHttpInfo(file, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -183,6 +189,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **file** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -396,7 +403,7 @@ This endpoint does not need any parameter.
 
 <a id="profilesettingsupdate"></a>
 # **ProfileSettingsUpdate**
-> Object ProfileSettingsUpdate (ProfileSettingsUpdateRequest profileSettingsUpdateRequest)
+> Object ProfileSettingsUpdate (ProfileSettingsUpdateRequest profileSettingsUpdateRequest, string? idempotencyKey = null)
 
 Change the timezone or language. Name, bio and social links are PATCH /me.
 
@@ -427,11 +434,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new ProfileApi(httpClient, config, httpClientHandler);
             var profileSettingsUpdateRequest = new ProfileSettingsUpdateRequest(); // ProfileSettingsUpdateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Change the timezone or language. Name, bio and social links are PATCH /me.
-                Object result = apiInstance.ProfileSettingsUpdate(profileSettingsUpdateRequest);
+                Object result = apiInstance.ProfileSettingsUpdate(profileSettingsUpdateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -452,7 +460,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Change the timezone or language. Name, bio and social links are PATCH /me.
-    ApiResponse<Object> response = apiInstance.ProfileSettingsUpdateWithHttpInfo(profileSettingsUpdateRequest);
+    ApiResponse<Object> response = apiInstance.ProfileSettingsUpdateWithHttpInfo(profileSettingsUpdateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -470,6 +478,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **profileSettingsUpdateRequest** | [**ProfileSettingsUpdateRequest**](ProfileSettingsUpdateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -495,7 +504,7 @@ catch (ApiException e)
 
 <a id="profileupdate"></a>
 # **ProfileUpdate**
-> Object ProfileUpdate (ProfileUpdateRequest profileUpdateRequest)
+> Object ProfileUpdate (ProfileUpdateRequest profileUpdateRequest, string? idempotencyKey = null)
 
 Change the display name, bio or social links. Social links replace the whole set.
 
@@ -526,11 +535,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new ProfileApi(httpClient, config, httpClientHandler);
             var profileUpdateRequest = new ProfileUpdateRequest(); // ProfileUpdateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Change the display name, bio or social links. Social links replace the whole set.
-                Object result = apiInstance.ProfileUpdate(profileUpdateRequest);
+                Object result = apiInstance.ProfileUpdate(profileUpdateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -551,7 +561,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Change the display name, bio or social links. Social links replace the whole set.
-    ApiResponse<Object> response = apiInstance.ProfileUpdateWithHttpInfo(profileUpdateRequest);
+    ApiResponse<Object> response = apiInstance.ProfileUpdateWithHttpInfo(profileUpdateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -569,6 +579,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **profileUpdateRequest** | [**ProfileUpdateRequest**](ProfileUpdateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -693,7 +704,7 @@ catch (ApiException e)
 
 <a id="profileusernameupdate"></a>
 # **ProfileUsernameUpdate**
-> Object ProfileUsernameUpdate (ProfileUsernameUpdateRequest profileUsernameUpdateRequest)
+> Object ProfileUsernameUpdate (ProfileUsernameUpdateRequest profileUsernameUpdateRequest, string? idempotencyKey = null)
 
 Change the username. The page moves to the new address and old links to it stop working.
 
@@ -724,11 +735,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new ProfileApi(httpClient, config, httpClientHandler);
             var profileUsernameUpdateRequest = new ProfileUsernameUpdateRequest(); // ProfileUsernameUpdateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Change the username. The page moves to the new address and old links to it stop working.
-                Object result = apiInstance.ProfileUsernameUpdate(profileUsernameUpdateRequest);
+                Object result = apiInstance.ProfileUsernameUpdate(profileUsernameUpdateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -749,7 +761,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Change the username. The page moves to the new address and old links to it stop working.
-    ApiResponse<Object> response = apiInstance.ProfileUsernameUpdateWithHttpInfo(profileUsernameUpdateRequest);
+    ApiResponse<Object> response = apiInstance.ProfileUsernameUpdateWithHttpInfo(profileUsernameUpdateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -767,6 +779,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **profileUsernameUpdateRequest** | [**ProfileUsernameUpdateRequest**](ProfileUsernameUpdateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

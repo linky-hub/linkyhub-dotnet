@@ -32,8 +32,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object BroadcastsCancel(string broadcastId);
+        Object BroadcastsCancel(string broadcastId, string? idempotencyKey = default);
 
         /// <summary>
         /// Stop a broadcast that has not started going out.
@@ -43,15 +44,17 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> BroadcastsCancelWithHttpInfo(string broadcastId);
+        ApiResponse<Object> BroadcastsCancelWithHttpInfo(string broadcastId, string? idempotencyKey = default);
         /// <summary>
         /// Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object BroadcastsCreate(BroadcastsCreateRequest broadcastsCreateRequest);
+        Object BroadcastsCreate(BroadcastsCreateRequest broadcastsCreateRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
@@ -61,8 +64,9 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> BroadcastsCreateWithHttpInfo(BroadcastsCreateRequest broadcastsCreateRequest);
+        ApiResponse<Object> BroadcastsCreateWithHttpInfo(BroadcastsCreateRequest broadcastsCreateRequest, string? idempotencyKey = default);
         /// <summary>
         /// One email broadcast with its message and delivery counts.
         /// </summary>
@@ -103,8 +107,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
         /// <param name="broadcastsScheduleRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object BroadcastsSchedule(string broadcastId, BroadcastsScheduleRequest broadcastsScheduleRequest);
+        Object BroadcastsSchedule(string broadcastId, BroadcastsScheduleRequest broadcastsScheduleRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Send a broadcast now, or at a time. It goes to every subscribed address.
@@ -115,15 +120,17 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
         /// <param name="broadcastsScheduleRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> BroadcastsScheduleWithHttpInfo(string broadcastId, BroadcastsScheduleRequest broadcastsScheduleRequest);
+        ApiResponse<Object> BroadcastsScheduleWithHttpInfo(string broadcastId, BroadcastsScheduleRequest broadcastsScheduleRequest, string? idempotencyKey = default);
         /// <summary>
         /// Email a broadcast to the creator’s own address only, marked as a test.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object BroadcastsTest(string broadcastId);
+        Object BroadcastsTest(string broadcastId, string? idempotencyKey = default);
 
         /// <summary>
         /// Email a broadcast to the creator’s own address only, marked as a test.
@@ -133,16 +140,18 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> BroadcastsTestWithHttpInfo(string broadcastId);
+        ApiResponse<Object> BroadcastsTestWithHttpInfo(string broadcastId, string? idempotencyKey = default);
         /// <summary>
         /// Rewrite a draft broadcast. Cancel a scheduled one first, as the dashboard does.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
         /// <param name="broadcastsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object BroadcastsUpdate(string broadcastId, BroadcastsUpdateRequest broadcastsUpdateRequest);
+        Object BroadcastsUpdate(string broadcastId, BroadcastsUpdateRequest broadcastsUpdateRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Rewrite a draft broadcast. Cancel a scheduled one first, as the dashboard does.
@@ -153,8 +162,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
         /// <param name="broadcastsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> BroadcastsUpdateWithHttpInfo(string broadcastId, BroadcastsUpdateRequest broadcastsUpdateRequest);
+        ApiResponse<Object> BroadcastsUpdateWithHttpInfo(string broadcastId, BroadcastsUpdateRequest broadcastsUpdateRequest, string? idempotencyKey = default);
         #endregion Synchronous Operations
     }
 
@@ -172,9 +182,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> BroadcastsCancelAsync(string broadcastId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> BroadcastsCancelAsync(string broadcastId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Stop a broadcast that has not started going out.
@@ -184,9 +195,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> BroadcastsCancelWithHttpInfoAsync(string broadcastId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> BroadcastsCancelWithHttpInfoAsync(string broadcastId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
         /// </summary>
@@ -195,9 +207,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> BroadcastsCreateAsync(BroadcastsCreateRequest broadcastsCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> BroadcastsCreateAsync(BroadcastsCreateRequest broadcastsCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
@@ -207,9 +220,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> BroadcastsCreateWithHttpInfoAsync(BroadcastsCreateRequest broadcastsCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> BroadcastsCreateWithHttpInfoAsync(BroadcastsCreateRequest broadcastsCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// One email broadcast with its message and delivery counts.
         /// </summary>
@@ -263,9 +277,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
         /// <param name="broadcastsScheduleRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> BroadcastsScheduleAsync(string broadcastId, BroadcastsScheduleRequest broadcastsScheduleRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> BroadcastsScheduleAsync(string broadcastId, BroadcastsScheduleRequest broadcastsScheduleRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Send a broadcast now, or at a time. It goes to every subscribed address.
@@ -276,9 +291,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
         /// <param name="broadcastsScheduleRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> BroadcastsScheduleWithHttpInfoAsync(string broadcastId, BroadcastsScheduleRequest broadcastsScheduleRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> BroadcastsScheduleWithHttpInfoAsync(string broadcastId, BroadcastsScheduleRequest broadcastsScheduleRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Email a broadcast to the creator’s own address only, marked as a test.
         /// </summary>
@@ -287,9 +303,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> BroadcastsTestAsync(string broadcastId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> BroadcastsTestAsync(string broadcastId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Email a broadcast to the creator’s own address only, marked as a test.
@@ -299,9 +316,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> BroadcastsTestWithHttpInfoAsync(string broadcastId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> BroadcastsTestWithHttpInfoAsync(string broadcastId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Rewrite a draft broadcast. Cancel a scheduled one first, as the dashboard does.
         /// </summary>
@@ -311,9 +329,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
         /// <param name="broadcastsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> BroadcastsUpdateAsync(string broadcastId, BroadcastsUpdateRequest broadcastsUpdateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> BroadcastsUpdateAsync(string broadcastId, BroadcastsUpdateRequest broadcastsUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Rewrite a draft broadcast. Cancel a scheduled one first, as the dashboard does.
@@ -324,9 +343,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
         /// <param name="broadcastsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> BroadcastsUpdateWithHttpInfoAsync(string broadcastId, BroadcastsUpdateRequest broadcastsUpdateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> BroadcastsUpdateWithHttpInfoAsync(string broadcastId, BroadcastsUpdateRequest broadcastsUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -545,10 +565,11 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object BroadcastsCancel(string broadcastId)
+        public Object BroadcastsCancel(string broadcastId, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = BroadcastsCancelWithHttpInfo(broadcastId);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = BroadcastsCancelWithHttpInfo(broadcastId, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -557,8 +578,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> BroadcastsCancelWithHttpInfo(string broadcastId)
+        public LinkyHub.Client.ApiResponse<Object> BroadcastsCancelWithHttpInfo(string broadcastId, string? idempotencyKey = default)
         {
             // verify the required parameter 'broadcastId' is set
             if (broadcastId == null)
@@ -581,6 +603,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("broadcastId", LinkyHub.Client.ClientUtils.ParameterToString(broadcastId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -612,11 +638,12 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> BroadcastsCancelAsync(string broadcastId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> BroadcastsCancelAsync(string broadcastId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BroadcastsCancelWithHttpInfoAsync(broadcastId, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BroadcastsCancelWithHttpInfoAsync(broadcastId, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -625,9 +652,10 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BroadcastsCancelWithHttpInfoAsync(string broadcastId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BroadcastsCancelWithHttpInfoAsync(string broadcastId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'broadcastId' is set
             if (broadcastId == null)
@@ -652,6 +680,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("broadcastId", LinkyHub.Client.ClientUtils.ParameterToString(broadcastId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -684,10 +716,11 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object BroadcastsCreate(BroadcastsCreateRequest broadcastsCreateRequest)
+        public Object BroadcastsCreate(BroadcastsCreateRequest broadcastsCreateRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = BroadcastsCreateWithHttpInfo(broadcastsCreateRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = BroadcastsCreateWithHttpInfo(broadcastsCreateRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -696,8 +729,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> BroadcastsCreateWithHttpInfo(BroadcastsCreateRequest broadcastsCreateRequest)
+        public LinkyHub.Client.ApiResponse<Object> BroadcastsCreateWithHttpInfo(BroadcastsCreateRequest broadcastsCreateRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'broadcastsCreateRequest' is set
             if (broadcastsCreateRequest == null)
@@ -720,6 +754,10 @@ namespace LinkyHub.Api
             var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = broadcastsCreateRequest;
 
             // authentication (personalKey) required
@@ -752,11 +790,12 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> BroadcastsCreateAsync(BroadcastsCreateRequest broadcastsCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> BroadcastsCreateAsync(BroadcastsCreateRequest broadcastsCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BroadcastsCreateWithHttpInfoAsync(broadcastsCreateRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BroadcastsCreateWithHttpInfoAsync(broadcastsCreateRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -765,9 +804,10 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BroadcastsCreateWithHttpInfoAsync(BroadcastsCreateRequest broadcastsCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BroadcastsCreateWithHttpInfoAsync(BroadcastsCreateRequest broadcastsCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'broadcastsCreateRequest' is set
             if (broadcastsCreateRequest == null)
@@ -792,6 +832,10 @@ namespace LinkyHub.Api
             var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = broadcastsCreateRequest;
 
             // authentication (personalKey) required
@@ -1090,10 +1134,11 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
         /// <param name="broadcastsScheduleRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object BroadcastsSchedule(string broadcastId, BroadcastsScheduleRequest broadcastsScheduleRequest)
+        public Object BroadcastsSchedule(string broadcastId, BroadcastsScheduleRequest broadcastsScheduleRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = BroadcastsScheduleWithHttpInfo(broadcastId, broadcastsScheduleRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = BroadcastsScheduleWithHttpInfo(broadcastId, broadcastsScheduleRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -1103,8 +1148,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
         /// <param name="broadcastsScheduleRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> BroadcastsScheduleWithHttpInfo(string broadcastId, BroadcastsScheduleRequest broadcastsScheduleRequest)
+        public LinkyHub.Client.ApiResponse<Object> BroadcastsScheduleWithHttpInfo(string broadcastId, BroadcastsScheduleRequest broadcastsScheduleRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'broadcastId' is set
             if (broadcastId == null)
@@ -1132,6 +1178,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("broadcastId", LinkyHub.Client.ClientUtils.ParameterToString(broadcastId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = broadcastsScheduleRequest;
 
             // authentication (personalKey) required
@@ -1165,11 +1215,12 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
         /// <param name="broadcastsScheduleRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> BroadcastsScheduleAsync(string broadcastId, BroadcastsScheduleRequest broadcastsScheduleRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> BroadcastsScheduleAsync(string broadcastId, BroadcastsScheduleRequest broadcastsScheduleRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BroadcastsScheduleWithHttpInfoAsync(broadcastId, broadcastsScheduleRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BroadcastsScheduleWithHttpInfoAsync(broadcastId, broadcastsScheduleRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1179,9 +1230,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
         /// <param name="broadcastsScheduleRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BroadcastsScheduleWithHttpInfoAsync(string broadcastId, BroadcastsScheduleRequest broadcastsScheduleRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BroadcastsScheduleWithHttpInfoAsync(string broadcastId, BroadcastsScheduleRequest broadcastsScheduleRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'broadcastId' is set
             if (broadcastId == null)
@@ -1211,6 +1263,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("broadcastId", LinkyHub.Client.ClientUtils.ParameterToString(broadcastId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = broadcastsScheduleRequest;
 
             // authentication (personalKey) required
@@ -1244,10 +1300,11 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object BroadcastsTest(string broadcastId)
+        public Object BroadcastsTest(string broadcastId, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = BroadcastsTestWithHttpInfo(broadcastId);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = BroadcastsTestWithHttpInfo(broadcastId, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -1256,8 +1313,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> BroadcastsTestWithHttpInfo(string broadcastId)
+        public LinkyHub.Client.ApiResponse<Object> BroadcastsTestWithHttpInfo(string broadcastId, string? idempotencyKey = default)
         {
             // verify the required parameter 'broadcastId' is set
             if (broadcastId == null)
@@ -1280,6 +1338,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("broadcastId", LinkyHub.Client.ClientUtils.ParameterToString(broadcastId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -1311,11 +1373,12 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> BroadcastsTestAsync(string broadcastId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> BroadcastsTestAsync(string broadcastId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BroadcastsTestWithHttpInfoAsync(broadcastId, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BroadcastsTestWithHttpInfoAsync(broadcastId, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1324,9 +1387,10 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BroadcastsTestWithHttpInfoAsync(string broadcastId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BroadcastsTestWithHttpInfoAsync(string broadcastId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'broadcastId' is set
             if (broadcastId == null)
@@ -1351,6 +1415,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("broadcastId", LinkyHub.Client.ClientUtils.ParameterToString(broadcastId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -1384,10 +1452,11 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
         /// <param name="broadcastsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object BroadcastsUpdate(string broadcastId, BroadcastsUpdateRequest broadcastsUpdateRequest)
+        public Object BroadcastsUpdate(string broadcastId, BroadcastsUpdateRequest broadcastsUpdateRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = BroadcastsUpdateWithHttpInfo(broadcastId, broadcastsUpdateRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = BroadcastsUpdateWithHttpInfo(broadcastId, broadcastsUpdateRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -1397,8 +1466,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
         /// <param name="broadcastsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> BroadcastsUpdateWithHttpInfo(string broadcastId, BroadcastsUpdateRequest broadcastsUpdateRequest)
+        public LinkyHub.Client.ApiResponse<Object> BroadcastsUpdateWithHttpInfo(string broadcastId, BroadcastsUpdateRequest broadcastsUpdateRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'broadcastId' is set
             if (broadcastId == null)
@@ -1426,6 +1496,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("broadcastId", LinkyHub.Client.ClientUtils.ParameterToString(broadcastId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = broadcastsUpdateRequest;
 
             // authentication (personalKey) required
@@ -1459,11 +1533,12 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
         /// <param name="broadcastsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> BroadcastsUpdateAsync(string broadcastId, BroadcastsUpdateRequest broadcastsUpdateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> BroadcastsUpdateAsync(string broadcastId, BroadcastsUpdateRequest broadcastsUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BroadcastsUpdateWithHttpInfoAsync(broadcastId, broadcastsUpdateRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BroadcastsUpdateWithHttpInfoAsync(broadcastId, broadcastsUpdateRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1473,9 +1548,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="broadcastId"></param>
         /// <param name="broadcastsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BroadcastsUpdateWithHttpInfoAsync(string broadcastId, BroadcastsUpdateRequest broadcastsUpdateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BroadcastsUpdateWithHttpInfoAsync(string broadcastId, BroadcastsUpdateRequest broadcastsUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'broadcastId' is set
             if (broadcastId == null)
@@ -1505,6 +1581,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("broadcastId", LinkyHub.Client.ClientUtils.ParameterToString(broadcastId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = broadcastsUpdateRequest;
 
             // authentication (personalKey) required

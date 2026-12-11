@@ -33,8 +33,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="registrationId"></param>
         /// <param name="registrationsAttendanceRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object RegistrationsAttendance(string registrationId, RegistrationsAttendanceRequest registrationsAttendanceRequest);
+        Object RegistrationsAttendance(string registrationId, RegistrationsAttendanceRequest registrationsAttendanceRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Check someone in at the door, or undo it.
@@ -45,8 +46,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="registrationId"></param>
         /// <param name="registrationsAttendanceRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> RegistrationsAttendanceWithHttpInfo(string registrationId, RegistrationsAttendanceRequest registrationsAttendanceRequest);
+        ApiResponse<Object> RegistrationsAttendanceWithHttpInfo(string registrationId, RegistrationsAttendanceRequest registrationsAttendanceRequest, string? idempotencyKey = default);
         #endregion Synchronous Operations
     }
 
@@ -65,9 +67,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="registrationId"></param>
         /// <param name="registrationsAttendanceRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> RegistrationsAttendanceAsync(string registrationId, RegistrationsAttendanceRequest registrationsAttendanceRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> RegistrationsAttendanceAsync(string registrationId, RegistrationsAttendanceRequest registrationsAttendanceRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Check someone in at the door, or undo it.
@@ -78,9 +81,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="registrationId"></param>
         /// <param name="registrationsAttendanceRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> RegistrationsAttendanceWithHttpInfoAsync(string registrationId, RegistrationsAttendanceRequest registrationsAttendanceRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> RegistrationsAttendanceWithHttpInfoAsync(string registrationId, RegistrationsAttendanceRequest registrationsAttendanceRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -300,10 +304,11 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="registrationId"></param>
         /// <param name="registrationsAttendanceRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object RegistrationsAttendance(string registrationId, RegistrationsAttendanceRequest registrationsAttendanceRequest)
+        public Object RegistrationsAttendance(string registrationId, RegistrationsAttendanceRequest registrationsAttendanceRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = RegistrationsAttendanceWithHttpInfo(registrationId, registrationsAttendanceRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = RegistrationsAttendanceWithHttpInfo(registrationId, registrationsAttendanceRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -313,8 +318,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="registrationId"></param>
         /// <param name="registrationsAttendanceRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> RegistrationsAttendanceWithHttpInfo(string registrationId, RegistrationsAttendanceRequest registrationsAttendanceRequest)
+        public LinkyHub.Client.ApiResponse<Object> RegistrationsAttendanceWithHttpInfo(string registrationId, RegistrationsAttendanceRequest registrationsAttendanceRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'registrationId' is set
             if (registrationId == null)
@@ -342,6 +348,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("registrationId", LinkyHub.Client.ClientUtils.ParameterToString(registrationId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = registrationsAttendanceRequest;
 
             // authentication (personalKey) required
@@ -375,11 +385,12 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="registrationId"></param>
         /// <param name="registrationsAttendanceRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> RegistrationsAttendanceAsync(string registrationId, RegistrationsAttendanceRequest registrationsAttendanceRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> RegistrationsAttendanceAsync(string registrationId, RegistrationsAttendanceRequest registrationsAttendanceRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await RegistrationsAttendanceWithHttpInfoAsync(registrationId, registrationsAttendanceRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await RegistrationsAttendanceWithHttpInfoAsync(registrationId, registrationsAttendanceRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -389,9 +400,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="registrationId"></param>
         /// <param name="registrationsAttendanceRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> RegistrationsAttendanceWithHttpInfoAsync(string registrationId, RegistrationsAttendanceRequest registrationsAttendanceRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> RegistrationsAttendanceWithHttpInfoAsync(string registrationId, RegistrationsAttendanceRequest registrationsAttendanceRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'registrationId' is set
             if (registrationId == null)
@@ -421,6 +433,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("registrationId", LinkyHub.Client.ClientUtils.ParameterToString(registrationId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = registrationsAttendanceRequest;
 
             // authentication (personalKey) required

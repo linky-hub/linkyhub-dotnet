@@ -15,7 +15,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="textscreate"></a>
 # **TextsCreate**
-> Object TextsCreate (TextsCreateRequest textsCreateRequest)
+> Object TextsCreate (TextsCreateRequest textsCreateRequest, string? idempotencyKey = null)
 
 Draft a text broadcast to the text list.
 
@@ -46,11 +46,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new TextsApi(httpClient, config, httpClientHandler);
             var textsCreateRequest = new TextsCreateRequest(); // TextsCreateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Draft a text broadcast to the text list.
-                Object result = apiInstance.TextsCreate(textsCreateRequest);
+                Object result = apiInstance.TextsCreate(textsCreateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -71,7 +72,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Draft a text broadcast to the text list.
-    ApiResponse<Object> response = apiInstance.TextsCreateWithHttpInfo(textsCreateRequest);
+    ApiResponse<Object> response = apiInstance.TextsCreateWithHttpInfo(textsCreateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -89,6 +90,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **textsCreateRequest** | [**TextsCreateRequest**](TextsCreateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -114,7 +116,7 @@ catch (ApiException e)
 
 <a id="textsdelete"></a>
 # **TextsDelete**
-> Object TextsDelete (string textId)
+> Object TextsDelete (string textId, string? idempotencyKey = null)
 
 Delete a text broadcast that has not been sent. Sent ones stay as a record.
 
@@ -145,11 +147,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new TextsApi(httpClient, config, httpClientHandler);
             var textId = "textId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Delete a text broadcast that has not been sent. Sent ones stay as a record.
-                Object result = apiInstance.TextsDelete(textId);
+                Object result = apiInstance.TextsDelete(textId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -170,7 +173,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete a text broadcast that has not been sent. Sent ones stay as a record.
-    ApiResponse<Object> response = apiInstance.TextsDeleteWithHttpInfo(textId);
+    ApiResponse<Object> response = apiInstance.TextsDeleteWithHttpInfo(textId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -188,6 +191,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **textId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -307,7 +311,7 @@ This endpoint does not need any parameter.
 
 <a id="textsmeasure"></a>
 # **TextsMeasure**
-> Object TextsMeasure (TextsMeasureRequest textsMeasureRequest)
+> Object TextsMeasure (TextsMeasureRequest textsMeasureRequest, string? idempotencyKey = null)
 
 How many SMS segments a message takes, before anything is saved.
 
@@ -338,11 +342,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new TextsApi(httpClient, config, httpClientHandler);
             var textsMeasureRequest = new TextsMeasureRequest(); // TextsMeasureRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // How many SMS segments a message takes, before anything is saved.
-                Object result = apiInstance.TextsMeasure(textsMeasureRequest);
+                Object result = apiInstance.TextsMeasure(textsMeasureRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -363,7 +368,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // How many SMS segments a message takes, before anything is saved.
-    ApiResponse<Object> response = apiInstance.TextsMeasureWithHttpInfo(textsMeasureRequest);
+    ApiResponse<Object> response = apiInstance.TextsMeasureWithHttpInfo(textsMeasureRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -381,6 +386,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **textsMeasureRequest** | [**TextsMeasureRequest**](TextsMeasureRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -406,7 +412,7 @@ catch (ApiException e)
 
 <a id="textssend"></a>
 # **TextsSend**
-> Object TextsSend (string textId)
+> Object TextsSend (string textId, string? idempotencyKey = null)
 
 Send a drafted text broadcast through Hermetica.
 
@@ -437,11 +443,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new TextsApi(httpClient, config, httpClientHandler);
             var textId = "textId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Send a drafted text broadcast through Hermetica.
-                Object result = apiInstance.TextsSend(textId);
+                Object result = apiInstance.TextsSend(textId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -462,7 +469,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Send a drafted text broadcast through Hermetica.
-    ApiResponse<Object> response = apiInstance.TextsSendWithHttpInfo(textId);
+    ApiResponse<Object> response = apiInstance.TextsSendWithHttpInfo(textId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -480,6 +487,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **textId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -505,7 +513,7 @@ catch (ApiException e)
 
 <a id="textssubscriberscreate"></a>
 # **TextsSubscribersCreate**
-> Object TextsSubscribersCreate (TextsSubscribersCreateRequest textsSubscribersCreateRequest)
+> Object TextsSubscribersCreate (TextsSubscribersCreateRequest textsSubscribersCreateRequest, string? idempotencyKey = null)
 
 Add a phone number to the text list, recording the consent wording the person agreed to.
 
@@ -536,11 +544,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new TextsApi(httpClient, config, httpClientHandler);
             var textsSubscribersCreateRequest = new TextsSubscribersCreateRequest(); // TextsSubscribersCreateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Add a phone number to the text list, recording the consent wording the person agreed to.
-                Object result = apiInstance.TextsSubscribersCreate(textsSubscribersCreateRequest);
+                Object result = apiInstance.TextsSubscribersCreate(textsSubscribersCreateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -561,7 +570,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Add a phone number to the text list, recording the consent wording the person agreed to.
-    ApiResponse<Object> response = apiInstance.TextsSubscribersCreateWithHttpInfo(textsSubscribersCreateRequest);
+    ApiResponse<Object> response = apiInstance.TextsSubscribersCreateWithHttpInfo(textsSubscribersCreateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -579,6 +588,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **textsSubscribersCreateRequest** | [**TextsSubscribersCreateRequest**](TextsSubscribersCreateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -698,7 +708,7 @@ This endpoint does not need any parameter.
 
 <a id="textssubscribersoptout"></a>
 # **TextsSubscribersOptOut**
-> Object TextsSubscribersOptOut (TextsSubscribersOptOutRequest textsSubscribersOptOutRequest)
+> Object TextsSubscribersOptOut (TextsSubscribersOptOutRequest textsSubscribersOptOutRequest, string? idempotencyKey = null)
 
 Stop texting a number. Idempotent; the consent record is kept.
 
@@ -729,11 +739,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new TextsApi(httpClient, config, httpClientHandler);
             var textsSubscribersOptOutRequest = new TextsSubscribersOptOutRequest(); // TextsSubscribersOptOutRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Stop texting a number. Idempotent; the consent record is kept.
-                Object result = apiInstance.TextsSubscribersOptOut(textsSubscribersOptOutRequest);
+                Object result = apiInstance.TextsSubscribersOptOut(textsSubscribersOptOutRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -754,7 +765,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Stop texting a number. Idempotent; the consent record is kept.
-    ApiResponse<Object> response = apiInstance.TextsSubscribersOptOutWithHttpInfo(textsSubscribersOptOutRequest);
+    ApiResponse<Object> response = apiInstance.TextsSubscribersOptOutWithHttpInfo(textsSubscribersOptOutRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -772,6 +783,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **textsSubscribersOptOutRequest** | [**TextsSubscribersOptOutRequest**](TextsSubscribersOptOutRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

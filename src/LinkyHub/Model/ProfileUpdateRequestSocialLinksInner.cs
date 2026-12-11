@@ -129,226 +129,304 @@ namespace LinkyHub.Model
             TUMBLR = 15,
 
             /// <summary>
+            /// Enum DAILYMOTION for value: DAILYMOTION
+            /// </summary>
+            [EnumMember(Value = "DAILYMOTION")]
+            DAILYMOTION = 16,
+
+            /// <summary>
             /// Enum BLUESKY for value: BLUESKY
             /// </summary>
             [EnumMember(Value = "BLUESKY")]
-            BLUESKY = 16,
+            BLUESKY = 17,
 
             /// <summary>
             /// Enum MASTODON for value: MASTODON
             /// </summary>
             [EnumMember(Value = "MASTODON")]
-            MASTODON = 17,
+            MASTODON = 18,
 
             /// <summary>
             /// Enum WHATSAPP for value: WHATSAPP
             /// </summary>
             [EnumMember(Value = "WHATSAPP")]
-            WHATSAPP = 18,
+            WHATSAPP = 19,
 
             /// <summary>
             /// Enum TELEGRAM for value: TELEGRAM
             /// </summary>
             [EnumMember(Value = "TELEGRAM")]
-            TELEGRAM = 19,
+            TELEGRAM = 20,
 
             /// <summary>
             /// Enum SIGNAL for value: SIGNAL
             /// </summary>
             [EnumMember(Value = "SIGNAL")]
-            SIGNAL = 20,
+            SIGNAL = 21,
 
             /// <summary>
             /// Enum APPLEMUSIC for value: APPLE_MUSIC
             /// </summary>
             [EnumMember(Value = "APPLE_MUSIC")]
-            APPLEMUSIC = 21,
+            APPLEMUSIC = 22,
 
             /// <summary>
             /// Enum SOUNDCLOUD for value: SOUNDCLOUD
             /// </summary>
             [EnumMember(Value = "SOUNDCLOUD")]
-            SOUNDCLOUD = 22,
+            SOUNDCLOUD = 23,
 
             /// <summary>
             /// Enum BANDCAMP for value: BANDCAMP
             /// </summary>
             [EnumMember(Value = "BANDCAMP")]
-            BANDCAMP = 23,
+            BANDCAMP = 24,
 
             /// <summary>
             /// Enum AUDIOMACK for value: AUDIOMACK
             /// </summary>
             [EnumMember(Value = "AUDIOMACK")]
-            AUDIOMACK = 24,
+            AUDIOMACK = 25,
 
             /// <summary>
             /// Enum DEEZER for value: DEEZER
             /// </summary>
             [EnumMember(Value = "DEEZER")]
-            DEEZER = 25,
+            DEEZER = 26,
 
             /// <summary>
             /// Enum TIDAL for value: TIDAL
             /// </summary>
             [EnumMember(Value = "TIDAL")]
-            TIDAL = 26,
+            TIDAL = 27,
 
             /// <summary>
             /// Enum PATREON for value: PATREON
             /// </summary>
             [EnumMember(Value = "PATREON")]
-            PATREON = 27,
+            PATREON = 28,
 
             /// <summary>
             /// Enum KOFI for value: KOFI
             /// </summary>
             [EnumMember(Value = "KOFI")]
-            KOFI = 28,
+            KOFI = 29,
 
             /// <summary>
             /// Enum BUYMEACOFFEE for value: BUYMEACOFFEE
             /// </summary>
             [EnumMember(Value = "BUYMEACOFFEE")]
-            BUYMEACOFFEE = 29,
+            BUYMEACOFFEE = 30,
 
             /// <summary>
             /// Enum SUBSTACK for value: SUBSTACK
             /// </summary>
             [EnumMember(Value = "SUBSTACK")]
-            SUBSTACK = 30,
+            SUBSTACK = 31,
 
             /// <summary>
             /// Enum MEDIUM for value: MEDIUM
             /// </summary>
             [EnumMember(Value = "MEDIUM")]
-            MEDIUM = 31,
+            MEDIUM = 32,
 
             /// <summary>
             /// Enum BEHANCE for value: BEHANCE
             /// </summary>
             [EnumMember(Value = "BEHANCE")]
-            BEHANCE = 32,
+            BEHANCE = 33,
 
             /// <summary>
             /// Enum DRIBBBLE for value: DRIBBBLE
             /// </summary>
             [EnumMember(Value = "DRIBBBLE")]
-            DRIBBBLE = 33,
+            DRIBBBLE = 34,
 
             /// <summary>
             /// Enum ETSY for value: ETSY
             /// </summary>
             [EnumMember(Value = "ETSY")]
-            ETSY = 34,
+            ETSY = 35,
 
             /// <summary>
             /// Enum SHOPIFY for value: SHOPIFY
             /// </summary>
             [EnumMember(Value = "SHOPIFY")]
-            SHOPIFY = 35,
+            SHOPIFY = 36,
 
             /// <summary>
             /// Enum AMAZON for value: AMAZON
             /// </summary>
             [EnumMember(Value = "AMAZON")]
-            AMAZON = 36,
+            AMAZON = 37,
 
             /// <summary>
             /// Enum KICKSTARTER for value: KICKSTARTER
             /// </summary>
             [EnumMember(Value = "KICKSTARTER")]
-            KICKSTARTER = 37,
+            KICKSTARTER = 38,
+
+            /// <summary>
+            /// Enum EBAY for value: EBAY
+            /// </summary>
+            [EnumMember(Value = "EBAY")]
+            EBAY = 39,
+
+            /// <summary>
+            /// Enum POSHMARK for value: POSHMARK
+            /// </summary>
+            [EnumMember(Value = "POSHMARK")]
+            POSHMARK = 40,
+
+            /// <summary>
+            /// Enum MERCARI for value: MERCARI
+            /// </summary>
+            [EnumMember(Value = "MERCARI")]
+            MERCARI = 41,
+
+            /// <summary>
+            /// Enum DEPOP for value: DEPOP
+            /// </summary>
+            [EnumMember(Value = "DEPOP")]
+            DEPOP = 42,
+
+            /// <summary>
+            /// Enum GRAILED for value: GRAILED
+            /// </summary>
+            [EnumMember(Value = "GRAILED")]
+            GRAILED = 43,
+
+            /// <summary>
+            /// Enum VINTED for value: VINTED
+            /// </summary>
+            [EnumMember(Value = "VINTED")]
+            VINTED = 44,
 
             /// <summary>
             /// Enum VIMEO for value: VIMEO
             /// </summary>
             [EnumMember(Value = "VIMEO")]
-            VIMEO = 38,
+            VIMEO = 45,
 
             /// <summary>
             /// Enum RUMBLE for value: RUMBLE
             /// </summary>
             [EnumMember(Value = "RUMBLE")]
-            RUMBLE = 39,
+            RUMBLE = 46,
 
             /// <summary>
             /// Enum KICK for value: KICK
             /// </summary>
             [EnumMember(Value = "KICK")]
-            KICK = 40,
+            KICK = 47,
 
             /// <summary>
             /// Enum STEAM for value: STEAM
             /// </summary>
             [EnumMember(Value = "STEAM")]
-            STEAM = 41,
+            STEAM = 48,
 
             /// <summary>
             /// Enum XBOX for value: XBOX
             /// </summary>
             [EnumMember(Value = "XBOX")]
-            XBOX = 42,
+            XBOX = 49,
 
             /// <summary>
             /// Enum PLAYSTATION for value: PLAYSTATION
             /// </summary>
             [EnumMember(Value = "PLAYSTATION")]
-            PLAYSTATION = 43,
+            PLAYSTATION = 50,
 
             /// <summary>
             /// Enum ROBLOX for value: ROBLOX
             /// </summary>
             [EnumMember(Value = "ROBLOX")]
-            ROBLOX = 44,
+            ROBLOX = 51,
 
             /// <summary>
             /// Enum STRAVA for value: STRAVA
             /// </summary>
             [EnumMember(Value = "STRAVA")]
-            STRAVA = 45,
+            STRAVA = 52,
 
             /// <summary>
             /// Enum GOODREADS for value: GOODREADS
             /// </summary>
             [EnumMember(Value = "GOODREADS")]
-            GOODREADS = 46,
+            GOODREADS = 53,
 
             /// <summary>
             /// Enum IMDB for value: IMDB
             /// </summary>
             [EnumMember(Value = "IMDB")]
-            IMDB = 47,
+            IMDB = 54,
 
             /// <summary>
             /// Enum CAMEO for value: CAMEO
             /// </summary>
             [EnumMember(Value = "CAMEO")]
-            CAMEO = 48,
+            CAMEO = 55,
 
             /// <summary>
             /// Enum CALENDLY for value: CALENDLY
             /// </summary>
             [EnumMember(Value = "CALENDLY")]
-            CALENDLY = 49,
+            CALENDLY = 56,
+
+            /// <summary>
+            /// Enum WHOP for value: WHOP
+            /// </summary>
+            [EnumMember(Value = "WHOP")]
+            WHOP = 57,
+
+            /// <summary>
+            /// Enum APPSTORE for value: APP_STORE
+            /// </summary>
+            [EnumMember(Value = "APP_STORE")]
+            APPSTORE = 58,
+
+            /// <summary>
+            /// Enum GOOGLEPLAY for value: GOOGLE_PLAY
+            /// </summary>
+            [EnumMember(Value = "GOOGLE_PLAY")]
+            GOOGLEPLAY = 59,
+
+            /// <summary>
+            /// Enum CHROMEEXTENSION for value: CHROME_EXTENSION
+            /// </summary>
+            [EnumMember(Value = "CHROME_EXTENSION")]
+            CHROMEEXTENSION = 60,
+
+            /// <summary>
+            /// Enum EDGEADDON for value: EDGE_ADDON
+            /// </summary>
+            [EnumMember(Value = "EDGE_ADDON")]
+            EDGEADDON = 61,
+
+            /// <summary>
+            /// Enum FIREFOXADDON for value: FIREFOX_ADDON
+            /// </summary>
+            [EnumMember(Value = "FIREFOX_ADDON")]
+            FIREFOXADDON = 62,
 
             /// <summary>
             /// Enum EMAIL for value: EMAIL
             /// </summary>
             [EnumMember(Value = "EMAIL")]
-            EMAIL = 50,
+            EMAIL = 63,
 
             /// <summary>
             /// Enum PHONE for value: PHONE
             /// </summary>
             [EnumMember(Value = "PHONE")]
-            PHONE = 51,
+            PHONE = 64,
 
             /// <summary>
             /// Enum WEBSITE for value: WEBSITE
             /// </summary>
             [EnumMember(Value = "WEBSITE")]
-            WEBSITE = 52
+            WEBSITE = 65
         }
 
 
