@@ -32,8 +32,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object ExperimentsCreate(ExperimentsCreateRequest experimentsCreateRequest);
+        Object ExperimentsCreate(ExperimentsCreateRequest experimentsCreateRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Start an A/B test on a block (stopped until started). Both variants begin as the block’s current settings.
@@ -43,15 +44,17 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> ExperimentsCreateWithHttpInfo(ExperimentsCreateRequest experimentsCreateRequest);
+        ApiResponse<Object> ExperimentsCreateWithHttpInfo(ExperimentsCreateRequest experimentsCreateRequest, string? idempotencyKey = default);
         /// <summary>
         /// Delete a test and its numbers. The block keeps its current settings.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object ExperimentsDelete(string experimentId);
+        Object ExperimentsDelete(string experimentId, string? idempotencyKey = default);
 
         /// <summary>
         /// Delete a test and its numbers. The block keeps its current settings.
@@ -61,8 +64,9 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> ExperimentsDeleteWithHttpInfo(string experimentId);
+        ApiResponse<Object> ExperimentsDeleteWithHttpInfo(string experimentId, string? idempotencyKey = default);
         /// <summary>
         /// A/B tests on the main page, each variant with impressions, conversions and rate.
         /// </summary>
@@ -85,8 +89,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
         /// <param name="experimentsPromoteRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object ExperimentsPromote(string experimentId, ExperimentsPromoteRequest experimentsPromoteRequest);
+        Object ExperimentsPromote(string experimentId, ExperimentsPromoteRequest experimentsPromoteRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Make a variant the block’s real settings and stop the test.
@@ -97,15 +102,17 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
         /// <param name="experimentsPromoteRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> ExperimentsPromoteWithHttpInfo(string experimentId, ExperimentsPromoteRequest experimentsPromoteRequest);
+        ApiResponse<Object> ExperimentsPromoteWithHttpInfo(string experimentId, ExperimentsPromoteRequest experimentsPromoteRequest, string? idempotencyKey = default);
         /// <summary>
         /// Start (or resume) showing the variants to visitors.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object ExperimentsStart(string experimentId);
+        Object ExperimentsStart(string experimentId, string? idempotencyKey = default);
 
         /// <summary>
         /// Start (or resume) showing the variants to visitors.
@@ -115,15 +122,17 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> ExperimentsStartWithHttpInfo(string experimentId);
+        ApiResponse<Object> ExperimentsStartWithHttpInfo(string experimentId, string? idempotencyKey = default);
         /// <summary>
         /// Stop the test; every visitor sees the block as it is.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object ExperimentsStop(string experimentId);
+        Object ExperimentsStop(string experimentId, string? idempotencyKey = default);
 
         /// <summary>
         /// Stop the test; every visitor sees the block as it is.
@@ -133,16 +142,18 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> ExperimentsStopWithHttpInfo(string experimentId);
+        ApiResponse<Object> ExperimentsStopWithHttpInfo(string experimentId, string? idempotencyKey = default);
         /// <summary>
         /// Change a variant’s block settings and its share of traffic.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
         /// <param name="experimentsUpdateVariantRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object ExperimentsUpdateVariant(string variantId, ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest);
+        Object ExperimentsUpdateVariant(string variantId, ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Change a variant’s block settings and its share of traffic.
@@ -153,8 +164,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
         /// <param name="experimentsUpdateVariantRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> ExperimentsUpdateVariantWithHttpInfo(string variantId, ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest);
+        ApiResponse<Object> ExperimentsUpdateVariantWithHttpInfo(string variantId, ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest, string? idempotencyKey = default);
         #endregion Synchronous Operations
     }
 
@@ -172,9 +184,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> ExperimentsCreateAsync(ExperimentsCreateRequest experimentsCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> ExperimentsCreateAsync(ExperimentsCreateRequest experimentsCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Start an A/B test on a block (stopped until started). Both variants begin as the block’s current settings.
@@ -184,9 +197,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> ExperimentsCreateWithHttpInfoAsync(ExperimentsCreateRequest experimentsCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> ExperimentsCreateWithHttpInfoAsync(ExperimentsCreateRequest experimentsCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Delete a test and its numbers. The block keeps its current settings.
         /// </summary>
@@ -195,9 +209,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> ExperimentsDeleteAsync(string experimentId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> ExperimentsDeleteAsync(string experimentId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete a test and its numbers. The block keeps its current settings.
@@ -207,9 +222,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> ExperimentsDeleteWithHttpInfoAsync(string experimentId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> ExperimentsDeleteWithHttpInfoAsync(string experimentId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// A/B tests on the main page, each variant with impressions, conversions and rate.
         /// </summary>
@@ -240,9 +256,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
         /// <param name="experimentsPromoteRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> ExperimentsPromoteAsync(string experimentId, ExperimentsPromoteRequest experimentsPromoteRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> ExperimentsPromoteAsync(string experimentId, ExperimentsPromoteRequest experimentsPromoteRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Make a variant the block’s real settings and stop the test.
@@ -253,9 +270,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
         /// <param name="experimentsPromoteRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> ExperimentsPromoteWithHttpInfoAsync(string experimentId, ExperimentsPromoteRequest experimentsPromoteRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> ExperimentsPromoteWithHttpInfoAsync(string experimentId, ExperimentsPromoteRequest experimentsPromoteRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Start (or resume) showing the variants to visitors.
         /// </summary>
@@ -264,9 +282,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> ExperimentsStartAsync(string experimentId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> ExperimentsStartAsync(string experimentId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Start (or resume) showing the variants to visitors.
@@ -276,9 +295,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> ExperimentsStartWithHttpInfoAsync(string experimentId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> ExperimentsStartWithHttpInfoAsync(string experimentId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Stop the test; every visitor sees the block as it is.
         /// </summary>
@@ -287,9 +307,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> ExperimentsStopAsync(string experimentId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> ExperimentsStopAsync(string experimentId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Stop the test; every visitor sees the block as it is.
@@ -299,9 +320,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> ExperimentsStopWithHttpInfoAsync(string experimentId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> ExperimentsStopWithHttpInfoAsync(string experimentId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Change a variant’s block settings and its share of traffic.
         /// </summary>
@@ -311,9 +333,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
         /// <param name="experimentsUpdateVariantRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> ExperimentsUpdateVariantAsync(string variantId, ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> ExperimentsUpdateVariantAsync(string variantId, ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Change a variant’s block settings and its share of traffic.
@@ -324,9 +347,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
         /// <param name="experimentsUpdateVariantRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> ExperimentsUpdateVariantWithHttpInfoAsync(string variantId, ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> ExperimentsUpdateVariantWithHttpInfoAsync(string variantId, ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -545,10 +569,11 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object ExperimentsCreate(ExperimentsCreateRequest experimentsCreateRequest)
+        public Object ExperimentsCreate(ExperimentsCreateRequest experimentsCreateRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = ExperimentsCreateWithHttpInfo(experimentsCreateRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = ExperimentsCreateWithHttpInfo(experimentsCreateRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -557,8 +582,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> ExperimentsCreateWithHttpInfo(ExperimentsCreateRequest experimentsCreateRequest)
+        public LinkyHub.Client.ApiResponse<Object> ExperimentsCreateWithHttpInfo(ExperimentsCreateRequest experimentsCreateRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'experimentsCreateRequest' is set
             if (experimentsCreateRequest == null)
@@ -581,6 +607,10 @@ namespace LinkyHub.Api
             var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = experimentsCreateRequest;
 
             // authentication (personalKey) required
@@ -613,11 +643,12 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> ExperimentsCreateAsync(ExperimentsCreateRequest experimentsCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> ExperimentsCreateAsync(ExperimentsCreateRequest experimentsCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await ExperimentsCreateWithHttpInfoAsync(experimentsCreateRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await ExperimentsCreateWithHttpInfoAsync(experimentsCreateRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -626,9 +657,10 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> ExperimentsCreateWithHttpInfoAsync(ExperimentsCreateRequest experimentsCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> ExperimentsCreateWithHttpInfoAsync(ExperimentsCreateRequest experimentsCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'experimentsCreateRequest' is set
             if (experimentsCreateRequest == null)
@@ -653,6 +685,10 @@ namespace LinkyHub.Api
             var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = experimentsCreateRequest;
 
             // authentication (personalKey) required
@@ -686,10 +722,11 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object ExperimentsDelete(string experimentId)
+        public Object ExperimentsDelete(string experimentId, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = ExperimentsDeleteWithHttpInfo(experimentId);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = ExperimentsDeleteWithHttpInfo(experimentId, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -698,8 +735,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> ExperimentsDeleteWithHttpInfo(string experimentId)
+        public LinkyHub.Client.ApiResponse<Object> ExperimentsDeleteWithHttpInfo(string experimentId, string? idempotencyKey = default)
         {
             // verify the required parameter 'experimentId' is set
             if (experimentId == null)
@@ -722,6 +760,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("experimentId", LinkyHub.Client.ClientUtils.ParameterToString(experimentId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -753,11 +795,12 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> ExperimentsDeleteAsync(string experimentId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> ExperimentsDeleteAsync(string experimentId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await ExperimentsDeleteWithHttpInfoAsync(experimentId, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await ExperimentsDeleteWithHttpInfoAsync(experimentId, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -766,9 +809,10 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> ExperimentsDeleteWithHttpInfoAsync(string experimentId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> ExperimentsDeleteWithHttpInfoAsync(string experimentId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'experimentId' is set
             if (experimentId == null)
@@ -793,6 +837,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("experimentId", LinkyHub.Client.ClientUtils.ParameterToString(experimentId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -951,10 +999,11 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
         /// <param name="experimentsPromoteRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object ExperimentsPromote(string experimentId, ExperimentsPromoteRequest experimentsPromoteRequest)
+        public Object ExperimentsPromote(string experimentId, ExperimentsPromoteRequest experimentsPromoteRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = ExperimentsPromoteWithHttpInfo(experimentId, experimentsPromoteRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = ExperimentsPromoteWithHttpInfo(experimentId, experimentsPromoteRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -964,8 +1013,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
         /// <param name="experimentsPromoteRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> ExperimentsPromoteWithHttpInfo(string experimentId, ExperimentsPromoteRequest experimentsPromoteRequest)
+        public LinkyHub.Client.ApiResponse<Object> ExperimentsPromoteWithHttpInfo(string experimentId, ExperimentsPromoteRequest experimentsPromoteRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'experimentId' is set
             if (experimentId == null)
@@ -993,6 +1043,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("experimentId", LinkyHub.Client.ClientUtils.ParameterToString(experimentId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = experimentsPromoteRequest;
 
             // authentication (personalKey) required
@@ -1026,11 +1080,12 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
         /// <param name="experimentsPromoteRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> ExperimentsPromoteAsync(string experimentId, ExperimentsPromoteRequest experimentsPromoteRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> ExperimentsPromoteAsync(string experimentId, ExperimentsPromoteRequest experimentsPromoteRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await ExperimentsPromoteWithHttpInfoAsync(experimentId, experimentsPromoteRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await ExperimentsPromoteWithHttpInfoAsync(experimentId, experimentsPromoteRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1040,9 +1095,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
         /// <param name="experimentsPromoteRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> ExperimentsPromoteWithHttpInfoAsync(string experimentId, ExperimentsPromoteRequest experimentsPromoteRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> ExperimentsPromoteWithHttpInfoAsync(string experimentId, ExperimentsPromoteRequest experimentsPromoteRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'experimentId' is set
             if (experimentId == null)
@@ -1072,6 +1128,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("experimentId", LinkyHub.Client.ClientUtils.ParameterToString(experimentId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = experimentsPromoteRequest;
 
             // authentication (personalKey) required
@@ -1105,10 +1165,11 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object ExperimentsStart(string experimentId)
+        public Object ExperimentsStart(string experimentId, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = ExperimentsStartWithHttpInfo(experimentId);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = ExperimentsStartWithHttpInfo(experimentId, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -1117,8 +1178,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> ExperimentsStartWithHttpInfo(string experimentId)
+        public LinkyHub.Client.ApiResponse<Object> ExperimentsStartWithHttpInfo(string experimentId, string? idempotencyKey = default)
         {
             // verify the required parameter 'experimentId' is set
             if (experimentId == null)
@@ -1141,6 +1203,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("experimentId", LinkyHub.Client.ClientUtils.ParameterToString(experimentId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -1172,11 +1238,12 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> ExperimentsStartAsync(string experimentId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> ExperimentsStartAsync(string experimentId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await ExperimentsStartWithHttpInfoAsync(experimentId, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await ExperimentsStartWithHttpInfoAsync(experimentId, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1185,9 +1252,10 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> ExperimentsStartWithHttpInfoAsync(string experimentId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> ExperimentsStartWithHttpInfoAsync(string experimentId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'experimentId' is set
             if (experimentId == null)
@@ -1212,6 +1280,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("experimentId", LinkyHub.Client.ClientUtils.ParameterToString(experimentId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -1244,10 +1316,11 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object ExperimentsStop(string experimentId)
+        public Object ExperimentsStop(string experimentId, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = ExperimentsStopWithHttpInfo(experimentId);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = ExperimentsStopWithHttpInfo(experimentId, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -1256,8 +1329,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> ExperimentsStopWithHttpInfo(string experimentId)
+        public LinkyHub.Client.ApiResponse<Object> ExperimentsStopWithHttpInfo(string experimentId, string? idempotencyKey = default)
         {
             // verify the required parameter 'experimentId' is set
             if (experimentId == null)
@@ -1280,6 +1354,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("experimentId", LinkyHub.Client.ClientUtils.ParameterToString(experimentId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -1311,11 +1389,12 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> ExperimentsStopAsync(string experimentId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> ExperimentsStopAsync(string experimentId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await ExperimentsStopWithHttpInfoAsync(experimentId, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await ExperimentsStopWithHttpInfoAsync(experimentId, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1324,9 +1403,10 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="experimentId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> ExperimentsStopWithHttpInfoAsync(string experimentId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> ExperimentsStopWithHttpInfoAsync(string experimentId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'experimentId' is set
             if (experimentId == null)
@@ -1351,6 +1431,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("experimentId", LinkyHub.Client.ClientUtils.ParameterToString(experimentId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -1384,10 +1468,11 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
         /// <param name="experimentsUpdateVariantRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object ExperimentsUpdateVariant(string variantId, ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest)
+        public Object ExperimentsUpdateVariant(string variantId, ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = ExperimentsUpdateVariantWithHttpInfo(variantId, experimentsUpdateVariantRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = ExperimentsUpdateVariantWithHttpInfo(variantId, experimentsUpdateVariantRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -1397,8 +1482,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
         /// <param name="experimentsUpdateVariantRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> ExperimentsUpdateVariantWithHttpInfo(string variantId, ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest)
+        public LinkyHub.Client.ApiResponse<Object> ExperimentsUpdateVariantWithHttpInfo(string variantId, ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'variantId' is set
             if (variantId == null)
@@ -1426,6 +1512,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("variantId", LinkyHub.Client.ClientUtils.ParameterToString(variantId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = experimentsUpdateVariantRequest;
 
             // authentication (personalKey) required
@@ -1459,11 +1549,12 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
         /// <param name="experimentsUpdateVariantRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> ExperimentsUpdateVariantAsync(string variantId, ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> ExperimentsUpdateVariantAsync(string variantId, ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await ExperimentsUpdateVariantWithHttpInfoAsync(variantId, experimentsUpdateVariantRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await ExperimentsUpdateVariantWithHttpInfoAsync(variantId, experimentsUpdateVariantRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1473,9 +1564,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
         /// <param name="experimentsUpdateVariantRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> ExperimentsUpdateVariantWithHttpInfoAsync(string variantId, ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> ExperimentsUpdateVariantWithHttpInfoAsync(string variantId, ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'variantId' is set
             if (variantId == null)
@@ -1505,6 +1597,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("variantId", LinkyHub.Client.ClientUtils.ParameterToString(variantId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = experimentsUpdateVariantRequest;
 
             // authentication (personalKey) required

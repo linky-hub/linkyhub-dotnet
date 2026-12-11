@@ -51,8 +51,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsBrandingUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object TeamsBrandingUpdate(string teamId, TeamsBrandingUpdateRequest teamsBrandingUpdateRequest);
+        Object TeamsBrandingUpdate(string teamId, TeamsBrandingUpdateRequest teamsBrandingUpdateRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Set the logo and colours. Colours replace the whole set; anything but #rgb or #rrggbb is dropped.
@@ -63,15 +64,17 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsBrandingUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> TeamsBrandingUpdateWithHttpInfo(string teamId, TeamsBrandingUpdateRequest teamsBrandingUpdateRequest);
+        ApiResponse<Object> TeamsBrandingUpdateWithHttpInfo(string teamId, TeamsBrandingUpdateRequest teamsBrandingUpdateRequest, string? idempotencyKey = default);
         /// <summary>
         /// Create a team, owned by the creator (Business).
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object TeamsCreate(TeamsCreateRequest teamsCreateRequest);
+        Object TeamsCreate(TeamsCreateRequest teamsCreateRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Create a team, owned by the creator (Business).
@@ -81,15 +84,17 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> TeamsCreateWithHttpInfo(TeamsCreateRequest teamsCreateRequest);
+        ApiResponse<Object> TeamsCreateWithHttpInfo(TeamsCreateRequest teamsCreateRequest, string? idempotencyKey = default);
         /// <summary>
         /// Delete a team. Its profiles survive, detached from it.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object TeamsDelete(string teamId);
+        Object TeamsDelete(string teamId, string? idempotencyKey = default);
 
         /// <summary>
         /// Delete a team. Its profiles survive, detached from it.
@@ -99,8 +104,9 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> TeamsDeleteWithHttpInfo(string teamId);
+        ApiResponse<Object> TeamsDeleteWithHttpInfo(string teamId, string? idempotencyKey = default);
         /// <summary>
         /// A team’s members and pending invites.
         /// </summary>
@@ -125,8 +131,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsInvitesCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object TeamsInvitesCreate(string teamId, TeamsInvitesCreateRequest teamsInvitesCreateRequest);
+        Object TeamsInvitesCreate(string teamId, TeamsInvitesCreateRequest teamsInvitesCreateRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Invite someone to a team.
@@ -137,16 +144,18 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsInvitesCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> TeamsInvitesCreateWithHttpInfo(string teamId, TeamsInvitesCreateRequest teamsInvitesCreateRequest);
+        ApiResponse<Object> TeamsInvitesCreateWithHttpInfo(string teamId, TeamsInvitesCreateRequest teamsInvitesCreateRequest, string? idempotencyKey = default);
         /// <summary>
         /// Withdraw a pending invite.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="inviteId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object TeamsInvitesDelete(string teamId, string inviteId);
+        Object TeamsInvitesDelete(string teamId, string inviteId, string? idempotencyKey = default);
 
         /// <summary>
         /// Withdraw a pending invite.
@@ -157,8 +166,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="inviteId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> TeamsInvitesDeleteWithHttpInfo(string teamId, string inviteId);
+        ApiResponse<Object> TeamsInvitesDeleteWithHttpInfo(string teamId, string inviteId, string? idempotencyKey = default);
         /// <summary>
         /// Teams the creator belongs to, and their role in each.
         /// </summary>
@@ -181,8 +191,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="memberUserId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object TeamsMembersDelete(string teamId, string memberUserId);
+        Object TeamsMembersDelete(string teamId, string memberUserId, string? idempotencyKey = default);
 
         /// <summary>
         /// Remove a member from a team.
@@ -193,8 +204,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="memberUserId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> TeamsMembersDeleteWithHttpInfo(string teamId, string memberUserId);
+        ApiResponse<Object> TeamsMembersDeleteWithHttpInfo(string teamId, string memberUserId, string? idempotencyKey = default);
         /// <summary>
         /// Change a member’s role.
         /// </summary>
@@ -202,8 +214,9 @@ namespace LinkyHub.Api
         /// <param name="teamId"></param>
         /// <param name="memberUserId"></param>
         /// <param name="teamsMembersUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object TeamsMembersUpdate(string teamId, string memberUserId, TeamsMembersUpdateRequest teamsMembersUpdateRequest);
+        Object TeamsMembersUpdate(string teamId, string memberUserId, TeamsMembersUpdateRequest teamsMembersUpdateRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Change a member’s role.
@@ -215,16 +228,18 @@ namespace LinkyHub.Api
         /// <param name="teamId"></param>
         /// <param name="memberUserId"></param>
         /// <param name="teamsMembersUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> TeamsMembersUpdateWithHttpInfo(string teamId, string memberUserId, TeamsMembersUpdateRequest teamsMembersUpdateRequest);
+        ApiResponse<Object> TeamsMembersUpdateWithHttpInfo(string teamId, string memberUserId, TeamsMembersUpdateRequest teamsMembersUpdateRequest, string? idempotencyKey = default);
         /// <summary>
         /// Add a profile to a team, under a new username, as a draft page.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsProfilesCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object TeamsProfilesCreate(string teamId, TeamsProfilesCreateRequest teamsProfilesCreateRequest);
+        Object TeamsProfilesCreate(string teamId, TeamsProfilesCreateRequest teamsProfilesCreateRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Add a profile to a team, under a new username, as a draft page.
@@ -235,8 +250,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsProfilesCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> TeamsProfilesCreateWithHttpInfo(string teamId, TeamsProfilesCreateRequest teamsProfilesCreateRequest);
+        ApiResponse<Object> TeamsProfilesCreateWithHttpInfo(string teamId, TeamsProfilesCreateRequest teamsProfilesCreateRequest, string? idempotencyKey = default);
         /// <summary>
         /// The extra profiles a team publishes.
         /// </summary>
@@ -261,8 +277,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object TeamsUpdate(string teamId, TeamsCreateRequest teamsCreateRequest);
+        Object TeamsUpdate(string teamId, TeamsCreateRequest teamsCreateRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Rename a team.
@@ -273,8 +290,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> TeamsUpdateWithHttpInfo(string teamId, TeamsCreateRequest teamsCreateRequest);
+        ApiResponse<Object> TeamsUpdateWithHttpInfo(string teamId, TeamsCreateRequest teamsCreateRequest, string? idempotencyKey = default);
         #endregion Synchronous Operations
     }
 
@@ -316,9 +334,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsBrandingUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> TeamsBrandingUpdateAsync(string teamId, TeamsBrandingUpdateRequest teamsBrandingUpdateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> TeamsBrandingUpdateAsync(string teamId, TeamsBrandingUpdateRequest teamsBrandingUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Set the logo and colours. Colours replace the whole set; anything but #rgb or #rrggbb is dropped.
@@ -329,9 +348,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsBrandingUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> TeamsBrandingUpdateWithHttpInfoAsync(string teamId, TeamsBrandingUpdateRequest teamsBrandingUpdateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> TeamsBrandingUpdateWithHttpInfoAsync(string teamId, TeamsBrandingUpdateRequest teamsBrandingUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Create a team, owned by the creator (Business).
         /// </summary>
@@ -340,9 +360,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> TeamsCreateAsync(TeamsCreateRequest teamsCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> TeamsCreateAsync(TeamsCreateRequest teamsCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a team, owned by the creator (Business).
@@ -352,9 +373,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> TeamsCreateWithHttpInfoAsync(TeamsCreateRequest teamsCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> TeamsCreateWithHttpInfoAsync(TeamsCreateRequest teamsCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Delete a team. Its profiles survive, detached from it.
         /// </summary>
@@ -363,9 +385,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> TeamsDeleteAsync(string teamId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> TeamsDeleteAsync(string teamId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete a team. Its profiles survive, detached from it.
@@ -375,9 +398,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> TeamsDeleteWithHttpInfoAsync(string teamId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> TeamsDeleteWithHttpInfoAsync(string teamId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// A team’s members and pending invites.
         /// </summary>
@@ -410,9 +434,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsInvitesCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> TeamsInvitesCreateAsync(string teamId, TeamsInvitesCreateRequest teamsInvitesCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> TeamsInvitesCreateAsync(string teamId, TeamsInvitesCreateRequest teamsInvitesCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Invite someone to a team.
@@ -423,9 +448,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsInvitesCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> TeamsInvitesCreateWithHttpInfoAsync(string teamId, TeamsInvitesCreateRequest teamsInvitesCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> TeamsInvitesCreateWithHttpInfoAsync(string teamId, TeamsInvitesCreateRequest teamsInvitesCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Withdraw a pending invite.
         /// </summary>
@@ -435,9 +461,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="inviteId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> TeamsInvitesDeleteAsync(string teamId, string inviteId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> TeamsInvitesDeleteAsync(string teamId, string inviteId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Withdraw a pending invite.
@@ -448,9 +475,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="inviteId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> TeamsInvitesDeleteWithHttpInfoAsync(string teamId, string inviteId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> TeamsInvitesDeleteWithHttpInfoAsync(string teamId, string inviteId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Teams the creator belongs to, and their role in each.
         /// </summary>
@@ -481,9 +509,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="memberUserId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> TeamsMembersDeleteAsync(string teamId, string memberUserId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> TeamsMembersDeleteAsync(string teamId, string memberUserId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Remove a member from a team.
@@ -494,9 +523,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="memberUserId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> TeamsMembersDeleteWithHttpInfoAsync(string teamId, string memberUserId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> TeamsMembersDeleteWithHttpInfoAsync(string teamId, string memberUserId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Change a member’s role.
         /// </summary>
@@ -507,9 +537,10 @@ namespace LinkyHub.Api
         /// <param name="teamId"></param>
         /// <param name="memberUserId"></param>
         /// <param name="teamsMembersUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> TeamsMembersUpdateAsync(string teamId, string memberUserId, TeamsMembersUpdateRequest teamsMembersUpdateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> TeamsMembersUpdateAsync(string teamId, string memberUserId, TeamsMembersUpdateRequest teamsMembersUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Change a member’s role.
@@ -521,9 +552,10 @@ namespace LinkyHub.Api
         /// <param name="teamId"></param>
         /// <param name="memberUserId"></param>
         /// <param name="teamsMembersUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> TeamsMembersUpdateWithHttpInfoAsync(string teamId, string memberUserId, TeamsMembersUpdateRequest teamsMembersUpdateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> TeamsMembersUpdateWithHttpInfoAsync(string teamId, string memberUserId, TeamsMembersUpdateRequest teamsMembersUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Add a profile to a team, under a new username, as a draft page.
         /// </summary>
@@ -533,9 +565,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsProfilesCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> TeamsProfilesCreateAsync(string teamId, TeamsProfilesCreateRequest teamsProfilesCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> TeamsProfilesCreateAsync(string teamId, TeamsProfilesCreateRequest teamsProfilesCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add a profile to a team, under a new username, as a draft page.
@@ -546,9 +579,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsProfilesCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> TeamsProfilesCreateWithHttpInfoAsync(string teamId, TeamsProfilesCreateRequest teamsProfilesCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> TeamsProfilesCreateWithHttpInfoAsync(string teamId, TeamsProfilesCreateRequest teamsProfilesCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// The extra profiles a team publishes.
         /// </summary>
@@ -581,9 +615,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> TeamsUpdateAsync(string teamId, TeamsCreateRequest teamsCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> TeamsUpdateAsync(string teamId, TeamsCreateRequest teamsCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Rename a team.
@@ -594,9 +629,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> TeamsUpdateWithHttpInfoAsync(string teamId, TeamsCreateRequest teamsCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> TeamsUpdateWithHttpInfoAsync(string teamId, TeamsCreateRequest teamsCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -955,10 +991,11 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsBrandingUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object TeamsBrandingUpdate(string teamId, TeamsBrandingUpdateRequest teamsBrandingUpdateRequest)
+        public Object TeamsBrandingUpdate(string teamId, TeamsBrandingUpdateRequest teamsBrandingUpdateRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = TeamsBrandingUpdateWithHttpInfo(teamId, teamsBrandingUpdateRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = TeamsBrandingUpdateWithHttpInfo(teamId, teamsBrandingUpdateRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -968,8 +1005,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsBrandingUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> TeamsBrandingUpdateWithHttpInfo(string teamId, TeamsBrandingUpdateRequest teamsBrandingUpdateRequest)
+        public LinkyHub.Client.ApiResponse<Object> TeamsBrandingUpdateWithHttpInfo(string teamId, TeamsBrandingUpdateRequest teamsBrandingUpdateRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'teamId' is set
             if (teamId == null)
@@ -997,6 +1035,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("teamId", LinkyHub.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = teamsBrandingUpdateRequest;
 
             // authentication (personalKey) required
@@ -1030,11 +1072,12 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsBrandingUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> TeamsBrandingUpdateAsync(string teamId, TeamsBrandingUpdateRequest teamsBrandingUpdateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> TeamsBrandingUpdateAsync(string teamId, TeamsBrandingUpdateRequest teamsBrandingUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await TeamsBrandingUpdateWithHttpInfoAsync(teamId, teamsBrandingUpdateRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await TeamsBrandingUpdateWithHttpInfoAsync(teamId, teamsBrandingUpdateRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1044,9 +1087,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsBrandingUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> TeamsBrandingUpdateWithHttpInfoAsync(string teamId, TeamsBrandingUpdateRequest teamsBrandingUpdateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> TeamsBrandingUpdateWithHttpInfoAsync(string teamId, TeamsBrandingUpdateRequest teamsBrandingUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'teamId' is set
             if (teamId == null)
@@ -1076,6 +1120,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("teamId", LinkyHub.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = teamsBrandingUpdateRequest;
 
             // authentication (personalKey) required
@@ -1109,10 +1157,11 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object TeamsCreate(TeamsCreateRequest teamsCreateRequest)
+        public Object TeamsCreate(TeamsCreateRequest teamsCreateRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = TeamsCreateWithHttpInfo(teamsCreateRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = TeamsCreateWithHttpInfo(teamsCreateRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -1121,8 +1170,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> TeamsCreateWithHttpInfo(TeamsCreateRequest teamsCreateRequest)
+        public LinkyHub.Client.ApiResponse<Object> TeamsCreateWithHttpInfo(TeamsCreateRequest teamsCreateRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'teamsCreateRequest' is set
             if (teamsCreateRequest == null)
@@ -1145,6 +1195,10 @@ namespace LinkyHub.Api
             var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = teamsCreateRequest;
 
             // authentication (personalKey) required
@@ -1177,11 +1231,12 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> TeamsCreateAsync(TeamsCreateRequest teamsCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> TeamsCreateAsync(TeamsCreateRequest teamsCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await TeamsCreateWithHttpInfoAsync(teamsCreateRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await TeamsCreateWithHttpInfoAsync(teamsCreateRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1190,9 +1245,10 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> TeamsCreateWithHttpInfoAsync(TeamsCreateRequest teamsCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> TeamsCreateWithHttpInfoAsync(TeamsCreateRequest teamsCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'teamsCreateRequest' is set
             if (teamsCreateRequest == null)
@@ -1217,6 +1273,10 @@ namespace LinkyHub.Api
             var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = teamsCreateRequest;
 
             // authentication (personalKey) required
@@ -1250,10 +1310,11 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object TeamsDelete(string teamId)
+        public Object TeamsDelete(string teamId, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = TeamsDeleteWithHttpInfo(teamId);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = TeamsDeleteWithHttpInfo(teamId, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -1262,8 +1323,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> TeamsDeleteWithHttpInfo(string teamId)
+        public LinkyHub.Client.ApiResponse<Object> TeamsDeleteWithHttpInfo(string teamId, string? idempotencyKey = default)
         {
             // verify the required parameter 'teamId' is set
             if (teamId == null)
@@ -1286,6 +1348,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("teamId", LinkyHub.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -1317,11 +1383,12 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> TeamsDeleteAsync(string teamId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> TeamsDeleteAsync(string teamId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await TeamsDeleteWithHttpInfoAsync(teamId, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await TeamsDeleteWithHttpInfoAsync(teamId, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1330,9 +1397,10 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> TeamsDeleteWithHttpInfoAsync(string teamId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> TeamsDeleteWithHttpInfoAsync(string teamId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'teamId' is set
             if (teamId == null)
@@ -1357,6 +1425,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("teamId", LinkyHub.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -1529,10 +1601,11 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsInvitesCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object TeamsInvitesCreate(string teamId, TeamsInvitesCreateRequest teamsInvitesCreateRequest)
+        public Object TeamsInvitesCreate(string teamId, TeamsInvitesCreateRequest teamsInvitesCreateRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = TeamsInvitesCreateWithHttpInfo(teamId, teamsInvitesCreateRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = TeamsInvitesCreateWithHttpInfo(teamId, teamsInvitesCreateRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -1542,8 +1615,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsInvitesCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> TeamsInvitesCreateWithHttpInfo(string teamId, TeamsInvitesCreateRequest teamsInvitesCreateRequest)
+        public LinkyHub.Client.ApiResponse<Object> TeamsInvitesCreateWithHttpInfo(string teamId, TeamsInvitesCreateRequest teamsInvitesCreateRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'teamId' is set
             if (teamId == null)
@@ -1571,6 +1645,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("teamId", LinkyHub.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = teamsInvitesCreateRequest;
 
             // authentication (personalKey) required
@@ -1604,11 +1682,12 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsInvitesCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> TeamsInvitesCreateAsync(string teamId, TeamsInvitesCreateRequest teamsInvitesCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> TeamsInvitesCreateAsync(string teamId, TeamsInvitesCreateRequest teamsInvitesCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await TeamsInvitesCreateWithHttpInfoAsync(teamId, teamsInvitesCreateRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await TeamsInvitesCreateWithHttpInfoAsync(teamId, teamsInvitesCreateRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1618,9 +1697,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsInvitesCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> TeamsInvitesCreateWithHttpInfoAsync(string teamId, TeamsInvitesCreateRequest teamsInvitesCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> TeamsInvitesCreateWithHttpInfoAsync(string teamId, TeamsInvitesCreateRequest teamsInvitesCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'teamId' is set
             if (teamId == null)
@@ -1650,6 +1730,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("teamId", LinkyHub.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = teamsInvitesCreateRequest;
 
             // authentication (personalKey) required
@@ -1684,10 +1768,11 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="inviteId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object TeamsInvitesDelete(string teamId, string inviteId)
+        public Object TeamsInvitesDelete(string teamId, string inviteId, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = TeamsInvitesDeleteWithHttpInfo(teamId, inviteId);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = TeamsInvitesDeleteWithHttpInfo(teamId, inviteId, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -1697,8 +1782,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="inviteId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> TeamsInvitesDeleteWithHttpInfo(string teamId, string inviteId)
+        public LinkyHub.Client.ApiResponse<Object> TeamsInvitesDeleteWithHttpInfo(string teamId, string inviteId, string? idempotencyKey = default)
         {
             // verify the required parameter 'teamId' is set
             if (teamId == null)
@@ -1726,6 +1812,10 @@ namespace LinkyHub.Api
 
             localVarRequestOptions.PathParameters.Add("teamId", LinkyHub.Client.ClientUtils.ParameterToString(teamId)); // path parameter
             localVarRequestOptions.PathParameters.Add("inviteId", LinkyHub.Client.ClientUtils.ParameterToString(inviteId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -1758,11 +1848,12 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="inviteId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> TeamsInvitesDeleteAsync(string teamId, string inviteId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> TeamsInvitesDeleteAsync(string teamId, string inviteId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await TeamsInvitesDeleteWithHttpInfoAsync(teamId, inviteId, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await TeamsInvitesDeleteWithHttpInfoAsync(teamId, inviteId, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1772,9 +1863,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="inviteId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> TeamsInvitesDeleteWithHttpInfoAsync(string teamId, string inviteId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> TeamsInvitesDeleteWithHttpInfoAsync(string teamId, string inviteId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'teamId' is set
             if (teamId == null)
@@ -1804,6 +1896,10 @@ namespace LinkyHub.Api
 
             localVarRequestOptions.PathParameters.Add("teamId", LinkyHub.Client.ClientUtils.ParameterToString(teamId)); // path parameter
             localVarRequestOptions.PathParameters.Add("inviteId", LinkyHub.Client.ClientUtils.ParameterToString(inviteId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -1962,10 +2058,11 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="memberUserId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object TeamsMembersDelete(string teamId, string memberUserId)
+        public Object TeamsMembersDelete(string teamId, string memberUserId, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = TeamsMembersDeleteWithHttpInfo(teamId, memberUserId);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = TeamsMembersDeleteWithHttpInfo(teamId, memberUserId, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -1975,8 +2072,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="memberUserId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> TeamsMembersDeleteWithHttpInfo(string teamId, string memberUserId)
+        public LinkyHub.Client.ApiResponse<Object> TeamsMembersDeleteWithHttpInfo(string teamId, string memberUserId, string? idempotencyKey = default)
         {
             // verify the required parameter 'teamId' is set
             if (teamId == null)
@@ -2004,6 +2102,10 @@ namespace LinkyHub.Api
 
             localVarRequestOptions.PathParameters.Add("teamId", LinkyHub.Client.ClientUtils.ParameterToString(teamId)); // path parameter
             localVarRequestOptions.PathParameters.Add("memberUserId", LinkyHub.Client.ClientUtils.ParameterToString(memberUserId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -2036,11 +2138,12 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="memberUserId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> TeamsMembersDeleteAsync(string teamId, string memberUserId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> TeamsMembersDeleteAsync(string teamId, string memberUserId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await TeamsMembersDeleteWithHttpInfoAsync(teamId, memberUserId, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await TeamsMembersDeleteWithHttpInfoAsync(teamId, memberUserId, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2050,9 +2153,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="memberUserId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> TeamsMembersDeleteWithHttpInfoAsync(string teamId, string memberUserId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> TeamsMembersDeleteWithHttpInfoAsync(string teamId, string memberUserId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'teamId' is set
             if (teamId == null)
@@ -2082,6 +2186,10 @@ namespace LinkyHub.Api
 
             localVarRequestOptions.PathParameters.Add("teamId", LinkyHub.Client.ClientUtils.ParameterToString(teamId)); // path parameter
             localVarRequestOptions.PathParameters.Add("memberUserId", LinkyHub.Client.ClientUtils.ParameterToString(memberUserId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -2116,10 +2224,11 @@ namespace LinkyHub.Api
         /// <param name="teamId"></param>
         /// <param name="memberUserId"></param>
         /// <param name="teamsMembersUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object TeamsMembersUpdate(string teamId, string memberUserId, TeamsMembersUpdateRequest teamsMembersUpdateRequest)
+        public Object TeamsMembersUpdate(string teamId, string memberUserId, TeamsMembersUpdateRequest teamsMembersUpdateRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = TeamsMembersUpdateWithHttpInfo(teamId, memberUserId, teamsMembersUpdateRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = TeamsMembersUpdateWithHttpInfo(teamId, memberUserId, teamsMembersUpdateRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -2130,8 +2239,9 @@ namespace LinkyHub.Api
         /// <param name="teamId"></param>
         /// <param name="memberUserId"></param>
         /// <param name="teamsMembersUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> TeamsMembersUpdateWithHttpInfo(string teamId, string memberUserId, TeamsMembersUpdateRequest teamsMembersUpdateRequest)
+        public LinkyHub.Client.ApiResponse<Object> TeamsMembersUpdateWithHttpInfo(string teamId, string memberUserId, TeamsMembersUpdateRequest teamsMembersUpdateRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'teamId' is set
             if (teamId == null)
@@ -2164,6 +2274,10 @@ namespace LinkyHub.Api
 
             localVarRequestOptions.PathParameters.Add("teamId", LinkyHub.Client.ClientUtils.ParameterToString(teamId)); // path parameter
             localVarRequestOptions.PathParameters.Add("memberUserId", LinkyHub.Client.ClientUtils.ParameterToString(memberUserId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = teamsMembersUpdateRequest;
 
             // authentication (personalKey) required
@@ -2198,11 +2312,12 @@ namespace LinkyHub.Api
         /// <param name="teamId"></param>
         /// <param name="memberUserId"></param>
         /// <param name="teamsMembersUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> TeamsMembersUpdateAsync(string teamId, string memberUserId, TeamsMembersUpdateRequest teamsMembersUpdateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> TeamsMembersUpdateAsync(string teamId, string memberUserId, TeamsMembersUpdateRequest teamsMembersUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await TeamsMembersUpdateWithHttpInfoAsync(teamId, memberUserId, teamsMembersUpdateRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await TeamsMembersUpdateWithHttpInfoAsync(teamId, memberUserId, teamsMembersUpdateRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2213,9 +2328,10 @@ namespace LinkyHub.Api
         /// <param name="teamId"></param>
         /// <param name="memberUserId"></param>
         /// <param name="teamsMembersUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> TeamsMembersUpdateWithHttpInfoAsync(string teamId, string memberUserId, TeamsMembersUpdateRequest teamsMembersUpdateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> TeamsMembersUpdateWithHttpInfoAsync(string teamId, string memberUserId, TeamsMembersUpdateRequest teamsMembersUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'teamId' is set
             if (teamId == null)
@@ -2250,6 +2366,10 @@ namespace LinkyHub.Api
 
             localVarRequestOptions.PathParameters.Add("teamId", LinkyHub.Client.ClientUtils.ParameterToString(teamId)); // path parameter
             localVarRequestOptions.PathParameters.Add("memberUserId", LinkyHub.Client.ClientUtils.ParameterToString(memberUserId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = teamsMembersUpdateRequest;
 
             // authentication (personalKey) required
@@ -2284,10 +2404,11 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsProfilesCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object TeamsProfilesCreate(string teamId, TeamsProfilesCreateRequest teamsProfilesCreateRequest)
+        public Object TeamsProfilesCreate(string teamId, TeamsProfilesCreateRequest teamsProfilesCreateRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = TeamsProfilesCreateWithHttpInfo(teamId, teamsProfilesCreateRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = TeamsProfilesCreateWithHttpInfo(teamId, teamsProfilesCreateRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -2297,8 +2418,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsProfilesCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> TeamsProfilesCreateWithHttpInfo(string teamId, TeamsProfilesCreateRequest teamsProfilesCreateRequest)
+        public LinkyHub.Client.ApiResponse<Object> TeamsProfilesCreateWithHttpInfo(string teamId, TeamsProfilesCreateRequest teamsProfilesCreateRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'teamId' is set
             if (teamId == null)
@@ -2326,6 +2448,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("teamId", LinkyHub.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = teamsProfilesCreateRequest;
 
             // authentication (personalKey) required
@@ -2359,11 +2485,12 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsProfilesCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> TeamsProfilesCreateAsync(string teamId, TeamsProfilesCreateRequest teamsProfilesCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> TeamsProfilesCreateAsync(string teamId, TeamsProfilesCreateRequest teamsProfilesCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await TeamsProfilesCreateWithHttpInfoAsync(teamId, teamsProfilesCreateRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await TeamsProfilesCreateWithHttpInfoAsync(teamId, teamsProfilesCreateRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2373,9 +2500,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsProfilesCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> TeamsProfilesCreateWithHttpInfoAsync(string teamId, TeamsProfilesCreateRequest teamsProfilesCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> TeamsProfilesCreateWithHttpInfoAsync(string teamId, TeamsProfilesCreateRequest teamsProfilesCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'teamId' is set
             if (teamId == null)
@@ -2405,6 +2533,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("teamId", LinkyHub.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = teamsProfilesCreateRequest;
 
             // authentication (personalKey) required
@@ -2578,10 +2710,11 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object TeamsUpdate(string teamId, TeamsCreateRequest teamsCreateRequest)
+        public Object TeamsUpdate(string teamId, TeamsCreateRequest teamsCreateRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = TeamsUpdateWithHttpInfo(teamId, teamsCreateRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = TeamsUpdateWithHttpInfo(teamId, teamsCreateRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -2591,8 +2724,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> TeamsUpdateWithHttpInfo(string teamId, TeamsCreateRequest teamsCreateRequest)
+        public LinkyHub.Client.ApiResponse<Object> TeamsUpdateWithHttpInfo(string teamId, TeamsCreateRequest teamsCreateRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'teamId' is set
             if (teamId == null)
@@ -2620,6 +2754,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("teamId", LinkyHub.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = teamsCreateRequest;
 
             // authentication (personalKey) required
@@ -2653,11 +2791,12 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> TeamsUpdateAsync(string teamId, TeamsCreateRequest teamsCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> TeamsUpdateAsync(string teamId, TeamsCreateRequest teamsCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await TeamsUpdateWithHttpInfoAsync(teamId, teamsCreateRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await TeamsUpdateWithHttpInfoAsync(teamId, teamsCreateRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2667,9 +2806,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId"></param>
         /// <param name="teamsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> TeamsUpdateWithHttpInfoAsync(string teamId, TeamsCreateRequest teamsCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> TeamsUpdateWithHttpInfoAsync(string teamId, TeamsCreateRequest teamsCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'teamId' is set
             if (teamId == null)
@@ -2699,6 +2839,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("teamId", LinkyHub.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = teamsCreateRequest;
 
             // authentication (personalKey) required

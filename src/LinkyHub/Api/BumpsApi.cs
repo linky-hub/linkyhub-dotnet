@@ -32,8 +32,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bumpsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object BumpsCreate(BumpsCreateRequest bumpsCreateRequest);
+        Object BumpsCreate(BumpsCreateRequest bumpsCreateRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Offer one of the creator’s products as a checkout add-on.
@@ -43,15 +44,17 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bumpsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> BumpsCreateWithHttpInfo(BumpsCreateRequest bumpsCreateRequest);
+        ApiResponse<Object> BumpsCreateWithHttpInfo(BumpsCreateRequest bumpsCreateRequest, string? idempotencyKey = default);
         /// <summary>
         /// Delete an order bump.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bumpId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object BumpsDelete(string bumpId);
+        Object BumpsDelete(string bumpId, string? idempotencyKey = default);
 
         /// <summary>
         /// Delete an order bump.
@@ -61,8 +64,9 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bumpId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> BumpsDeleteWithHttpInfo(string bumpId);
+        ApiResponse<Object> BumpsDeleteWithHttpInfo(string bumpId, string? idempotencyKey = default);
         /// <summary>
         /// Order bumps: discounted add-ons offered at checkout.
         /// </summary>
@@ -85,8 +89,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bumpId"></param>
         /// <param name="discountsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object BumpsUpdate(string bumpId, DiscountsUpdateRequest discountsUpdateRequest);
+        Object BumpsUpdate(string bumpId, DiscountsUpdateRequest discountsUpdateRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Switch an order bump on or off.
@@ -97,8 +102,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bumpId"></param>
         /// <param name="discountsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> BumpsUpdateWithHttpInfo(string bumpId, DiscountsUpdateRequest discountsUpdateRequest);
+        ApiResponse<Object> BumpsUpdateWithHttpInfo(string bumpId, DiscountsUpdateRequest discountsUpdateRequest, string? idempotencyKey = default);
         #endregion Synchronous Operations
     }
 
@@ -116,9 +122,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bumpsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> BumpsCreateAsync(BumpsCreateRequest bumpsCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> BumpsCreateAsync(BumpsCreateRequest bumpsCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Offer one of the creator’s products as a checkout add-on.
@@ -128,9 +135,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bumpsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> BumpsCreateWithHttpInfoAsync(BumpsCreateRequest bumpsCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> BumpsCreateWithHttpInfoAsync(BumpsCreateRequest bumpsCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Delete an order bump.
         /// </summary>
@@ -139,9 +147,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bumpId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> BumpsDeleteAsync(string bumpId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> BumpsDeleteAsync(string bumpId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete an order bump.
@@ -151,9 +160,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bumpId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> BumpsDeleteWithHttpInfoAsync(string bumpId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> BumpsDeleteWithHttpInfoAsync(string bumpId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Order bumps: discounted add-ons offered at checkout.
         /// </summary>
@@ -184,9 +194,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bumpId"></param>
         /// <param name="discountsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> BumpsUpdateAsync(string bumpId, DiscountsUpdateRequest discountsUpdateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> BumpsUpdateAsync(string bumpId, DiscountsUpdateRequest discountsUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Switch an order bump on or off.
@@ -197,9 +208,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bumpId"></param>
         /// <param name="discountsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> BumpsUpdateWithHttpInfoAsync(string bumpId, DiscountsUpdateRequest discountsUpdateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> BumpsUpdateWithHttpInfoAsync(string bumpId, DiscountsUpdateRequest discountsUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -418,10 +430,11 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bumpsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object BumpsCreate(BumpsCreateRequest bumpsCreateRequest)
+        public Object BumpsCreate(BumpsCreateRequest bumpsCreateRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = BumpsCreateWithHttpInfo(bumpsCreateRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = BumpsCreateWithHttpInfo(bumpsCreateRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -430,8 +443,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bumpsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> BumpsCreateWithHttpInfo(BumpsCreateRequest bumpsCreateRequest)
+        public LinkyHub.Client.ApiResponse<Object> BumpsCreateWithHttpInfo(BumpsCreateRequest bumpsCreateRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'bumpsCreateRequest' is set
             if (bumpsCreateRequest == null)
@@ -454,6 +468,10 @@ namespace LinkyHub.Api
             var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = bumpsCreateRequest;
 
             // authentication (personalKey) required
@@ -486,11 +504,12 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bumpsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> BumpsCreateAsync(BumpsCreateRequest bumpsCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> BumpsCreateAsync(BumpsCreateRequest bumpsCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BumpsCreateWithHttpInfoAsync(bumpsCreateRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BumpsCreateWithHttpInfoAsync(bumpsCreateRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -499,9 +518,10 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bumpsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BumpsCreateWithHttpInfoAsync(BumpsCreateRequest bumpsCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BumpsCreateWithHttpInfoAsync(BumpsCreateRequest bumpsCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'bumpsCreateRequest' is set
             if (bumpsCreateRequest == null)
@@ -526,6 +546,10 @@ namespace LinkyHub.Api
             var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = bumpsCreateRequest;
 
             // authentication (personalKey) required
@@ -559,10 +583,11 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bumpId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object BumpsDelete(string bumpId)
+        public Object BumpsDelete(string bumpId, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = BumpsDeleteWithHttpInfo(bumpId);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = BumpsDeleteWithHttpInfo(bumpId, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -571,8 +596,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bumpId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> BumpsDeleteWithHttpInfo(string bumpId)
+        public LinkyHub.Client.ApiResponse<Object> BumpsDeleteWithHttpInfo(string bumpId, string? idempotencyKey = default)
         {
             // verify the required parameter 'bumpId' is set
             if (bumpId == null)
@@ -595,6 +621,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("bumpId", LinkyHub.Client.ClientUtils.ParameterToString(bumpId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -626,11 +656,12 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bumpId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> BumpsDeleteAsync(string bumpId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> BumpsDeleteAsync(string bumpId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BumpsDeleteWithHttpInfoAsync(bumpId, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BumpsDeleteWithHttpInfoAsync(bumpId, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -639,9 +670,10 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bumpId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BumpsDeleteWithHttpInfoAsync(string bumpId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BumpsDeleteWithHttpInfoAsync(string bumpId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'bumpId' is set
             if (bumpId == null)
@@ -666,6 +698,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("bumpId", LinkyHub.Client.ClientUtils.ParameterToString(bumpId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -824,10 +860,11 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bumpId"></param>
         /// <param name="discountsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object BumpsUpdate(string bumpId, DiscountsUpdateRequest discountsUpdateRequest)
+        public Object BumpsUpdate(string bumpId, DiscountsUpdateRequest discountsUpdateRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = BumpsUpdateWithHttpInfo(bumpId, discountsUpdateRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = BumpsUpdateWithHttpInfo(bumpId, discountsUpdateRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -837,8 +874,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bumpId"></param>
         /// <param name="discountsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> BumpsUpdateWithHttpInfo(string bumpId, DiscountsUpdateRequest discountsUpdateRequest)
+        public LinkyHub.Client.ApiResponse<Object> BumpsUpdateWithHttpInfo(string bumpId, DiscountsUpdateRequest discountsUpdateRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'bumpId' is set
             if (bumpId == null)
@@ -866,6 +904,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("bumpId", LinkyHub.Client.ClientUtils.ParameterToString(bumpId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = discountsUpdateRequest;
 
             // authentication (personalKey) required
@@ -899,11 +941,12 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bumpId"></param>
         /// <param name="discountsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> BumpsUpdateAsync(string bumpId, DiscountsUpdateRequest discountsUpdateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> BumpsUpdateAsync(string bumpId, DiscountsUpdateRequest discountsUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BumpsUpdateWithHttpInfoAsync(bumpId, discountsUpdateRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BumpsUpdateWithHttpInfoAsync(bumpId, discountsUpdateRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -913,9 +956,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bumpId"></param>
         /// <param name="discountsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BumpsUpdateWithHttpInfoAsync(string bumpId, DiscountsUpdateRequest discountsUpdateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BumpsUpdateWithHttpInfoAsync(string bumpId, DiscountsUpdateRequest discountsUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'bumpId' is set
             if (bumpId == null)
@@ -945,6 +989,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("bumpId", LinkyHub.Client.ClientUtils.ParameterToString(bumpId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = discountsUpdateRequest;
 
             // authentication (personalKey) required

@@ -33,8 +33,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksAudienceRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object BlocksAudience(string blockId, BlocksAudienceRequest blocksAudienceRequest);
+        Object BlocksAudience(string blockId, BlocksAudienceRequest blocksAudienceRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Show a block only to some countries or devices. Empty lists show it to everyone.
@@ -45,15 +46,17 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksAudienceRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> BlocksAudienceWithHttpInfo(string blockId, BlocksAudienceRequest blocksAudienceRequest);
+        ApiResponse<Object> BlocksAudienceWithHttpInfo(string blockId, BlocksAudienceRequest blocksAudienceRequest, string? idempotencyKey = default);
         /// <summary>
         /// Turn on a CHAT block by setting up the creator’s live chat. Replies are read in the Linky Hub dashboard.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object BlocksConnectChat(string blockId);
+        Object BlocksConnectChat(string blockId, string? idempotencyKey = default);
 
         /// <summary>
         /// Turn on a CHAT block by setting up the creator’s live chat. Replies are read in the Linky Hub dashboard.
@@ -63,16 +66,18 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> BlocksConnectChatWithHttpInfo(string blockId);
+        ApiResponse<Object> BlocksConnectChatWithHttpInfo(string blockId, string? idempotencyKey = default);
         /// <summary>
         /// Add a block to a page, after another block or at the end. Visible as soon as the page is published.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pageId"></param>
         /// <param name="blocksCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object BlocksCreate(string pageId, BlocksCreateRequest blocksCreateRequest);
+        Object BlocksCreate(string pageId, BlocksCreateRequest blocksCreateRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Add a block to a page, after another block or at the end. Visible as soon as the page is published.
@@ -83,15 +88,17 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pageId"></param>
         /// <param name="blocksCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> BlocksCreateWithHttpInfo(string pageId, BlocksCreateRequest blocksCreateRequest);
+        ApiResponse<Object> BlocksCreateWithHttpInfo(string pageId, BlocksCreateRequest blocksCreateRequest, string? idempotencyKey = default);
         /// <summary>
         /// Remove a block. A product block takes its product with it.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object BlocksDelete(string blockId);
+        Object BlocksDelete(string blockId, string? idempotencyKey = default);
 
         /// <summary>
         /// Remove a block. A product block takes its product with it.
@@ -101,15 +108,17 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> BlocksDeleteWithHttpInfo(string blockId);
+        ApiResponse<Object> BlocksDeleteWithHttpInfo(string blockId, string? idempotencyKey = default);
         /// <summary>
         /// Copy a block, placing the copy straight after it.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object BlocksDuplicate(string blockId);
+        Object BlocksDuplicate(string blockId, string? idempotencyKey = default);
 
         /// <summary>
         /// Copy a block, placing the copy straight after it.
@@ -119,16 +128,18 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> BlocksDuplicateWithHttpInfo(string blockId);
+        ApiResponse<Object> BlocksDuplicateWithHttpInfo(string blockId, string? idempotencyKey = default);
         /// <summary>
         /// Move a block between two others. Positions are computed here; never send one.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksMoveRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object BlocksMove(string blockId, BlocksMoveRequest blocksMoveRequest);
+        Object BlocksMove(string blockId, BlocksMoveRequest blocksMoveRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Move a block between two others. Positions are computed here; never send one.
@@ -139,16 +150,18 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksMoveRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> BlocksMoveWithHttpInfo(string blockId, BlocksMoveRequest blocksMoveRequest);
+        ApiResponse<Object> BlocksMoveWithHttpInfo(string blockId, BlocksMoveRequest blocksMoveRequest, string? idempotencyKey = default);
         /// <summary>
         /// Put a password on a link block, or null to remove it.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksPasswordRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object BlocksPassword(string blockId, BlocksPasswordRequest blocksPasswordRequest);
+        Object BlocksPassword(string blockId, BlocksPasswordRequest blocksPasswordRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Put a password on a link block, or null to remove it.
@@ -159,16 +172,56 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksPasswordRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> BlocksPasswordWithHttpInfo(string blockId, BlocksPasswordRequest blocksPasswordRequest);
+        ApiResponse<Object> BlocksPasswordWithHttpInfo(string blockId, BlocksPasswordRequest blocksPasswordRequest, string? idempotencyKey = default);
+        /// <summary>
+        /// Override one block’s look, for any block type: text, background, button, accent and border colours, radius, padding, font and an animation preset; device shows it on mobile or desktop only; responsive holds per-device settings overrides (e.g. { desktop: { layout: \&quot;grid2\&quot; } }) checked against the block’s schema. null clears it.
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="blockId"></param>
+        /// <param name="blocksStyleRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <returns>Object</returns>
+        Object BlocksStyle(string blockId, BlocksStyleRequest blocksStyleRequest, string? idempotencyKey = default);
+
+        /// <summary>
+        /// Override one block’s look, for any block type: text, background, button, accent and border colours, radius, padding, font and an animation preset; device shows it on mobile or desktop only; responsive holds per-device settings overrides (e.g. { desktop: { layout: \&quot;grid2\&quot; } }) checked against the block’s schema. null clears it.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="blockId"></param>
+        /// <param name="blocksStyleRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <returns>ApiResponse of Object</returns>
+        ApiResponse<Object> BlocksStyleWithHttpInfo(string blockId, BlocksStyleRequest blocksStyleRequest, string? idempotencyKey = default);
+        /// <summary>
+        /// Every block type: what it is for, whether it needs Pro, whether a page can hold more than one, its settings as JSON Schema (with defaults) and the editor fields that set them.
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>Object</returns>
+        Object BlocksTypes();
+
+        /// <summary>
+        /// Every block type: what it is for, whether it needs Pro, whether a page can hold more than one, its settings as JSON Schema (with defaults) and the editor fields that set them.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of Object</returns>
+        ApiResponse<Object> BlocksTypesWithHttpInfo();
         /// <summary>
         /// Change a block’s settings, hide or show it, or schedule when it is visible.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object BlocksUpdate(string blockId, BlocksUpdateRequest blocksUpdateRequest);
+        Object BlocksUpdate(string blockId, BlocksUpdateRequest blocksUpdateRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Change a block’s settings, hide or show it, or schedule when it is visible.
@@ -179,8 +232,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> BlocksUpdateWithHttpInfo(string blockId, BlocksUpdateRequest blocksUpdateRequest);
+        ApiResponse<Object> BlocksUpdateWithHttpInfo(string blockId, BlocksUpdateRequest blocksUpdateRequest, string? idempotencyKey = default);
         #endregion Synchronous Operations
     }
 
@@ -199,9 +253,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksAudienceRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> BlocksAudienceAsync(string blockId, BlocksAudienceRequest blocksAudienceRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> BlocksAudienceAsync(string blockId, BlocksAudienceRequest blocksAudienceRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Show a block only to some countries or devices. Empty lists show it to everyone.
@@ -212,9 +267,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksAudienceRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> BlocksAudienceWithHttpInfoAsync(string blockId, BlocksAudienceRequest blocksAudienceRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> BlocksAudienceWithHttpInfoAsync(string blockId, BlocksAudienceRequest blocksAudienceRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Turn on a CHAT block by setting up the creator’s live chat. Replies are read in the Linky Hub dashboard.
         /// </summary>
@@ -223,9 +279,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> BlocksConnectChatAsync(string blockId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> BlocksConnectChatAsync(string blockId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Turn on a CHAT block by setting up the creator’s live chat. Replies are read in the Linky Hub dashboard.
@@ -235,9 +292,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> BlocksConnectChatWithHttpInfoAsync(string blockId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> BlocksConnectChatWithHttpInfoAsync(string blockId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Add a block to a page, after another block or at the end. Visible as soon as the page is published.
         /// </summary>
@@ -247,9 +305,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pageId"></param>
         /// <param name="blocksCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> BlocksCreateAsync(string pageId, BlocksCreateRequest blocksCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> BlocksCreateAsync(string pageId, BlocksCreateRequest blocksCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add a block to a page, after another block or at the end. Visible as soon as the page is published.
@@ -260,9 +319,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pageId"></param>
         /// <param name="blocksCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> BlocksCreateWithHttpInfoAsync(string pageId, BlocksCreateRequest blocksCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> BlocksCreateWithHttpInfoAsync(string pageId, BlocksCreateRequest blocksCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Remove a block. A product block takes its product with it.
         /// </summary>
@@ -271,9 +331,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> BlocksDeleteAsync(string blockId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> BlocksDeleteAsync(string blockId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Remove a block. A product block takes its product with it.
@@ -283,9 +344,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> BlocksDeleteWithHttpInfoAsync(string blockId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> BlocksDeleteWithHttpInfoAsync(string blockId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Copy a block, placing the copy straight after it.
         /// </summary>
@@ -294,9 +356,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> BlocksDuplicateAsync(string blockId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> BlocksDuplicateAsync(string blockId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Copy a block, placing the copy straight after it.
@@ -306,9 +369,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> BlocksDuplicateWithHttpInfoAsync(string blockId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> BlocksDuplicateWithHttpInfoAsync(string blockId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Move a block between two others. Positions are computed here; never send one.
         /// </summary>
@@ -318,9 +382,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksMoveRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> BlocksMoveAsync(string blockId, BlocksMoveRequest blocksMoveRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> BlocksMoveAsync(string blockId, BlocksMoveRequest blocksMoveRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Move a block between two others. Positions are computed here; never send one.
@@ -331,9 +396,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksMoveRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> BlocksMoveWithHttpInfoAsync(string blockId, BlocksMoveRequest blocksMoveRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> BlocksMoveWithHttpInfoAsync(string blockId, BlocksMoveRequest blocksMoveRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Put a password on a link block, or null to remove it.
         /// </summary>
@@ -343,9 +409,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksPasswordRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> BlocksPasswordAsync(string blockId, BlocksPasswordRequest blocksPasswordRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> BlocksPasswordAsync(string blockId, BlocksPasswordRequest blocksPasswordRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Put a password on a link block, or null to remove it.
@@ -356,9 +423,58 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksPasswordRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> BlocksPasswordWithHttpInfoAsync(string blockId, BlocksPasswordRequest blocksPasswordRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> BlocksPasswordWithHttpInfoAsync(string blockId, BlocksPasswordRequest blocksPasswordRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Override one block’s look, for any block type: text, background, button, accent and border colours, radius, padding, font and an animation preset; device shows it on mobile or desktop only; responsive holds per-device settings overrides (e.g. { desktop: { layout: \&quot;grid2\&quot; } }) checked against the block’s schema. null clears it.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="blockId"></param>
+        /// <param name="blocksStyleRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Object</returns>
+        System.Threading.Tasks.Task<Object> BlocksStyleAsync(string blockId, BlocksStyleRequest blocksStyleRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Override one block’s look, for any block type: text, background, button, accent and border colours, radius, padding, font and an animation preset; device shows it on mobile or desktop only; responsive holds per-device settings overrides (e.g. { desktop: { layout: \&quot;grid2\&quot; } }) checked against the block’s schema. null clears it.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="blockId"></param>
+        /// <param name="blocksStyleRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Object)</returns>
+        System.Threading.Tasks.Task<ApiResponse<Object>> BlocksStyleWithHttpInfoAsync(string blockId, BlocksStyleRequest blocksStyleRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Every block type: what it is for, whether it needs Pro, whether a page can hold more than one, its settings as JSON Schema (with defaults) and the editor fields that set them.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Object</returns>
+        System.Threading.Tasks.Task<Object> BlocksTypesAsync(System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Every block type: what it is for, whether it needs Pro, whether a page can hold more than one, its settings as JSON Schema (with defaults) and the editor fields that set them.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Object)</returns>
+        System.Threading.Tasks.Task<ApiResponse<Object>> BlocksTypesWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Change a block’s settings, hide or show it, or schedule when it is visible.
         /// </summary>
@@ -368,9 +484,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> BlocksUpdateAsync(string blockId, BlocksUpdateRequest blocksUpdateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> BlocksUpdateAsync(string blockId, BlocksUpdateRequest blocksUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Change a block’s settings, hide or show it, or schedule when it is visible.
@@ -381,9 +498,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> BlocksUpdateWithHttpInfoAsync(string blockId, BlocksUpdateRequest blocksUpdateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> BlocksUpdateWithHttpInfoAsync(string blockId, BlocksUpdateRequest blocksUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -603,10 +721,11 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksAudienceRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object BlocksAudience(string blockId, BlocksAudienceRequest blocksAudienceRequest)
+        public Object BlocksAudience(string blockId, BlocksAudienceRequest blocksAudienceRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = BlocksAudienceWithHttpInfo(blockId, blocksAudienceRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = BlocksAudienceWithHttpInfo(blockId, blocksAudienceRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -616,8 +735,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksAudienceRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> BlocksAudienceWithHttpInfo(string blockId, BlocksAudienceRequest blocksAudienceRequest)
+        public LinkyHub.Client.ApiResponse<Object> BlocksAudienceWithHttpInfo(string blockId, BlocksAudienceRequest blocksAudienceRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'blockId' is set
             if (blockId == null)
@@ -645,6 +765,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("blockId", LinkyHub.Client.ClientUtils.ParameterToString(blockId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = blocksAudienceRequest;
 
             // authentication (personalKey) required
@@ -678,11 +802,12 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksAudienceRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> BlocksAudienceAsync(string blockId, BlocksAudienceRequest blocksAudienceRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> BlocksAudienceAsync(string blockId, BlocksAudienceRequest blocksAudienceRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BlocksAudienceWithHttpInfoAsync(blockId, blocksAudienceRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BlocksAudienceWithHttpInfoAsync(blockId, blocksAudienceRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -692,9 +817,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksAudienceRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BlocksAudienceWithHttpInfoAsync(string blockId, BlocksAudienceRequest blocksAudienceRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BlocksAudienceWithHttpInfoAsync(string blockId, BlocksAudienceRequest blocksAudienceRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'blockId' is set
             if (blockId == null)
@@ -724,6 +850,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("blockId", LinkyHub.Client.ClientUtils.ParameterToString(blockId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = blocksAudienceRequest;
 
             // authentication (personalKey) required
@@ -757,10 +887,11 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object BlocksConnectChat(string blockId)
+        public Object BlocksConnectChat(string blockId, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = BlocksConnectChatWithHttpInfo(blockId);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = BlocksConnectChatWithHttpInfo(blockId, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -769,8 +900,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> BlocksConnectChatWithHttpInfo(string blockId)
+        public LinkyHub.Client.ApiResponse<Object> BlocksConnectChatWithHttpInfo(string blockId, string? idempotencyKey = default)
         {
             // verify the required parameter 'blockId' is set
             if (blockId == null)
@@ -793,6 +925,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("blockId", LinkyHub.Client.ClientUtils.ParameterToString(blockId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -824,11 +960,12 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> BlocksConnectChatAsync(string blockId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> BlocksConnectChatAsync(string blockId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BlocksConnectChatWithHttpInfoAsync(blockId, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BlocksConnectChatWithHttpInfoAsync(blockId, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -837,9 +974,10 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BlocksConnectChatWithHttpInfoAsync(string blockId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BlocksConnectChatWithHttpInfoAsync(string blockId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'blockId' is set
             if (blockId == null)
@@ -864,6 +1002,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("blockId", LinkyHub.Client.ClientUtils.ParameterToString(blockId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -897,10 +1039,11 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pageId"></param>
         /// <param name="blocksCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object BlocksCreate(string pageId, BlocksCreateRequest blocksCreateRequest)
+        public Object BlocksCreate(string pageId, BlocksCreateRequest blocksCreateRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = BlocksCreateWithHttpInfo(pageId, blocksCreateRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = BlocksCreateWithHttpInfo(pageId, blocksCreateRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -910,8 +1053,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pageId"></param>
         /// <param name="blocksCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> BlocksCreateWithHttpInfo(string pageId, BlocksCreateRequest blocksCreateRequest)
+        public LinkyHub.Client.ApiResponse<Object> BlocksCreateWithHttpInfo(string pageId, BlocksCreateRequest blocksCreateRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'pageId' is set
             if (pageId == null)
@@ -939,6 +1083,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("pageId", LinkyHub.Client.ClientUtils.ParameterToString(pageId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = blocksCreateRequest;
 
             // authentication (personalKey) required
@@ -972,11 +1120,12 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pageId"></param>
         /// <param name="blocksCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> BlocksCreateAsync(string pageId, BlocksCreateRequest blocksCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> BlocksCreateAsync(string pageId, BlocksCreateRequest blocksCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BlocksCreateWithHttpInfoAsync(pageId, blocksCreateRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BlocksCreateWithHttpInfoAsync(pageId, blocksCreateRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -986,9 +1135,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pageId"></param>
         /// <param name="blocksCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BlocksCreateWithHttpInfoAsync(string pageId, BlocksCreateRequest blocksCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BlocksCreateWithHttpInfoAsync(string pageId, BlocksCreateRequest blocksCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'pageId' is set
             if (pageId == null)
@@ -1018,6 +1168,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("pageId", LinkyHub.Client.ClientUtils.ParameterToString(pageId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = blocksCreateRequest;
 
             // authentication (personalKey) required
@@ -1051,10 +1205,11 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object BlocksDelete(string blockId)
+        public Object BlocksDelete(string blockId, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = BlocksDeleteWithHttpInfo(blockId);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = BlocksDeleteWithHttpInfo(blockId, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -1063,8 +1218,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> BlocksDeleteWithHttpInfo(string blockId)
+        public LinkyHub.Client.ApiResponse<Object> BlocksDeleteWithHttpInfo(string blockId, string? idempotencyKey = default)
         {
             // verify the required parameter 'blockId' is set
             if (blockId == null)
@@ -1087,6 +1243,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("blockId", LinkyHub.Client.ClientUtils.ParameterToString(blockId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -1118,11 +1278,12 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> BlocksDeleteAsync(string blockId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> BlocksDeleteAsync(string blockId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BlocksDeleteWithHttpInfoAsync(blockId, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BlocksDeleteWithHttpInfoAsync(blockId, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1131,9 +1292,10 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BlocksDeleteWithHttpInfoAsync(string blockId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BlocksDeleteWithHttpInfoAsync(string blockId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'blockId' is set
             if (blockId == null)
@@ -1158,6 +1320,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("blockId", LinkyHub.Client.ClientUtils.ParameterToString(blockId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -1190,10 +1356,11 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object BlocksDuplicate(string blockId)
+        public Object BlocksDuplicate(string blockId, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = BlocksDuplicateWithHttpInfo(blockId);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = BlocksDuplicateWithHttpInfo(blockId, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -1202,8 +1369,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> BlocksDuplicateWithHttpInfo(string blockId)
+        public LinkyHub.Client.ApiResponse<Object> BlocksDuplicateWithHttpInfo(string blockId, string? idempotencyKey = default)
         {
             // verify the required parameter 'blockId' is set
             if (blockId == null)
@@ -1226,6 +1394,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("blockId", LinkyHub.Client.ClientUtils.ParameterToString(blockId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -1257,11 +1429,12 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> BlocksDuplicateAsync(string blockId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> BlocksDuplicateAsync(string blockId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BlocksDuplicateWithHttpInfoAsync(blockId, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BlocksDuplicateWithHttpInfoAsync(blockId, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1270,9 +1443,10 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BlocksDuplicateWithHttpInfoAsync(string blockId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BlocksDuplicateWithHttpInfoAsync(string blockId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'blockId' is set
             if (blockId == null)
@@ -1297,6 +1471,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("blockId", LinkyHub.Client.ClientUtils.ParameterToString(blockId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -1330,10 +1508,11 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksMoveRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object BlocksMove(string blockId, BlocksMoveRequest blocksMoveRequest)
+        public Object BlocksMove(string blockId, BlocksMoveRequest blocksMoveRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = BlocksMoveWithHttpInfo(blockId, blocksMoveRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = BlocksMoveWithHttpInfo(blockId, blocksMoveRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -1343,8 +1522,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksMoveRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> BlocksMoveWithHttpInfo(string blockId, BlocksMoveRequest blocksMoveRequest)
+        public LinkyHub.Client.ApiResponse<Object> BlocksMoveWithHttpInfo(string blockId, BlocksMoveRequest blocksMoveRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'blockId' is set
             if (blockId == null)
@@ -1372,6 +1552,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("blockId", LinkyHub.Client.ClientUtils.ParameterToString(blockId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = blocksMoveRequest;
 
             // authentication (personalKey) required
@@ -1405,11 +1589,12 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksMoveRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> BlocksMoveAsync(string blockId, BlocksMoveRequest blocksMoveRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> BlocksMoveAsync(string blockId, BlocksMoveRequest blocksMoveRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BlocksMoveWithHttpInfoAsync(blockId, blocksMoveRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BlocksMoveWithHttpInfoAsync(blockId, blocksMoveRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1419,9 +1604,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksMoveRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BlocksMoveWithHttpInfoAsync(string blockId, BlocksMoveRequest blocksMoveRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BlocksMoveWithHttpInfoAsync(string blockId, BlocksMoveRequest blocksMoveRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'blockId' is set
             if (blockId == null)
@@ -1451,6 +1637,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("blockId", LinkyHub.Client.ClientUtils.ParameterToString(blockId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = blocksMoveRequest;
 
             // authentication (personalKey) required
@@ -1485,10 +1675,11 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksPasswordRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object BlocksPassword(string blockId, BlocksPasswordRequest blocksPasswordRequest)
+        public Object BlocksPassword(string blockId, BlocksPasswordRequest blocksPasswordRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = BlocksPasswordWithHttpInfo(blockId, blocksPasswordRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = BlocksPasswordWithHttpInfo(blockId, blocksPasswordRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -1498,8 +1689,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksPasswordRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> BlocksPasswordWithHttpInfo(string blockId, BlocksPasswordRequest blocksPasswordRequest)
+        public LinkyHub.Client.ApiResponse<Object> BlocksPasswordWithHttpInfo(string blockId, BlocksPasswordRequest blocksPasswordRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'blockId' is set
             if (blockId == null)
@@ -1527,6 +1719,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("blockId", LinkyHub.Client.ClientUtils.ParameterToString(blockId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = blocksPasswordRequest;
 
             // authentication (personalKey) required
@@ -1560,11 +1756,12 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksPasswordRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> BlocksPasswordAsync(string blockId, BlocksPasswordRequest blocksPasswordRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> BlocksPasswordAsync(string blockId, BlocksPasswordRequest blocksPasswordRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BlocksPasswordWithHttpInfoAsync(blockId, blocksPasswordRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BlocksPasswordWithHttpInfoAsync(blockId, blocksPasswordRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1574,9 +1771,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksPasswordRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BlocksPasswordWithHttpInfoAsync(string blockId, BlocksPasswordRequest blocksPasswordRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BlocksPasswordWithHttpInfoAsync(string blockId, BlocksPasswordRequest blocksPasswordRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'blockId' is set
             if (blockId == null)
@@ -1606,6 +1804,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("blockId", LinkyHub.Client.ClientUtils.ParameterToString(blockId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = blocksPasswordRequest;
 
             // authentication (personalKey) required
@@ -1635,15 +1837,308 @@ namespace LinkyHub.Api
         }
 
         /// <summary>
+        /// Override one block’s look, for any block type: text, background, button, accent and border colours, radius, padding, font and an animation preset; device shows it on mobile or desktop only; responsive holds per-device settings overrides (e.g. { desktop: { layout: \&quot;grid2\&quot; } }) checked against the block’s schema. null clears it. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="blockId"></param>
+        /// <param name="blocksStyleRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <returns>Object</returns>
+        public Object BlocksStyle(string blockId, BlocksStyleRequest blocksStyleRequest, string? idempotencyKey = default)
+        {
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = BlocksStyleWithHttpInfo(blockId, blocksStyleRequest, idempotencyKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Override one block’s look, for any block type: text, background, button, accent and border colours, radius, padding, font and an animation preset; device shows it on mobile or desktop only; responsive holds per-device settings overrides (e.g. { desktop: { layout: \&quot;grid2\&quot; } }) checked against the block’s schema. null clears it. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="blockId"></param>
+        /// <param name="blocksStyleRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <returns>ApiResponse of Object</returns>
+        public LinkyHub.Client.ApiResponse<Object> BlocksStyleWithHttpInfo(string blockId, BlocksStyleRequest blocksStyleRequest, string? idempotencyKey = default)
+        {
+            // verify the required parameter 'blockId' is set
+            if (blockId == null)
+                throw new LinkyHub.Client.ApiException(400, "Missing required parameter 'blockId' when calling BlocksApi->BlocksStyle");
+
+            // verify the required parameter 'blocksStyleRequest' is set
+            if (blocksStyleRequest == null)
+                throw new LinkyHub.Client.ApiException(400, "Missing required parameter 'blocksStyleRequest' when calling BlocksApi->BlocksStyle");
+
+            LinkyHub.Client.RequestOptions localVarRequestOptions = new LinkyHub.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LinkyHub.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("blockId", LinkyHub.Client.ClientUtils.ParameterToString(blockId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = blocksStyleRequest;
+
+            // authentication (personalKey) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+            // authentication (atlas) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Put<Object>("/blocks/{blockId}/style", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BlocksStyle", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Override one block’s look, for any block type: text, background, button, accent and border colours, radius, padding, font and an animation preset; device shows it on mobile or desktop only; responsive holds per-device settings overrides (e.g. { desktop: { layout: \&quot;grid2\&quot; } }) checked against the block’s schema. null clears it. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="blockId"></param>
+        /// <param name="blocksStyleRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Object</returns>
+        public async System.Threading.Tasks.Task<Object> BlocksStyleAsync(string blockId, BlocksStyleRequest blocksStyleRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BlocksStyleWithHttpInfoAsync(blockId, blocksStyleRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Override one block’s look, for any block type: text, background, button, accent and border colours, radius, padding, font and an animation preset; device shows it on mobile or desktop only; responsive holds per-device settings overrides (e.g. { desktop: { layout: \&quot;grid2\&quot; } }) checked against the block’s schema. null clears it. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="blockId"></param>
+        /// <param name="blocksStyleRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Object)</returns>
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BlocksStyleWithHttpInfoAsync(string blockId, BlocksStyleRequest blocksStyleRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'blockId' is set
+            if (blockId == null)
+                throw new LinkyHub.Client.ApiException(400, "Missing required parameter 'blockId' when calling BlocksApi->BlocksStyle");
+
+            // verify the required parameter 'blocksStyleRequest' is set
+            if (blocksStyleRequest == null)
+                throw new LinkyHub.Client.ApiException(400, "Missing required parameter 'blocksStyleRequest' when calling BlocksApi->BlocksStyle");
+
+
+            LinkyHub.Client.RequestOptions localVarRequestOptions = new LinkyHub.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LinkyHub.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("blockId", LinkyHub.Client.ClientUtils.ParameterToString(blockId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = blocksStyleRequest;
+
+            // authentication (personalKey) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+            // authentication (atlas) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PutAsync<Object>("/blocks/{blockId}/style", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BlocksStyle", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Every block type: what it is for, whether it needs Pro, whether a page can hold more than one, its settings as JSON Schema (with defaults) and the editor fields that set them. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>Object</returns>
+        public Object BlocksTypes()
+        {
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = BlocksTypesWithHttpInfo();
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Every block type: what it is for, whether it needs Pro, whether a page can hold more than one, its settings as JSON Schema (with defaults) and the editor fields that set them. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of Object</returns>
+        public LinkyHub.Client.ApiResponse<Object> BlocksTypesWithHttpInfo()
+        {
+            LinkyHub.Client.RequestOptions localVarRequestOptions = new LinkyHub.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LinkyHub.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+            // authentication (personalKey) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+            // authentication (atlas) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<Object>("/block-types", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BlocksTypes", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Every block type: what it is for, whether it needs Pro, whether a page can hold more than one, its settings as JSON Schema (with defaults) and the editor fields that set them. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Object</returns>
+        public async System.Threading.Tasks.Task<Object> BlocksTypesAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BlocksTypesWithHttpInfoAsync(cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Every block type: what it is for, whether it needs Pro, whether a page can hold more than one, its settings as JSON Schema (with defaults) and the editor fields that set them. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Object)</returns>
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BlocksTypesWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            LinkyHub.Client.RequestOptions localVarRequestOptions = new LinkyHub.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LinkyHub.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+            // authentication (personalKey) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+            // authentication (atlas) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<Object>("/block-types", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BlocksTypes", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Change a block’s settings, hide or show it, or schedule when it is visible. 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object BlocksUpdate(string blockId, BlocksUpdateRequest blocksUpdateRequest)
+        public Object BlocksUpdate(string blockId, BlocksUpdateRequest blocksUpdateRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = BlocksUpdateWithHttpInfo(blockId, blocksUpdateRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = BlocksUpdateWithHttpInfo(blockId, blocksUpdateRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -1653,8 +2148,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> BlocksUpdateWithHttpInfo(string blockId, BlocksUpdateRequest blocksUpdateRequest)
+        public LinkyHub.Client.ApiResponse<Object> BlocksUpdateWithHttpInfo(string blockId, BlocksUpdateRequest blocksUpdateRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'blockId' is set
             if (blockId == null)
@@ -1682,6 +2178,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("blockId", LinkyHub.Client.ClientUtils.ParameterToString(blockId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = blocksUpdateRequest;
 
             // authentication (personalKey) required
@@ -1715,11 +2215,12 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> BlocksUpdateAsync(string blockId, BlocksUpdateRequest blocksUpdateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> BlocksUpdateAsync(string blockId, BlocksUpdateRequest blocksUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BlocksUpdateWithHttpInfoAsync(blockId, blocksUpdateRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BlocksUpdateWithHttpInfoAsync(blockId, blocksUpdateRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1729,9 +2230,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="blockId"></param>
         /// <param name="blocksUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BlocksUpdateWithHttpInfoAsync(string blockId, BlocksUpdateRequest blocksUpdateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BlocksUpdateWithHttpInfoAsync(string blockId, BlocksUpdateRequest blocksUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'blockId' is set
             if (blockId == null)
@@ -1761,6 +2263,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("blockId", LinkyHub.Client.ClientUtils.ParameterToString(blockId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = blocksUpdateRequest;
 
             // authentication (personalKey) required

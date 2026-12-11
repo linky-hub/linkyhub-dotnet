@@ -46,7 +46,10 @@ namespace LinkyHub.Model
         /// <param name="type">A block type, e.g. LINK, TEXT, PRODUCT. (required).</param>
         /// <param name="afterBlockId">afterBlockId.</param>
         /// <param name="settings">Checked against the block type’s schema..</param>
-        public BlocksCreateRequest(string type = default, string afterBlockId = default, Object settings = default)
+        /// <param name="style">style.</param>
+        /// <param name="dryRun">Validate only: returns the settings as they would be saved, and creates nothing..</param>
+        /// <param name="allowEmpty">Allow a block whose required content (e.g. SOCIAL items, GALLERY images) is empty. Off by default: such blocks render nothing..</param>
+        public BlocksCreateRequest(string type = default, string afterBlockId = default, Object settings = default, BlocksCreateRequestStyle style = default, bool dryRun = default, bool allowEmpty = default)
         {
             // to ensure "type" is required (not null)
             if (type == null)
@@ -56,6 +59,9 @@ namespace LinkyHub.Model
             this.Type = type;
             this.AfterBlockId = afterBlockId;
             this.Settings = settings;
+            this.Style = style;
+            this.DryRun = dryRun;
+            this.AllowEmpty = allowEmpty;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -80,6 +86,26 @@ namespace LinkyHub.Model
         public Object Settings { get; set; }
 
         /// <summary>
+        /// Gets or Sets Style
+        /// </summary>
+        [DataMember(Name = "style", EmitDefaultValue = false)]
+        public BlocksCreateRequestStyle Style { get; set; }
+
+        /// <summary>
+        /// Validate only: returns the settings as they would be saved, and creates nothing.
+        /// </summary>
+        /// <value>Validate only: returns the settings as they would be saved, and creates nothing.</value>
+        [DataMember(Name = "dryRun", EmitDefaultValue = true)]
+        public bool DryRun { get; set; }
+
+        /// <summary>
+        /// Allow a block whose required content (e.g. SOCIAL items, GALLERY images) is empty. Off by default: such blocks render nothing.
+        /// </summary>
+        /// <value>Allow a block whose required content (e.g. SOCIAL items, GALLERY images) is empty. Off by default: such blocks render nothing.</value>
+        [DataMember(Name = "allowEmpty", EmitDefaultValue = true)]
+        public bool AllowEmpty { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -96,6 +122,9 @@ namespace LinkyHub.Model
             sb.Append("  Type: ").Append(Type).Append("\n");
             sb.Append("  AfterBlockId: ").Append(AfterBlockId).Append("\n");
             sb.Append("  Settings: ").Append(Settings).Append("\n");
+            sb.Append("  Style: ").Append(Style).Append("\n");
+            sb.Append("  DryRun: ").Append(DryRun).Append("\n");
+            sb.Append("  AllowEmpty: ").Append(AllowEmpty).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

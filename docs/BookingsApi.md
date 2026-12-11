@@ -104,7 +104,7 @@ This endpoint does not need any parameter.
 
 <a id="bookingsavailabilityset"></a>
 # **BookingsAvailabilitySet**
-> Object BookingsAvailabilitySet (BookingsAvailabilitySetRequest bookingsAvailabilitySetRequest)
+> Object BookingsAvailabilitySet (BookingsAvailabilitySetRequest bookingsAvailabilitySetRequest, string? idempotencyKey = null)
 
 Replace the weekly availability. Minutes count from midnight in each rule’s time zone.
 
@@ -135,11 +135,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new BookingsApi(httpClient, config, httpClientHandler);
             var bookingsAvailabilitySetRequest = new BookingsAvailabilitySetRequest(); // BookingsAvailabilitySetRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Replace the weekly availability. Minutes count from midnight in each rule’s time zone.
-                Object result = apiInstance.BookingsAvailabilitySet(bookingsAvailabilitySetRequest);
+                Object result = apiInstance.BookingsAvailabilitySet(bookingsAvailabilitySetRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -160,7 +161,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Replace the weekly availability. Minutes count from midnight in each rule’s time zone.
-    ApiResponse<Object> response = apiInstance.BookingsAvailabilitySetWithHttpInfo(bookingsAvailabilitySetRequest);
+    ApiResponse<Object> response = apiInstance.BookingsAvailabilitySetWithHttpInfo(bookingsAvailabilitySetRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -178,6 +179,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **bookingsAvailabilitySetRequest** | [**BookingsAvailabilitySetRequest**](BookingsAvailabilitySetRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

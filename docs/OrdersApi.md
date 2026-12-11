@@ -14,7 +14,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="ordersfulfil"></a>
 # **OrdersFulfil**
-> Object OrdersFulfil (string orderId, OrdersFulfilRequest ordersFulfilRequest)
+> Object OrdersFulfil (string orderId, OrdersFulfilRequest ordersFulfilRequest, string? idempotencyKey = null)
 
 Mark a paid order fulfilled (shipped), with optional tracking. Calling it again replaces the tracking.
 
@@ -46,11 +46,12 @@ namespace Example
             var apiInstance = new OrdersApi(httpClient, config, httpClientHandler);
             var orderId = "orderId_example";  // string | 
             var ordersFulfilRequest = new OrdersFulfilRequest(); // OrdersFulfilRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Mark a paid order fulfilled (shipped), with optional tracking. Calling it again replaces the tracking.
-                Object result = apiInstance.OrdersFulfil(orderId, ordersFulfilRequest);
+                Object result = apiInstance.OrdersFulfil(orderId, ordersFulfilRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -71,7 +72,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Mark a paid order fulfilled (shipped), with optional tracking. Calling it again replaces the tracking.
-    ApiResponse<Object> response = apiInstance.OrdersFulfilWithHttpInfo(orderId, ordersFulfilRequest);
+    ApiResponse<Object> response = apiInstance.OrdersFulfilWithHttpInfo(orderId, ordersFulfilRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -90,6 +91,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **orderId** | **string** |  |  |
 | **ordersFulfilRequest** | [**OrdersFulfilRequest**](OrdersFulfilRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -214,7 +216,7 @@ catch (ApiException e)
 
 <a id="ordersgrantdownloads"></a>
 # **OrdersGrantDownloads**
-> Object OrdersGrantDownloads (string orderId, OrdersGrantDownloadsRequest ordersGrantDownloadsRequest)
+> Object OrdersGrantDownloads (string orderId, OrdersGrantDownloadsRequest ordersGrantDownloadsRequest, string? idempotencyKey = null)
 
 Give a buyer more downloads and a fresh 30-day window.
 
@@ -246,11 +248,12 @@ namespace Example
             var apiInstance = new OrdersApi(httpClient, config, httpClientHandler);
             var orderId = "orderId_example";  // string | 
             var ordersGrantDownloadsRequest = new OrdersGrantDownloadsRequest(); // OrdersGrantDownloadsRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Give a buyer more downloads and a fresh 30-day window.
-                Object result = apiInstance.OrdersGrantDownloads(orderId, ordersGrantDownloadsRequest);
+                Object result = apiInstance.OrdersGrantDownloads(orderId, ordersGrantDownloadsRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -271,7 +274,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Give a buyer more downloads and a fresh 30-day window.
-    ApiResponse<Object> response = apiInstance.OrdersGrantDownloadsWithHttpInfo(orderId, ordersGrantDownloadsRequest);
+    ApiResponse<Object> response = apiInstance.OrdersGrantDownloadsWithHttpInfo(orderId, ordersGrantDownloadsRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -290,6 +293,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **orderId** | **string** |  |  |
 | **ordersGrantDownloadsRequest** | [**OrdersGrantDownloadsRequest**](OrdersGrantDownloadsRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -626,7 +630,7 @@ catch (ApiException e)
 
 <a id="ordersresendreceipt"></a>
 # **OrdersResendReceipt**
-> Object OrdersResendReceipt (string orderId)
+> Object OrdersResendReceipt (string orderId, string? idempotencyKey = null)
 
 Email the buyer their receipt again.
 
@@ -657,11 +661,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new OrdersApi(httpClient, config, httpClientHandler);
             var orderId = "orderId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Email the buyer their receipt again.
-                Object result = apiInstance.OrdersResendReceipt(orderId);
+                Object result = apiInstance.OrdersResendReceipt(orderId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -682,7 +687,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Email the buyer their receipt again.
-    ApiResponse<Object> response = apiInstance.OrdersResendReceiptWithHttpInfo(orderId);
+    ApiResponse<Object> response = apiInstance.OrdersResendReceiptWithHttpInfo(orderId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -700,6 +705,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **orderId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

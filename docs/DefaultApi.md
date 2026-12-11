@@ -6,6 +6,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 |--------|--------------|-------------|
 | [**WebhookEventRegistration**](DefaultApi.md#webhookeventregistration) | **POST** /event.registration | Delivered by Atlas as &#x60;event.registration&#x60; to apps granted events:read. |
 | [**WebhookInventoryLow**](DefaultApi.md#webhookinventorylow) | **POST** /inventory.low | Delivered by Atlas as &#x60;inventory.low&#x60; to apps granted products:read. |
+| [**WebhookLinkClicked**](DefaultApi.md#webhooklinkclicked) | **POST** /link.clicked | Delivered by Atlas as &#x60;link.clicked&#x60; to apps granted analytics:read. |
 | [**WebhookOrderFulfilled**](DefaultApi.md#webhookorderfulfilled) | **POST** /order.fulfilled | Delivered by Atlas as &#x60;order.fulfilled&#x60; to apps granted orders:read. |
 | [**WebhookOrderPaid**](DefaultApi.md#webhookorderpaid) | **POST** /order.paid | Delivered by Atlas as &#x60;order.paid&#x60; to apps granted orders:read. |
 | [**WebhookOrderRefunded**](DefaultApi.md#webhookorderrefunded) | **POST** /order.refunded | Delivered by Atlas as &#x60;order.refunded&#x60; to apps granted orders:read. |
@@ -158,6 +159,95 @@ try
 catch (ApiException e)
 {
     Debug.Print("Exception when calling DefaultApi.WebhookInventoryLowWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **webhookOrderPaidRequest** | [**WebhookOrderPaidRequest?**](WebhookOrderPaidRequest?.md) |  | [optional]  |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **2XX** | Received. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="webhooklinkclicked"></a>
+# **WebhookLinkClicked**
+> void WebhookLinkClicked (WebhookOrderPaidRequest? webhookOrderPaidRequest = null)
+
+Delivered by Atlas as `link.clicked` to apps granted analytics:read.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using LinkyHub.Api;
+using LinkyHub.Client;
+using LinkyHub.Model;
+
+namespace Example
+{
+    public class WebhookLinkClickedExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://linkyhub.net/api/v3";
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new DefaultApi(httpClient, config, httpClientHandler);
+            var webhookOrderPaidRequest = new WebhookOrderPaidRequest?(); // WebhookOrderPaidRequest? |  (optional) 
+
+            try
+            {
+                // Delivered by Atlas as `link.clicked` to apps granted analytics:read.
+                apiInstance.WebhookLinkClicked(webhookOrderPaidRequest);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling DefaultApi.WebhookLinkClicked: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the WebhookLinkClickedWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Delivered by Atlas as `link.clicked` to apps granted analytics:read.
+    apiInstance.WebhookLinkClickedWithHttpInfo(webhookOrderPaidRequest);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling DefaultApi.WebhookLinkClickedWithHttpInfo: " + e.Message);
     Debug.Print("Status Code: " + e.ErrorCode);
     Debug.Print(e.StackTrace);
 }

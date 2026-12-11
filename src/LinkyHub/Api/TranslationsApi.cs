@@ -32,8 +32,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="locale"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object TranslationsDelete(string locale);
+        Object TranslationsDelete(string locale, string? idempotencyKey = default);
 
         /// <summary>
         /// Delete a translation.
@@ -43,8 +44,29 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="locale"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> TranslationsDeleteWithHttpInfo(string locale);
+        ApiResponse<Object> TranslationsDeleteWithHttpInfo(string locale, string? idempotencyKey = default);
+        /// <summary>
+        /// One block’s override in one language, with the keys it may hold: text, media (URL/image swaps) and list items by index (e.g. FAQ items[i].question).
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="locale"></param>
+        /// <param name="blockId"></param>
+        /// <returns>Object</returns>
+        Object TranslationsGetBlock(string locale, string blockId);
+
+        /// <summary>
+        /// One block’s override in one language, with the keys it may hold: text, media (URL/image swaps) and list items by index (e.g. FAQ items[i].question).
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="locale"></param>
+        /// <param name="blockId"></param>
+        /// <returns>ApiResponse of Object</returns>
+        ApiResponse<Object> TranslationsGetBlockWithHttpInfo(string locale, string blockId);
         /// <summary>
         /// The main page’s language, its translations, which settings of each block are translatable, and the supported languages.
         /// </summary>
@@ -67,8 +89,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="locale"></param>
         /// <param name="translationsSaveRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object TranslationsSave(string locale, TranslationsSaveRequest translationsSaveRequest);
+        Object TranslationsSave(string locale, TranslationsSaveRequest translationsSaveRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Create or change a translation. Only fields sent are changed; isPublished adds it to the language switcher.
@@ -79,15 +102,41 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="locale"></param>
         /// <param name="translationsSaveRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> TranslationsSaveWithHttpInfo(string locale, TranslationsSaveRequest translationsSaveRequest);
+        ApiResponse<Object> TranslationsSaveWithHttpInfo(string locale, TranslationsSaveRequest translationsSaveRequest, string? idempotencyKey = default);
+        /// <summary>
+        /// Replace one block’s override in one language: translated text, swapped URLs/images (kept only if the block still validates), list items by index ({ items: [{ question, answer }] }), and _hidden: true to hide the block in that language. null removes it. Creates the translation unpublished if needed.
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="locale"></param>
+        /// <param name="blockId"></param>
+        /// <param name="translationsSetBlockRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <returns>Object</returns>
+        Object TranslationsSetBlock(string locale, string blockId, TranslationsSetBlockRequest translationsSetBlockRequest, string? idempotencyKey = default);
+
+        /// <summary>
+        /// Replace one block’s override in one language: translated text, swapped URLs/images (kept only if the block still validates), list items by index ({ items: [{ question, answer }] }), and _hidden: true to hide the block in that language. null removes it. Creates the translation unpublished if needed.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="locale"></param>
+        /// <param name="blockId"></param>
+        /// <param name="translationsSetBlockRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <returns>ApiResponse of Object</returns>
+        ApiResponse<Object> TranslationsSetBlockWithHttpInfo(string locale, string blockId, TranslationsSetBlockRequest translationsSetBlockRequest, string? idempotencyKey = default);
         /// <summary>
         /// Set the language the main page is written in.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="translationsSetDefaultRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object TranslationsSetDefault(TranslationsSetDefaultRequest translationsSetDefaultRequest);
+        Object TranslationsSetDefault(TranslationsSetDefaultRequest translationsSetDefaultRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Set the language the main page is written in.
@@ -97,8 +146,9 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="translationsSetDefaultRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> TranslationsSetDefaultWithHttpInfo(TranslationsSetDefaultRequest translationsSetDefaultRequest);
+        ApiResponse<Object> TranslationsSetDefaultWithHttpInfo(TranslationsSetDefaultRequest translationsSetDefaultRequest, string? idempotencyKey = default);
         #endregion Synchronous Operations
     }
 
@@ -116,9 +166,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="locale"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> TranslationsDeleteAsync(string locale, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> TranslationsDeleteAsync(string locale, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete a translation.
@@ -128,9 +179,35 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="locale"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> TranslationsDeleteWithHttpInfoAsync(string locale, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> TranslationsDeleteWithHttpInfoAsync(string locale, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// One block’s override in one language, with the keys it may hold: text, media (URL/image swaps) and list items by index (e.g. FAQ items[i].question).
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="locale"></param>
+        /// <param name="blockId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Object</returns>
+        System.Threading.Tasks.Task<Object> TranslationsGetBlockAsync(string locale, string blockId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// One block’s override in one language, with the keys it may hold: text, media (URL/image swaps) and list items by index (e.g. FAQ items[i].question).
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="locale"></param>
+        /// <param name="blockId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Object)</returns>
+        System.Threading.Tasks.Task<ApiResponse<Object>> TranslationsGetBlockWithHttpInfoAsync(string locale, string blockId, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// The main page’s language, its translations, which settings of each block are translatable, and the supported languages.
         /// </summary>
@@ -161,9 +238,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="locale"></param>
         /// <param name="translationsSaveRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> TranslationsSaveAsync(string locale, TranslationsSaveRequest translationsSaveRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> TranslationsSaveAsync(string locale, TranslationsSaveRequest translationsSaveRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create or change a translation. Only fields sent are changed; isPublished adds it to the language switcher.
@@ -174,9 +252,39 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="locale"></param>
         /// <param name="translationsSaveRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> TranslationsSaveWithHttpInfoAsync(string locale, TranslationsSaveRequest translationsSaveRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> TranslationsSaveWithHttpInfoAsync(string locale, TranslationsSaveRequest translationsSaveRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Replace one block’s override in one language: translated text, swapped URLs/images (kept only if the block still validates), list items by index ({ items: [{ question, answer }] }), and _hidden: true to hide the block in that language. null removes it. Creates the translation unpublished if needed.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="locale"></param>
+        /// <param name="blockId"></param>
+        /// <param name="translationsSetBlockRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Object</returns>
+        System.Threading.Tasks.Task<Object> TranslationsSetBlockAsync(string locale, string blockId, TranslationsSetBlockRequest translationsSetBlockRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Replace one block’s override in one language: translated text, swapped URLs/images (kept only if the block still validates), list items by index ({ items: [{ question, answer }] }), and _hidden: true to hide the block in that language. null removes it. Creates the translation unpublished if needed.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="locale"></param>
+        /// <param name="blockId"></param>
+        /// <param name="translationsSetBlockRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Object)</returns>
+        System.Threading.Tasks.Task<ApiResponse<Object>> TranslationsSetBlockWithHttpInfoAsync(string locale, string blockId, TranslationsSetBlockRequest translationsSetBlockRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Set the language the main page is written in.
         /// </summary>
@@ -185,9 +293,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="translationsSetDefaultRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> TranslationsSetDefaultAsync(TranslationsSetDefaultRequest translationsSetDefaultRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> TranslationsSetDefaultAsync(TranslationsSetDefaultRequest translationsSetDefaultRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Set the language the main page is written in.
@@ -197,9 +306,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="translationsSetDefaultRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> TranslationsSetDefaultWithHttpInfoAsync(TranslationsSetDefaultRequest translationsSetDefaultRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> TranslationsSetDefaultWithHttpInfoAsync(TranslationsSetDefaultRequest translationsSetDefaultRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -418,10 +528,11 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="locale"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object TranslationsDelete(string locale)
+        public Object TranslationsDelete(string locale, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = TranslationsDeleteWithHttpInfo(locale);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = TranslationsDeleteWithHttpInfo(locale, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -430,8 +541,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="locale"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> TranslationsDeleteWithHttpInfo(string locale)
+        public LinkyHub.Client.ApiResponse<Object> TranslationsDeleteWithHttpInfo(string locale, string? idempotencyKey = default)
         {
             // verify the required parameter 'locale' is set
             if (locale == null)
@@ -454,6 +566,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("locale", LinkyHub.Client.ClientUtils.ParameterToString(locale)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -485,11 +601,12 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="locale"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> TranslationsDeleteAsync(string locale, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> TranslationsDeleteAsync(string locale, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await TranslationsDeleteWithHttpInfoAsync(locale, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await TranslationsDeleteWithHttpInfoAsync(locale, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -498,9 +615,10 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="locale"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> TranslationsDeleteWithHttpInfoAsync(string locale, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> TranslationsDeleteWithHttpInfoAsync(string locale, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'locale' is set
             if (locale == null)
@@ -525,6 +643,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("locale", LinkyHub.Client.ClientUtils.ParameterToString(locale)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -546,6 +668,159 @@ namespace LinkyHub.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("TranslationsDelete", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// One block’s override in one language, with the keys it may hold: text, media (URL/image swaps) and list items by index (e.g. FAQ items[i].question). 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="locale"></param>
+        /// <param name="blockId"></param>
+        /// <returns>Object</returns>
+        public Object TranslationsGetBlock(string locale, string blockId)
+        {
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = TranslationsGetBlockWithHttpInfo(locale, blockId);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// One block’s override in one language, with the keys it may hold: text, media (URL/image swaps) and list items by index (e.g. FAQ items[i].question). 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="locale"></param>
+        /// <param name="blockId"></param>
+        /// <returns>ApiResponse of Object</returns>
+        public LinkyHub.Client.ApiResponse<Object> TranslationsGetBlockWithHttpInfo(string locale, string blockId)
+        {
+            // verify the required parameter 'locale' is set
+            if (locale == null)
+                throw new LinkyHub.Client.ApiException(400, "Missing required parameter 'locale' when calling TranslationsApi->TranslationsGetBlock");
+
+            // verify the required parameter 'blockId' is set
+            if (blockId == null)
+                throw new LinkyHub.Client.ApiException(400, "Missing required parameter 'blockId' when calling TranslationsApi->TranslationsGetBlock");
+
+            LinkyHub.Client.RequestOptions localVarRequestOptions = new LinkyHub.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LinkyHub.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("locale", LinkyHub.Client.ClientUtils.ParameterToString(locale)); // path parameter
+            localVarRequestOptions.PathParameters.Add("blockId", LinkyHub.Client.ClientUtils.ParameterToString(blockId)); // path parameter
+
+            // authentication (personalKey) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+            // authentication (atlas) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<Object>("/page/translations/{locale}/blocks/{blockId}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TranslationsGetBlock", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// One block’s override in one language, with the keys it may hold: text, media (URL/image swaps) and list items by index (e.g. FAQ items[i].question). 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="locale"></param>
+        /// <param name="blockId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Object</returns>
+        public async System.Threading.Tasks.Task<Object> TranslationsGetBlockAsync(string locale, string blockId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await TranslationsGetBlockWithHttpInfoAsync(locale, blockId, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// One block’s override in one language, with the keys it may hold: text, media (URL/image swaps) and list items by index (e.g. FAQ items[i].question). 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="locale"></param>
+        /// <param name="blockId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Object)</returns>
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> TranslationsGetBlockWithHttpInfoAsync(string locale, string blockId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'locale' is set
+            if (locale == null)
+                throw new LinkyHub.Client.ApiException(400, "Missing required parameter 'locale' when calling TranslationsApi->TranslationsGetBlock");
+
+            // verify the required parameter 'blockId' is set
+            if (blockId == null)
+                throw new LinkyHub.Client.ApiException(400, "Missing required parameter 'blockId' when calling TranslationsApi->TranslationsGetBlock");
+
+
+            LinkyHub.Client.RequestOptions localVarRequestOptions = new LinkyHub.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LinkyHub.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("locale", LinkyHub.Client.ClientUtils.ParameterToString(locale)); // path parameter
+            localVarRequestOptions.PathParameters.Add("blockId", LinkyHub.Client.ClientUtils.ParameterToString(blockId)); // path parameter
+
+            // authentication (personalKey) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+            // authentication (atlas) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<Object>("/page/translations/{locale}/blocks/{blockId}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TranslationsGetBlock", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -683,10 +958,11 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="locale"></param>
         /// <param name="translationsSaveRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object TranslationsSave(string locale, TranslationsSaveRequest translationsSaveRequest)
+        public Object TranslationsSave(string locale, TranslationsSaveRequest translationsSaveRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = TranslationsSaveWithHttpInfo(locale, translationsSaveRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = TranslationsSaveWithHttpInfo(locale, translationsSaveRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -696,8 +972,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="locale"></param>
         /// <param name="translationsSaveRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> TranslationsSaveWithHttpInfo(string locale, TranslationsSaveRequest translationsSaveRequest)
+        public LinkyHub.Client.ApiResponse<Object> TranslationsSaveWithHttpInfo(string locale, TranslationsSaveRequest translationsSaveRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'locale' is set
             if (locale == null)
@@ -725,6 +1002,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("locale", LinkyHub.Client.ClientUtils.ParameterToString(locale)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = translationsSaveRequest;
 
             // authentication (personalKey) required
@@ -758,11 +1039,12 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="locale"></param>
         /// <param name="translationsSaveRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> TranslationsSaveAsync(string locale, TranslationsSaveRequest translationsSaveRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> TranslationsSaveAsync(string locale, TranslationsSaveRequest translationsSaveRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await TranslationsSaveWithHttpInfoAsync(locale, translationsSaveRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await TranslationsSaveWithHttpInfoAsync(locale, translationsSaveRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -772,9 +1054,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="locale"></param>
         /// <param name="translationsSaveRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> TranslationsSaveWithHttpInfoAsync(string locale, TranslationsSaveRequest translationsSaveRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> TranslationsSaveWithHttpInfoAsync(string locale, TranslationsSaveRequest translationsSaveRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'locale' is set
             if (locale == null)
@@ -804,6 +1087,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("locale", LinkyHub.Client.ClientUtils.ParameterToString(locale)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = translationsSaveRequest;
 
             // authentication (personalKey) required
@@ -833,14 +1120,196 @@ namespace LinkyHub.Api
         }
 
         /// <summary>
+        /// Replace one block’s override in one language: translated text, swapped URLs/images (kept only if the block still validates), list items by index ({ items: [{ question, answer }] }), and _hidden: true to hide the block in that language. null removes it. Creates the translation unpublished if needed. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="locale"></param>
+        /// <param name="blockId"></param>
+        /// <param name="translationsSetBlockRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <returns>Object</returns>
+        public Object TranslationsSetBlock(string locale, string blockId, TranslationsSetBlockRequest translationsSetBlockRequest, string? idempotencyKey = default)
+        {
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = TranslationsSetBlockWithHttpInfo(locale, blockId, translationsSetBlockRequest, idempotencyKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Replace one block’s override in one language: translated text, swapped URLs/images (kept only if the block still validates), list items by index ({ items: [{ question, answer }] }), and _hidden: true to hide the block in that language. null removes it. Creates the translation unpublished if needed. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="locale"></param>
+        /// <param name="blockId"></param>
+        /// <param name="translationsSetBlockRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <returns>ApiResponse of Object</returns>
+        public LinkyHub.Client.ApiResponse<Object> TranslationsSetBlockWithHttpInfo(string locale, string blockId, TranslationsSetBlockRequest translationsSetBlockRequest, string? idempotencyKey = default)
+        {
+            // verify the required parameter 'locale' is set
+            if (locale == null)
+                throw new LinkyHub.Client.ApiException(400, "Missing required parameter 'locale' when calling TranslationsApi->TranslationsSetBlock");
+
+            // verify the required parameter 'blockId' is set
+            if (blockId == null)
+                throw new LinkyHub.Client.ApiException(400, "Missing required parameter 'blockId' when calling TranslationsApi->TranslationsSetBlock");
+
+            // verify the required parameter 'translationsSetBlockRequest' is set
+            if (translationsSetBlockRequest == null)
+                throw new LinkyHub.Client.ApiException(400, "Missing required parameter 'translationsSetBlockRequest' when calling TranslationsApi->TranslationsSetBlock");
+
+            LinkyHub.Client.RequestOptions localVarRequestOptions = new LinkyHub.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LinkyHub.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("locale", LinkyHub.Client.ClientUtils.ParameterToString(locale)); // path parameter
+            localVarRequestOptions.PathParameters.Add("blockId", LinkyHub.Client.ClientUtils.ParameterToString(blockId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = translationsSetBlockRequest;
+
+            // authentication (personalKey) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+            // authentication (atlas) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Put<Object>("/page/translations/{locale}/blocks/{blockId}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TranslationsSetBlock", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Replace one block’s override in one language: translated text, swapped URLs/images (kept only if the block still validates), list items by index ({ items: [{ question, answer }] }), and _hidden: true to hide the block in that language. null removes it. Creates the translation unpublished if needed. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="locale"></param>
+        /// <param name="blockId"></param>
+        /// <param name="translationsSetBlockRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Object</returns>
+        public async System.Threading.Tasks.Task<Object> TranslationsSetBlockAsync(string locale, string blockId, TranslationsSetBlockRequest translationsSetBlockRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await TranslationsSetBlockWithHttpInfoAsync(locale, blockId, translationsSetBlockRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Replace one block’s override in one language: translated text, swapped URLs/images (kept only if the block still validates), list items by index ({ items: [{ question, answer }] }), and _hidden: true to hide the block in that language. null removes it. Creates the translation unpublished if needed. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="locale"></param>
+        /// <param name="blockId"></param>
+        /// <param name="translationsSetBlockRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Object)</returns>
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> TranslationsSetBlockWithHttpInfoAsync(string locale, string blockId, TranslationsSetBlockRequest translationsSetBlockRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'locale' is set
+            if (locale == null)
+                throw new LinkyHub.Client.ApiException(400, "Missing required parameter 'locale' when calling TranslationsApi->TranslationsSetBlock");
+
+            // verify the required parameter 'blockId' is set
+            if (blockId == null)
+                throw new LinkyHub.Client.ApiException(400, "Missing required parameter 'blockId' when calling TranslationsApi->TranslationsSetBlock");
+
+            // verify the required parameter 'translationsSetBlockRequest' is set
+            if (translationsSetBlockRequest == null)
+                throw new LinkyHub.Client.ApiException(400, "Missing required parameter 'translationsSetBlockRequest' when calling TranslationsApi->TranslationsSetBlock");
+
+
+            LinkyHub.Client.RequestOptions localVarRequestOptions = new LinkyHub.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LinkyHub.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("locale", LinkyHub.Client.ClientUtils.ParameterToString(locale)); // path parameter
+            localVarRequestOptions.PathParameters.Add("blockId", LinkyHub.Client.ClientUtils.ParameterToString(blockId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = translationsSetBlockRequest;
+
+            // authentication (personalKey) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+            // authentication (atlas) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PutAsync<Object>("/page/translations/{locale}/blocks/{blockId}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TranslationsSetBlock", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Set the language the main page is written in. 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="translationsSetDefaultRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object TranslationsSetDefault(TranslationsSetDefaultRequest translationsSetDefaultRequest)
+        public Object TranslationsSetDefault(TranslationsSetDefaultRequest translationsSetDefaultRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = TranslationsSetDefaultWithHttpInfo(translationsSetDefaultRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = TranslationsSetDefaultWithHttpInfo(translationsSetDefaultRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -849,8 +1318,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="translationsSetDefaultRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> TranslationsSetDefaultWithHttpInfo(TranslationsSetDefaultRequest translationsSetDefaultRequest)
+        public LinkyHub.Client.ApiResponse<Object> TranslationsSetDefaultWithHttpInfo(TranslationsSetDefaultRequest translationsSetDefaultRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'translationsSetDefaultRequest' is set
             if (translationsSetDefaultRequest == null)
@@ -873,6 +1343,10 @@ namespace LinkyHub.Api
             var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = translationsSetDefaultRequest;
 
             // authentication (personalKey) required
@@ -905,11 +1379,12 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="translationsSetDefaultRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> TranslationsSetDefaultAsync(TranslationsSetDefaultRequest translationsSetDefaultRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> TranslationsSetDefaultAsync(TranslationsSetDefaultRequest translationsSetDefaultRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await TranslationsSetDefaultWithHttpInfoAsync(translationsSetDefaultRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await TranslationsSetDefaultWithHttpInfoAsync(translationsSetDefaultRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -918,9 +1393,10 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="translationsSetDefaultRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> TranslationsSetDefaultWithHttpInfoAsync(TranslationsSetDefaultRequest translationsSetDefaultRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> TranslationsSetDefaultWithHttpInfoAsync(TranslationsSetDefaultRequest translationsSetDefaultRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'translationsSetDefaultRequest' is set
             if (translationsSetDefaultRequest == null)
@@ -945,6 +1421,10 @@ namespace LinkyHub.Api
             var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = translationsSetDefaultRequest;
 
             // authentication (personalKey) required

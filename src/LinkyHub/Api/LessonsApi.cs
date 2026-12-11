@@ -33,8 +33,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId"></param>
         /// <param name="lessonsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object LessonsCreate(string productId, LessonsCreateRequest lessonsCreateRequest);
+        Object LessonsCreate(string productId, LessonsCreateRequest lessonsCreateRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Add a lesson at the end. A digital download becomes a course.
@@ -45,15 +46,17 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId"></param>
         /// <param name="lessonsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> LessonsCreateWithHttpInfo(string productId, LessonsCreateRequest lessonsCreateRequest);
+        ApiResponse<Object> LessonsCreateWithHttpInfo(string productId, LessonsCreateRequest lessonsCreateRequest, string? idempotencyKey = default);
         /// <summary>
         /// Delete a lesson.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lessonId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object LessonsDelete(string lessonId);
+        Object LessonsDelete(string lessonId, string? idempotencyKey = default);
 
         /// <summary>
         /// Delete a lesson.
@@ -63,8 +66,9 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lessonId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> LessonsDeleteWithHttpInfo(string lessonId);
+        ApiResponse<Object> LessonsDeleteWithHttpInfo(string lessonId, string? idempotencyKey = default);
         /// <summary>
         /// A course’s lessons, in order.
         /// </summary>
@@ -89,8 +93,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lessonId"></param>
         /// <param name="lessonsMoveRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object LessonsMove(string lessonId, LessonsMoveRequest lessonsMoveRequest);
+        Object LessonsMove(string lessonId, LessonsMoveRequest lessonsMoveRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Move a lesson between two others of the same course (null for either end).
@@ -101,16 +106,18 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lessonId"></param>
         /// <param name="lessonsMoveRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> LessonsMoveWithHttpInfo(string lessonId, LessonsMoveRequest lessonsMoveRequest);
+        ApiResponse<Object> LessonsMoveWithHttpInfo(string lessonId, LessonsMoveRequest lessonsMoveRequest, string? idempotencyKey = default);
         /// <summary>
         /// Change a lesson. Only the fields sent change; null clears body or video.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lessonId"></param>
         /// <param name="lessonsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object LessonsUpdate(string lessonId, LessonsUpdateRequest lessonsUpdateRequest);
+        Object LessonsUpdate(string lessonId, LessonsUpdateRequest lessonsUpdateRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Change a lesson. Only the fields sent change; null clears body or video.
@@ -121,8 +128,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lessonId"></param>
         /// <param name="lessonsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> LessonsUpdateWithHttpInfo(string lessonId, LessonsUpdateRequest lessonsUpdateRequest);
+        ApiResponse<Object> LessonsUpdateWithHttpInfo(string lessonId, LessonsUpdateRequest lessonsUpdateRequest, string? idempotencyKey = default);
         #endregion Synchronous Operations
     }
 
@@ -141,9 +149,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId"></param>
         /// <param name="lessonsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> LessonsCreateAsync(string productId, LessonsCreateRequest lessonsCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> LessonsCreateAsync(string productId, LessonsCreateRequest lessonsCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add a lesson at the end. A digital download becomes a course.
@@ -154,9 +163,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId"></param>
         /// <param name="lessonsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> LessonsCreateWithHttpInfoAsync(string productId, LessonsCreateRequest lessonsCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> LessonsCreateWithHttpInfoAsync(string productId, LessonsCreateRequest lessonsCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Delete a lesson.
         /// </summary>
@@ -165,9 +175,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lessonId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> LessonsDeleteAsync(string lessonId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> LessonsDeleteAsync(string lessonId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete a lesson.
@@ -177,9 +188,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lessonId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> LessonsDeleteWithHttpInfoAsync(string lessonId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> LessonsDeleteWithHttpInfoAsync(string lessonId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// A course’s lessons, in order.
         /// </summary>
@@ -212,9 +224,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lessonId"></param>
         /// <param name="lessonsMoveRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> LessonsMoveAsync(string lessonId, LessonsMoveRequest lessonsMoveRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> LessonsMoveAsync(string lessonId, LessonsMoveRequest lessonsMoveRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Move a lesson between two others of the same course (null for either end).
@@ -225,9 +238,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lessonId"></param>
         /// <param name="lessonsMoveRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> LessonsMoveWithHttpInfoAsync(string lessonId, LessonsMoveRequest lessonsMoveRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> LessonsMoveWithHttpInfoAsync(string lessonId, LessonsMoveRequest lessonsMoveRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Change a lesson. Only the fields sent change; null clears body or video.
         /// </summary>
@@ -237,9 +251,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lessonId"></param>
         /// <param name="lessonsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> LessonsUpdateAsync(string lessonId, LessonsUpdateRequest lessonsUpdateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> LessonsUpdateAsync(string lessonId, LessonsUpdateRequest lessonsUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Change a lesson. Only the fields sent change; null clears body or video.
@@ -250,9 +265,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lessonId"></param>
         /// <param name="lessonsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> LessonsUpdateWithHttpInfoAsync(string lessonId, LessonsUpdateRequest lessonsUpdateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> LessonsUpdateWithHttpInfoAsync(string lessonId, LessonsUpdateRequest lessonsUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -472,10 +488,11 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId"></param>
         /// <param name="lessonsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object LessonsCreate(string productId, LessonsCreateRequest lessonsCreateRequest)
+        public Object LessonsCreate(string productId, LessonsCreateRequest lessonsCreateRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = LessonsCreateWithHttpInfo(productId, lessonsCreateRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = LessonsCreateWithHttpInfo(productId, lessonsCreateRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -485,8 +502,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId"></param>
         /// <param name="lessonsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> LessonsCreateWithHttpInfo(string productId, LessonsCreateRequest lessonsCreateRequest)
+        public LinkyHub.Client.ApiResponse<Object> LessonsCreateWithHttpInfo(string productId, LessonsCreateRequest lessonsCreateRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'productId' is set
             if (productId == null)
@@ -514,6 +532,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("productId", LinkyHub.Client.ClientUtils.ParameterToString(productId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = lessonsCreateRequest;
 
             // authentication (personalKey) required
@@ -547,11 +569,12 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId"></param>
         /// <param name="lessonsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> LessonsCreateAsync(string productId, LessonsCreateRequest lessonsCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> LessonsCreateAsync(string productId, LessonsCreateRequest lessonsCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await LessonsCreateWithHttpInfoAsync(productId, lessonsCreateRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await LessonsCreateWithHttpInfoAsync(productId, lessonsCreateRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -561,9 +584,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId"></param>
         /// <param name="lessonsCreateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> LessonsCreateWithHttpInfoAsync(string productId, LessonsCreateRequest lessonsCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> LessonsCreateWithHttpInfoAsync(string productId, LessonsCreateRequest lessonsCreateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'productId' is set
             if (productId == null)
@@ -593,6 +617,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("productId", LinkyHub.Client.ClientUtils.ParameterToString(productId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = lessonsCreateRequest;
 
             // authentication (personalKey) required
@@ -626,10 +654,11 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lessonId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object LessonsDelete(string lessonId)
+        public Object LessonsDelete(string lessonId, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = LessonsDeleteWithHttpInfo(lessonId);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = LessonsDeleteWithHttpInfo(lessonId, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -638,8 +667,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lessonId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> LessonsDeleteWithHttpInfo(string lessonId)
+        public LinkyHub.Client.ApiResponse<Object> LessonsDeleteWithHttpInfo(string lessonId, string? idempotencyKey = default)
         {
             // verify the required parameter 'lessonId' is set
             if (lessonId == null)
@@ -662,6 +692,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("lessonId", LinkyHub.Client.ClientUtils.ParameterToString(lessonId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -693,11 +727,12 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lessonId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> LessonsDeleteAsync(string lessonId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> LessonsDeleteAsync(string lessonId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await LessonsDeleteWithHttpInfoAsync(lessonId, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await LessonsDeleteWithHttpInfoAsync(lessonId, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -706,9 +741,10 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lessonId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> LessonsDeleteWithHttpInfoAsync(string lessonId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> LessonsDeleteWithHttpInfoAsync(string lessonId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'lessonId' is set
             if (lessonId == null)
@@ -733,6 +769,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("lessonId", LinkyHub.Client.ClientUtils.ParameterToString(lessonId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -905,10 +945,11 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lessonId"></param>
         /// <param name="lessonsMoveRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object LessonsMove(string lessonId, LessonsMoveRequest lessonsMoveRequest)
+        public Object LessonsMove(string lessonId, LessonsMoveRequest lessonsMoveRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = LessonsMoveWithHttpInfo(lessonId, lessonsMoveRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = LessonsMoveWithHttpInfo(lessonId, lessonsMoveRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -918,8 +959,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lessonId"></param>
         /// <param name="lessonsMoveRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> LessonsMoveWithHttpInfo(string lessonId, LessonsMoveRequest lessonsMoveRequest)
+        public LinkyHub.Client.ApiResponse<Object> LessonsMoveWithHttpInfo(string lessonId, LessonsMoveRequest lessonsMoveRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'lessonId' is set
             if (lessonId == null)
@@ -947,6 +989,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("lessonId", LinkyHub.Client.ClientUtils.ParameterToString(lessonId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = lessonsMoveRequest;
 
             // authentication (personalKey) required
@@ -980,11 +1026,12 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lessonId"></param>
         /// <param name="lessonsMoveRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> LessonsMoveAsync(string lessonId, LessonsMoveRequest lessonsMoveRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> LessonsMoveAsync(string lessonId, LessonsMoveRequest lessonsMoveRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await LessonsMoveWithHttpInfoAsync(lessonId, lessonsMoveRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await LessonsMoveWithHttpInfoAsync(lessonId, lessonsMoveRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -994,9 +1041,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lessonId"></param>
         /// <param name="lessonsMoveRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> LessonsMoveWithHttpInfoAsync(string lessonId, LessonsMoveRequest lessonsMoveRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> LessonsMoveWithHttpInfoAsync(string lessonId, LessonsMoveRequest lessonsMoveRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'lessonId' is set
             if (lessonId == null)
@@ -1026,6 +1074,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("lessonId", LinkyHub.Client.ClientUtils.ParameterToString(lessonId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = lessonsMoveRequest;
 
             // authentication (personalKey) required
@@ -1060,10 +1112,11 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lessonId"></param>
         /// <param name="lessonsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object LessonsUpdate(string lessonId, LessonsUpdateRequest lessonsUpdateRequest)
+        public Object LessonsUpdate(string lessonId, LessonsUpdateRequest lessonsUpdateRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = LessonsUpdateWithHttpInfo(lessonId, lessonsUpdateRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = LessonsUpdateWithHttpInfo(lessonId, lessonsUpdateRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -1073,8 +1126,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lessonId"></param>
         /// <param name="lessonsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> LessonsUpdateWithHttpInfo(string lessonId, LessonsUpdateRequest lessonsUpdateRequest)
+        public LinkyHub.Client.ApiResponse<Object> LessonsUpdateWithHttpInfo(string lessonId, LessonsUpdateRequest lessonsUpdateRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'lessonId' is set
             if (lessonId == null)
@@ -1102,6 +1156,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("lessonId", LinkyHub.Client.ClientUtils.ParameterToString(lessonId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = lessonsUpdateRequest;
 
             // authentication (personalKey) required
@@ -1135,11 +1193,12 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lessonId"></param>
         /// <param name="lessonsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> LessonsUpdateAsync(string lessonId, LessonsUpdateRequest lessonsUpdateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> LessonsUpdateAsync(string lessonId, LessonsUpdateRequest lessonsUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await LessonsUpdateWithHttpInfoAsync(lessonId, lessonsUpdateRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await LessonsUpdateWithHttpInfoAsync(lessonId, lessonsUpdateRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1149,9 +1208,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lessonId"></param>
         /// <param name="lessonsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> LessonsUpdateWithHttpInfoAsync(string lessonId, LessonsUpdateRequest lessonsUpdateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> LessonsUpdateWithHttpInfoAsync(string lessonId, LessonsUpdateRequest lessonsUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'lessonId' is set
             if (lessonId == null)
@@ -1181,6 +1241,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("lessonId", LinkyHub.Client.ClientUtils.ParameterToString(lessonId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = lessonsUpdateRequest;
 
             // authentication (personalKey) required

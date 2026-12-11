@@ -116,7 +116,7 @@ catch (ApiException e)
 
 <a id="productsdelete"></a>
 # **ProductsDelete**
-> Object ProductsDelete (string productId)
+> Object ProductsDelete (string productId, string? idempotencyKey = null)
 
 Delete a product that has never sold, and its block. Sold products can only be deactivated.
 
@@ -147,11 +147,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new ProductsApi(httpClient, config, httpClientHandler);
             var productId = "productId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Delete a product that has never sold, and its block. Sold products can only be deactivated.
-                Object result = apiInstance.ProductsDelete(productId);
+                Object result = apiInstance.ProductsDelete(productId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -172,7 +173,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete a product that has never sold, and its block. Sold products can only be deactivated.
-    ApiResponse<Object> response = apiInstance.ProductsDeleteWithHttpInfo(productId);
+    ApiResponse<Object> response = apiInstance.ProductsDeleteWithHttpInfo(productId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -190,6 +191,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **productId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -215,7 +217,7 @@ catch (ApiException e)
 
 <a id="productsfilesadd"></a>
 # **ProductsFilesAdd**
-> Object ProductsFilesAdd (string productId, string file)
+> Object ProductsFilesAdd (string productId, string file, string? idempotencyKey = null)
 
 Attach a file buyers receive after paying (multipart, part \"file\").
 
@@ -247,11 +249,12 @@ namespace Example
             var apiInstance = new ProductsApi(httpClient, config, httpClientHandler);
             var productId = "productId_example";  // string | 
             var file = "file_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Attach a file buyers receive after paying (multipart, part \"file\").
-                Object result = apiInstance.ProductsFilesAdd(productId, file);
+                Object result = apiInstance.ProductsFilesAdd(productId, file, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -272,7 +275,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Attach a file buyers receive after paying (multipart, part \"file\").
-    ApiResponse<Object> response = apiInstance.ProductsFilesAddWithHttpInfo(productId, file);
+    ApiResponse<Object> response = apiInstance.ProductsFilesAddWithHttpInfo(productId, file, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -291,6 +294,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **productId** | **string** |  |  |
 | **file** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -316,7 +320,7 @@ catch (ApiException e)
 
 <a id="productsfilesdelete"></a>
 # **ProductsFilesDelete**
-> Object ProductsFilesDelete (string productId, string assetId)
+> Object ProductsFilesDelete (string productId, string assetId, string? idempotencyKey = null)
 
 Remove a delivered file. Buyers who already downloaded it keep their copy.
 
@@ -348,11 +352,12 @@ namespace Example
             var apiInstance = new ProductsApi(httpClient, config, httpClientHandler);
             var productId = "productId_example";  // string | 
             var assetId = "assetId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Remove a delivered file. Buyers who already downloaded it keep their copy.
-                Object result = apiInstance.ProductsFilesDelete(productId, assetId);
+                Object result = apiInstance.ProductsFilesDelete(productId, assetId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -373,7 +378,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Remove a delivered file. Buyers who already downloaded it keep their copy.
-    ApiResponse<Object> response = apiInstance.ProductsFilesDeleteWithHttpInfo(productId, assetId);
+    ApiResponse<Object> response = apiInstance.ProductsFilesDeleteWithHttpInfo(productId, assetId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -392,6 +397,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **productId** | **string** |  |  |
 | **assetId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -621,7 +627,7 @@ catch (ApiException e)
 
 <a id="productsmakecourse"></a>
 # **ProductsMakeCourse**
-> Object ProductsMakeCourse (string productId)
+> Object ProductsMakeCourse (string productId, string? idempotencyKey = null)
 
 Turn a product into a course, so buyers get its lessons.
 
@@ -652,11 +658,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new ProductsApi(httpClient, config, httpClientHandler);
             var productId = "productId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Turn a product into a course, so buyers get its lessons.
-                Object result = apiInstance.ProductsMakeCourse(productId);
+                Object result = apiInstance.ProductsMakeCourse(productId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -677,7 +684,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Turn a product into a course, so buyers get its lessons.
-    ApiResponse<Object> response = apiInstance.ProductsMakeCourseWithHttpInfo(productId);
+    ApiResponse<Object> response = apiInstance.ProductsMakeCourseWithHttpInfo(productId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -695,6 +702,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **productId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -720,7 +728,7 @@ catch (ApiException e)
 
 <a id="productsupdate"></a>
 # **ProductsUpdate**
-> ProductsList200ResponseDataInner ProductsUpdate (string productId, ProductsUpdateRequest productsUpdateRequest)
+> ProductsList200ResponseDataInner ProductsUpdate (string productId, ProductsUpdateRequest productsUpdateRequest, string? idempotencyKey = null)
 
 Change a product. Only the fields sent change; images replace the whole gallery.
 
@@ -752,11 +760,12 @@ namespace Example
             var apiInstance = new ProductsApi(httpClient, config, httpClientHandler);
             var productId = "productId_example";  // string | 
             var productsUpdateRequest = new ProductsUpdateRequest(); // ProductsUpdateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Change a product. Only the fields sent change; images replace the whole gallery.
-                ProductsList200ResponseDataInner result = apiInstance.ProductsUpdate(productId, productsUpdateRequest);
+                ProductsList200ResponseDataInner result = apiInstance.ProductsUpdate(productId, productsUpdateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -777,7 +786,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Change a product. Only the fields sent change; images replace the whole gallery.
-    ApiResponse<ProductsList200ResponseDataInner> response = apiInstance.ProductsUpdateWithHttpInfo(productId, productsUpdateRequest);
+    ApiResponse<ProductsList200ResponseDataInner> response = apiInstance.ProductsUpdateWithHttpInfo(productId, productsUpdateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -796,6 +805,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **productId** | **string** |  |  |
 | **productsUpdateRequest** | [**ProductsUpdateRequest**](ProductsUpdateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

@@ -11,7 +11,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="linkscreate"></a>
 # **LinksCreate**
-> Object LinksCreate (LinksCreateRequest linksCreateRequest)
+> Object LinksCreate (LinksCreateRequest linksCreateRequest, string? idempotencyKey = null)
 
 Create a short link to a public URL. The slug is generated unless given.
 
@@ -42,11 +42,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new LinksApi(httpClient, config, httpClientHandler);
             var linksCreateRequest = new LinksCreateRequest(); // LinksCreateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Create a short link to a public URL. The slug is generated unless given.
-                Object result = apiInstance.LinksCreate(linksCreateRequest);
+                Object result = apiInstance.LinksCreate(linksCreateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -67,7 +68,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Create a short link to a public URL. The slug is generated unless given.
-    ApiResponse<Object> response = apiInstance.LinksCreateWithHttpInfo(linksCreateRequest);
+    ApiResponse<Object> response = apiInstance.LinksCreateWithHttpInfo(linksCreateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -85,6 +86,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **linksCreateRequest** | [**LinksCreateRequest**](LinksCreateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -110,7 +112,7 @@ catch (ApiException e)
 
 <a id="linksdelete"></a>
 # **LinksDelete**
-> Object LinksDelete (string linkId)
+> Object LinksDelete (string linkId, string? idempotencyKey = null)
 
 Delete a short link. Anyone following it afterwards gets a 404.
 
@@ -141,11 +143,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new LinksApi(httpClient, config, httpClientHandler);
             var linkId = "linkId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Delete a short link. Anyone following it afterwards gets a 404.
-                Object result = apiInstance.LinksDelete(linkId);
+                Object result = apiInstance.LinksDelete(linkId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -166,7 +169,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete a short link. Anyone following it afterwards gets a 404.
-    ApiResponse<Object> response = apiInstance.LinksDeleteWithHttpInfo(linkId);
+    ApiResponse<Object> response = apiInstance.LinksDeleteWithHttpInfo(linkId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -184,6 +187,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **linkId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -303,7 +307,7 @@ This endpoint does not need any parameter.
 
 <a id="linksupdate"></a>
 # **LinksUpdate**
-> Object LinksUpdate (string linkId, LinksUpdateRequest linksUpdateRequest)
+> Object LinksUpdate (string linkId, LinksUpdateRequest linksUpdateRequest, string? idempotencyKey = null)
 
 Change where a short link points, its title, or switch it off.
 
@@ -335,11 +339,12 @@ namespace Example
             var apiInstance = new LinksApi(httpClient, config, httpClientHandler);
             var linkId = "linkId_example";  // string | 
             var linksUpdateRequest = new LinksUpdateRequest(); // LinksUpdateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Change where a short link points, its title, or switch it off.
-                Object result = apiInstance.LinksUpdate(linkId, linksUpdateRequest);
+                Object result = apiInstance.LinksUpdate(linkId, linksUpdateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -360,7 +365,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Change where a short link points, its title, or switch it off.
-    ApiResponse<Object> response = apiInstance.LinksUpdateWithHttpInfo(linkId, linksUpdateRequest);
+    ApiResponse<Object> response = apiInstance.LinksUpdateWithHttpInfo(linkId, linksUpdateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -379,6 +384,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **linkId** | **string** |  |  |
 | **linksUpdateRequest** | [**LinksUpdateRequest**](LinksUpdateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

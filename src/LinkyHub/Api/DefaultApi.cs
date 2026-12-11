@@ -64,6 +64,24 @@ namespace LinkyHub.Api
         /// <returns>ApiResponse of Object(void)</returns>
         ApiResponse<Object> WebhookInventoryLowWithHttpInfo(WebhookOrderPaidRequest? webhookOrderPaidRequest = default);
         /// <summary>
+        /// Delivered by Atlas as &#x60;link.clicked&#x60; to apps granted analytics:read.
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="webhookOrderPaidRequest"> (optional)</param>
+        /// <returns></returns>
+        void WebhookLinkClicked(WebhookOrderPaidRequest? webhookOrderPaidRequest = default);
+
+        /// <summary>
+        /// Delivered by Atlas as &#x60;link.clicked&#x60; to apps granted analytics:read.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="webhookOrderPaidRequest"> (optional)</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        ApiResponse<Object> WebhookLinkClickedWithHttpInfo(WebhookOrderPaidRequest? webhookOrderPaidRequest = default);
+        /// <summary>
         /// Delivered by Atlas as &#x60;order.fulfilled&#x60; to apps granted orders:read.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
@@ -208,6 +226,29 @@ namespace LinkyHub.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
         System.Threading.Tasks.Task<ApiResponse<Object>> WebhookInventoryLowWithHttpInfoAsync(WebhookOrderPaidRequest? webhookOrderPaidRequest = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Delivered by Atlas as &#x60;link.clicked&#x60; to apps granted analytics:read.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="webhookOrderPaidRequest"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of void</returns>
+        System.Threading.Tasks.Task WebhookLinkClickedAsync(WebhookOrderPaidRequest? webhookOrderPaidRequest = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Delivered by Atlas as &#x60;link.clicked&#x60; to apps granted analytics:read.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="webhookOrderPaidRequest"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse</returns>
+        System.Threading.Tasks.Task<ApiResponse<Object>> WebhookLinkClickedWithHttpInfoAsync(WebhookOrderPaidRequest? webhookOrderPaidRequest = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Delivered by Atlas as &#x60;order.fulfilled&#x60; to apps granted orders:read.
         /// </summary>
@@ -740,6 +781,111 @@ namespace LinkyHub.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("WebhookInventoryLow", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Delivered by Atlas as &#x60;link.clicked&#x60; to apps granted analytics:read. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="webhookOrderPaidRequest"> (optional)</param>
+        /// <returns></returns>
+        public void WebhookLinkClicked(WebhookOrderPaidRequest? webhookOrderPaidRequest = default)
+        {
+            WebhookLinkClickedWithHttpInfo(webhookOrderPaidRequest);
+        }
+
+        /// <summary>
+        /// Delivered by Atlas as &#x60;link.clicked&#x60; to apps granted analytics:read. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="webhookOrderPaidRequest"> (optional)</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        public LinkyHub.Client.ApiResponse<Object> WebhookLinkClickedWithHttpInfo(WebhookOrderPaidRequest? webhookOrderPaidRequest = default)
+        {
+            LinkyHub.Client.RequestOptions localVarRequestOptions = new LinkyHub.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+            };
+
+            var localVarContentType = LinkyHub.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = webhookOrderPaidRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Object>("/link.clicked", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WebhookLinkClicked", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Delivered by Atlas as &#x60;link.clicked&#x60; to apps granted analytics:read. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="webhookOrderPaidRequest"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of void</returns>
+        public async System.Threading.Tasks.Task WebhookLinkClickedAsync(WebhookOrderPaidRequest? webhookOrderPaidRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            await WebhookLinkClickedWithHttpInfoAsync(webhookOrderPaidRequest, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Delivered by Atlas as &#x60;link.clicked&#x60; to apps granted analytics:read. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="webhookOrderPaidRequest"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse</returns>
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> WebhookLinkClickedWithHttpInfoAsync(WebhookOrderPaidRequest? webhookOrderPaidRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            LinkyHub.Client.RequestOptions localVarRequestOptions = new LinkyHub.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+            };
+
+
+            var localVarContentType = LinkyHub.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = webhookOrderPaidRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Object>("/link.clicked", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WebhookLinkClicked", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

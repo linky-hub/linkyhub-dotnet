@@ -48,7 +48,13 @@ namespace LinkyHub.Model
             /// Enum Google for value: google
             /// </summary>
             [EnumMember(Value = "google")]
-            Google = 2
+            Google = 2,
+
+            /// <summary>
+            /// Enum Custom for value: custom
+            /// </summary>
+            [EnumMember(Value = "custom")]
+            Custom = 3
         }
 
 
@@ -204,6 +210,7 @@ namespace LinkyHub.Model
         /// <param name="secondaryColor">secondaryColor (required).</param>
         /// <param name="fontFamily">fontFamily (required).</param>
         /// <param name="fontSource">fontSource (required).</param>
+        /// <param name="typography">typography.</param>
         /// <param name="layout">layout (required).</param>
         /// <param name="buttonStyle">buttonStyle (required).</param>
         /// <param name="buttonRadius">buttonRadius (required).</param>
@@ -211,7 +218,10 @@ namespace LinkyHub.Model
         /// <param name="backgroundImageUrl">backgroundImageUrl.</param>
         /// <param name="backgroundVideoUrl">backgroundVideoUrl.</param>
         /// <param name="backgroundConfig">backgroundConfig.</param>
-        public PagesThemeRequestTheme(string backgroundColor = default, string textColor = default, string buttonColor = default, string accentColor = default, string secondaryColor = default, string fontFamily = default, FontSourceEnum fontSource = default, LayoutEnum layout = default, ButtonStyleEnum buttonStyle = default, int buttonRadius = default, BackgroundTypeEnum backgroundType = default, string backgroundImageUrl = default, string backgroundVideoUrl = default, Object backgroundConfig = default)
+        /// <param name="motion">motion.</param>
+        /// <param name="responsive">responsive.</param>
+        /// <param name="components">components.</param>
+        public PagesThemeRequestTheme(string backgroundColor = default, string textColor = default, string buttonColor = default, string accentColor = default, string secondaryColor = default, string fontFamily = default, FontSourceEnum fontSource = default, PagesThemeRequestThemeTypography typography = default, LayoutEnum layout = default, ButtonStyleEnum buttonStyle = default, int buttonRadius = default, BackgroundTypeEnum backgroundType = default, string backgroundImageUrl = default, string backgroundVideoUrl = default, Object backgroundConfig = default, PagesThemeRequestThemeMotion motion = default, PagesThemeRequestThemeResponsive responsive = default, PagesThemeRequestThemeComponents components = default)
         {
             // to ensure "backgroundColor" is required (not null)
             if (backgroundColor == null)
@@ -254,9 +264,13 @@ namespace LinkyHub.Model
             this.ButtonStyle = buttonStyle;
             this.ButtonRadius = buttonRadius;
             this.BackgroundType = backgroundType;
+            this.Typography = typography;
             this.BackgroundImageUrl = backgroundImageUrl;
             this.BackgroundVideoUrl = backgroundVideoUrl;
             this.BackgroundConfig = backgroundConfig;
+            this.Motion = motion;
+            this.Responsive = responsive;
+            this.Components = components;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -297,6 +311,12 @@ namespace LinkyHub.Model
         public string FontFamily { get; set; }
 
         /// <summary>
+        /// Gets or Sets Typography
+        /// </summary>
+        [DataMember(Name = "typography", EmitDefaultValue = false)]
+        public PagesThemeRequestThemeTypography Typography { get; set; }
+
+        /// <summary>
         /// Gets or Sets ButtonRadius
         /// </summary>
         [DataMember(Name = "buttonRadius", IsRequired = true, EmitDefaultValue = true)]
@@ -321,6 +341,24 @@ namespace LinkyHub.Model
         public Object BackgroundConfig { get; set; }
 
         /// <summary>
+        /// Gets or Sets Motion
+        /// </summary>
+        [DataMember(Name = "motion", EmitDefaultValue = false)]
+        public PagesThemeRequestThemeMotion Motion { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Responsive
+        /// </summary>
+        [DataMember(Name = "responsive", EmitDefaultValue = false)]
+        public PagesThemeRequestThemeResponsive Responsive { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Components
+        /// </summary>
+        [DataMember(Name = "components", EmitDefaultValue = false)]
+        public PagesThemeRequestThemeComponents Components { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -341,6 +379,7 @@ namespace LinkyHub.Model
             sb.Append("  SecondaryColor: ").Append(SecondaryColor).Append("\n");
             sb.Append("  FontFamily: ").Append(FontFamily).Append("\n");
             sb.Append("  FontSource: ").Append(FontSource).Append("\n");
+            sb.Append("  Typography: ").Append(Typography).Append("\n");
             sb.Append("  Layout: ").Append(Layout).Append("\n");
             sb.Append("  ButtonStyle: ").Append(ButtonStyle).Append("\n");
             sb.Append("  ButtonRadius: ").Append(ButtonRadius).Append("\n");
@@ -348,6 +387,9 @@ namespace LinkyHub.Model
             sb.Append("  BackgroundImageUrl: ").Append(BackgroundImageUrl).Append("\n");
             sb.Append("  BackgroundVideoUrl: ").Append(BackgroundVideoUrl).Append("\n");
             sb.Append("  BackgroundConfig: ").Append(BackgroundConfig).Append("\n");
+            sb.Append("  Motion: ").Append(Motion).Append("\n");
+            sb.Append("  Responsive: ").Append(Responsive).Append("\n");
+            sb.Append("  Components: ").Append(Components).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

@@ -104,7 +104,7 @@ This endpoint does not need any parameter.
 
 <a id="mediakitrotatelink"></a>
 # **MediaKitRotateLink**
-> Object MediaKitRotateLink ()
+> Object MediaKitRotateLink (string? idempotencyKey = null)
 
 Give the media kit a new private link. Links already sent stop working.
 
@@ -134,11 +134,12 @@ namespace Example
             HttpClient httpClient = new HttpClient();
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new MediaKitApi(httpClient, config, httpClientHandler);
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Give the media kit a new private link. Links already sent stop working.
-                Object result = apiInstance.MediaKitRotateLink();
+                Object result = apiInstance.MediaKitRotateLink(idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -159,7 +160,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Give the media kit a new private link. Links already sent stop working.
-    ApiResponse<Object> response = apiInstance.MediaKitRotateLinkWithHttpInfo();
+    ApiResponse<Object> response = apiInstance.MediaKitRotateLinkWithHttpInfo(idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -173,7 +174,11 @@ catch (ApiException e)
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
+
 ### Return type
 
 **Object**
@@ -198,7 +203,7 @@ This endpoint does not need any parameter.
 
 <a id="mediakitupdate"></a>
 # **MediaKitUpdate**
-> Object MediaKitUpdate (MediaKitUpdateRequest mediaKitUpdateRequest)
+> Object MediaKitUpdate (MediaKitUpdateRequest mediaKitUpdateRequest, string? idempotencyKey = null)
 
 Replace the media kit’s copy and switches. Publishing it needs a paid plan.
 
@@ -229,11 +234,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new MediaKitApi(httpClient, config, httpClientHandler);
             var mediaKitUpdateRequest = new MediaKitUpdateRequest(); // MediaKitUpdateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Replace the media kit’s copy and switches. Publishing it needs a paid plan.
-                Object result = apiInstance.MediaKitUpdate(mediaKitUpdateRequest);
+                Object result = apiInstance.MediaKitUpdate(mediaKitUpdateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -254,7 +260,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Replace the media kit’s copy and switches. Publishing it needs a paid plan.
-    ApiResponse<Object> response = apiInstance.MediaKitUpdateWithHttpInfo(mediaKitUpdateRequest);
+    ApiResponse<Object> response = apiInstance.MediaKitUpdateWithHttpInfo(mediaKitUpdateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -272,6 +278,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **mediaKitUpdateRequest** | [**MediaKitUpdateRequest**](MediaKitUpdateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

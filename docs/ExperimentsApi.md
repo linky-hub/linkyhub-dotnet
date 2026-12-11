@@ -14,7 +14,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="experimentscreate"></a>
 # **ExperimentsCreate**
-> Object ExperimentsCreate (ExperimentsCreateRequest experimentsCreateRequest)
+> Object ExperimentsCreate (ExperimentsCreateRequest experimentsCreateRequest, string? idempotencyKey = null)
 
 Start an A/B test on a block (stopped until started). Both variants begin as the block’s current settings.
 
@@ -45,11 +45,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new ExperimentsApi(httpClient, config, httpClientHandler);
             var experimentsCreateRequest = new ExperimentsCreateRequest(); // ExperimentsCreateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Start an A/B test on a block (stopped until started). Both variants begin as the block’s current settings.
-                Object result = apiInstance.ExperimentsCreate(experimentsCreateRequest);
+                Object result = apiInstance.ExperimentsCreate(experimentsCreateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -70,7 +71,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Start an A/B test on a block (stopped until started). Both variants begin as the block’s current settings.
-    ApiResponse<Object> response = apiInstance.ExperimentsCreateWithHttpInfo(experimentsCreateRequest);
+    ApiResponse<Object> response = apiInstance.ExperimentsCreateWithHttpInfo(experimentsCreateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -88,6 +89,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **experimentsCreateRequest** | [**ExperimentsCreateRequest**](ExperimentsCreateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -113,7 +115,7 @@ catch (ApiException e)
 
 <a id="experimentsdelete"></a>
 # **ExperimentsDelete**
-> Object ExperimentsDelete (string experimentId)
+> Object ExperimentsDelete (string experimentId, string? idempotencyKey = null)
 
 Delete a test and its numbers. The block keeps its current settings.
 
@@ -144,11 +146,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new ExperimentsApi(httpClient, config, httpClientHandler);
             var experimentId = "experimentId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Delete a test and its numbers. The block keeps its current settings.
-                Object result = apiInstance.ExperimentsDelete(experimentId);
+                Object result = apiInstance.ExperimentsDelete(experimentId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -169,7 +172,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete a test and its numbers. The block keeps its current settings.
-    ApiResponse<Object> response = apiInstance.ExperimentsDeleteWithHttpInfo(experimentId);
+    ApiResponse<Object> response = apiInstance.ExperimentsDeleteWithHttpInfo(experimentId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -187,6 +190,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **experimentId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -306,7 +310,7 @@ This endpoint does not need any parameter.
 
 <a id="experimentspromote"></a>
 # **ExperimentsPromote**
-> Object ExperimentsPromote (string experimentId, ExperimentsPromoteRequest experimentsPromoteRequest)
+> Object ExperimentsPromote (string experimentId, ExperimentsPromoteRequest experimentsPromoteRequest, string? idempotencyKey = null)
 
 Make a variant the block’s real settings and stop the test.
 
@@ -338,11 +342,12 @@ namespace Example
             var apiInstance = new ExperimentsApi(httpClient, config, httpClientHandler);
             var experimentId = "experimentId_example";  // string | 
             var experimentsPromoteRequest = new ExperimentsPromoteRequest(); // ExperimentsPromoteRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Make a variant the block’s real settings and stop the test.
-                Object result = apiInstance.ExperimentsPromote(experimentId, experimentsPromoteRequest);
+                Object result = apiInstance.ExperimentsPromote(experimentId, experimentsPromoteRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -363,7 +368,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Make a variant the block’s real settings and stop the test.
-    ApiResponse<Object> response = apiInstance.ExperimentsPromoteWithHttpInfo(experimentId, experimentsPromoteRequest);
+    ApiResponse<Object> response = apiInstance.ExperimentsPromoteWithHttpInfo(experimentId, experimentsPromoteRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -382,6 +387,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **experimentId** | **string** |  |  |
 | **experimentsPromoteRequest** | [**ExperimentsPromoteRequest**](ExperimentsPromoteRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -407,7 +413,7 @@ catch (ApiException e)
 
 <a id="experimentsstart"></a>
 # **ExperimentsStart**
-> Object ExperimentsStart (string experimentId)
+> Object ExperimentsStart (string experimentId, string? idempotencyKey = null)
 
 Start (or resume) showing the variants to visitors.
 
@@ -438,11 +444,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new ExperimentsApi(httpClient, config, httpClientHandler);
             var experimentId = "experimentId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Start (or resume) showing the variants to visitors.
-                Object result = apiInstance.ExperimentsStart(experimentId);
+                Object result = apiInstance.ExperimentsStart(experimentId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -463,7 +470,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Start (or resume) showing the variants to visitors.
-    ApiResponse<Object> response = apiInstance.ExperimentsStartWithHttpInfo(experimentId);
+    ApiResponse<Object> response = apiInstance.ExperimentsStartWithHttpInfo(experimentId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -481,6 +488,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **experimentId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -506,7 +514,7 @@ catch (ApiException e)
 
 <a id="experimentsstop"></a>
 # **ExperimentsStop**
-> Object ExperimentsStop (string experimentId)
+> Object ExperimentsStop (string experimentId, string? idempotencyKey = null)
 
 Stop the test; every visitor sees the block as it is.
 
@@ -537,11 +545,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new ExperimentsApi(httpClient, config, httpClientHandler);
             var experimentId = "experimentId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Stop the test; every visitor sees the block as it is.
-                Object result = apiInstance.ExperimentsStop(experimentId);
+                Object result = apiInstance.ExperimentsStop(experimentId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -562,7 +571,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Stop the test; every visitor sees the block as it is.
-    ApiResponse<Object> response = apiInstance.ExperimentsStopWithHttpInfo(experimentId);
+    ApiResponse<Object> response = apiInstance.ExperimentsStopWithHttpInfo(experimentId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -580,6 +589,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **experimentId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -605,7 +615,7 @@ catch (ApiException e)
 
 <a id="experimentsupdatevariant"></a>
 # **ExperimentsUpdateVariant**
-> Object ExperimentsUpdateVariant (string variantId, ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest)
+> Object ExperimentsUpdateVariant (string variantId, ExperimentsUpdateVariantRequest experimentsUpdateVariantRequest, string? idempotencyKey = null)
 
 Change a variant’s block settings and its share of traffic.
 
@@ -637,11 +647,12 @@ namespace Example
             var apiInstance = new ExperimentsApi(httpClient, config, httpClientHandler);
             var variantId = "variantId_example";  // string | 
             var experimentsUpdateVariantRequest = new ExperimentsUpdateVariantRequest(); // ExperimentsUpdateVariantRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Change a variant’s block settings and its share of traffic.
-                Object result = apiInstance.ExperimentsUpdateVariant(variantId, experimentsUpdateVariantRequest);
+                Object result = apiInstance.ExperimentsUpdateVariant(variantId, experimentsUpdateVariantRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -662,7 +673,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Change a variant’s block settings and its share of traffic.
-    ApiResponse<Object> response = apiInstance.ExperimentsUpdateVariantWithHttpInfo(variantId, experimentsUpdateVariantRequest);
+    ApiResponse<Object> response = apiInstance.ExperimentsUpdateVariantWithHttpInfo(variantId, experimentsUpdateVariantRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -681,6 +692,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **variantId** | **string** |  |  |
 | **experimentsUpdateVariantRequest** | [**ExperimentsUpdateVariantRequest**](ExperimentsUpdateVariantRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

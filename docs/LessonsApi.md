@@ -12,7 +12,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="lessonscreate"></a>
 # **LessonsCreate**
-> Object LessonsCreate (string productId, LessonsCreateRequest lessonsCreateRequest)
+> Object LessonsCreate (string productId, LessonsCreateRequest lessonsCreateRequest, string? idempotencyKey = null)
 
 Add a lesson at the end. A digital download becomes a course.
 
@@ -44,11 +44,12 @@ namespace Example
             var apiInstance = new LessonsApi(httpClient, config, httpClientHandler);
             var productId = "productId_example";  // string | 
             var lessonsCreateRequest = new LessonsCreateRequest(); // LessonsCreateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Add a lesson at the end. A digital download becomes a course.
-                Object result = apiInstance.LessonsCreate(productId, lessonsCreateRequest);
+                Object result = apiInstance.LessonsCreate(productId, lessonsCreateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -69,7 +70,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Add a lesson at the end. A digital download becomes a course.
-    ApiResponse<Object> response = apiInstance.LessonsCreateWithHttpInfo(productId, lessonsCreateRequest);
+    ApiResponse<Object> response = apiInstance.LessonsCreateWithHttpInfo(productId, lessonsCreateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -88,6 +89,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **productId** | **string** |  |  |
 | **lessonsCreateRequest** | [**LessonsCreateRequest**](LessonsCreateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -113,7 +115,7 @@ catch (ApiException e)
 
 <a id="lessonsdelete"></a>
 # **LessonsDelete**
-> Object LessonsDelete (string lessonId)
+> Object LessonsDelete (string lessonId, string? idempotencyKey = null)
 
 Delete a lesson.
 
@@ -144,11 +146,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new LessonsApi(httpClient, config, httpClientHandler);
             var lessonId = "lessonId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Delete a lesson.
-                Object result = apiInstance.LessonsDelete(lessonId);
+                Object result = apiInstance.LessonsDelete(lessonId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -169,7 +172,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete a lesson.
-    ApiResponse<Object> response = apiInstance.LessonsDeleteWithHttpInfo(lessonId);
+    ApiResponse<Object> response = apiInstance.LessonsDeleteWithHttpInfo(lessonId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -187,6 +190,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **lessonId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -311,7 +315,7 @@ catch (ApiException e)
 
 <a id="lessonsmove"></a>
 # **LessonsMove**
-> Object LessonsMove (string lessonId, LessonsMoveRequest lessonsMoveRequest)
+> Object LessonsMove (string lessonId, LessonsMoveRequest lessonsMoveRequest, string? idempotencyKey = null)
 
 Move a lesson between two others of the same course (null for either end).
 
@@ -343,11 +347,12 @@ namespace Example
             var apiInstance = new LessonsApi(httpClient, config, httpClientHandler);
             var lessonId = "lessonId_example";  // string | 
             var lessonsMoveRequest = new LessonsMoveRequest(); // LessonsMoveRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Move a lesson between two others of the same course (null for either end).
-                Object result = apiInstance.LessonsMove(lessonId, lessonsMoveRequest);
+                Object result = apiInstance.LessonsMove(lessonId, lessonsMoveRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -368,7 +373,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Move a lesson between two others of the same course (null for either end).
-    ApiResponse<Object> response = apiInstance.LessonsMoveWithHttpInfo(lessonId, lessonsMoveRequest);
+    ApiResponse<Object> response = apiInstance.LessonsMoveWithHttpInfo(lessonId, lessonsMoveRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -387,6 +392,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **lessonId** | **string** |  |  |
 | **lessonsMoveRequest** | [**LessonsMoveRequest**](LessonsMoveRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -412,7 +418,7 @@ catch (ApiException e)
 
 <a id="lessonsupdate"></a>
 # **LessonsUpdate**
-> Object LessonsUpdate (string lessonId, LessonsUpdateRequest lessonsUpdateRequest)
+> Object LessonsUpdate (string lessonId, LessonsUpdateRequest lessonsUpdateRequest, string? idempotencyKey = null)
 
 Change a lesson. Only the fields sent change; null clears body or video.
 
@@ -444,11 +450,12 @@ namespace Example
             var apiInstance = new LessonsApi(httpClient, config, httpClientHandler);
             var lessonId = "lessonId_example";  // string | 
             var lessonsUpdateRequest = new LessonsUpdateRequest(); // LessonsUpdateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Change a lesson. Only the fields sent change; null clears body or video.
-                Object result = apiInstance.LessonsUpdate(lessonId, lessonsUpdateRequest);
+                Object result = apiInstance.LessonsUpdate(lessonId, lessonsUpdateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -469,7 +476,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Change a lesson. Only the fields sent change; null clears body or video.
-    ApiResponse<Object> response = apiInstance.LessonsUpdateWithHttpInfo(lessonId, lessonsUpdateRequest);
+    ApiResponse<Object> response = apiInstance.LessonsUpdateWithHttpInfo(lessonId, lessonsUpdateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -488,6 +495,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **lessonId** | **string** |  |  |
 | **lessonsUpdateRequest** | [**LessonsUpdateRequest**](LessonsUpdateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

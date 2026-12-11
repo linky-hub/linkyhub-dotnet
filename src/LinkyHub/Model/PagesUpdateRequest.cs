@@ -37,14 +37,18 @@ namespace LinkyHub.Model
         /// </summary>
         /// <param name="seoTitle">seoTitle.</param>
         /// <param name="seoDescription">seoDescription.</param>
+        /// <param name="ogImageUrl">Share image (og:image), 1200×630 works best; upload with POST /media. null uses the generated card..</param>
         /// <param name="customCss">customCss.</param>
         /// <param name="hideBranding">hideBranding.</param>
-        public PagesUpdateRequest(string seoTitle = default, string seoDescription = default, string customCss = default, bool hideBranding = default)
+        /// <param name="linkSettings">linkSettings.</param>
+        public PagesUpdateRequest(string seoTitle = default, string seoDescription = default, string ogImageUrl = default, string customCss = default, bool hideBranding = default, PagesUpdateRequestLinkSettings linkSettings = default)
         {
             this.SeoTitle = seoTitle;
             this.SeoDescription = seoDescription;
+            this.OgImageUrl = ogImageUrl;
             this.CustomCss = customCss;
             this.HideBranding = hideBranding;
+            this.LinkSettings = linkSettings;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -61,6 +65,13 @@ namespace LinkyHub.Model
         public string SeoDescription { get; set; }
 
         /// <summary>
+        /// Share image (og:image), 1200×630 works best; upload with POST /media. null uses the generated card.
+        /// </summary>
+        /// <value>Share image (og:image), 1200×630 works best; upload with POST /media. null uses the generated card.</value>
+        [DataMember(Name = "ogImageUrl", EmitDefaultValue = true)]
+        public string OgImageUrl { get; set; }
+
+        /// <summary>
         /// Gets or Sets CustomCss
         /// </summary>
         [DataMember(Name = "customCss", EmitDefaultValue = true)]
@@ -71,6 +82,12 @@ namespace LinkyHub.Model
         /// </summary>
         [DataMember(Name = "hideBranding", EmitDefaultValue = true)]
         public bool HideBranding { get; set; }
+
+        /// <summary>
+        /// Gets or Sets LinkSettings
+        /// </summary>
+        [DataMember(Name = "linkSettings", EmitDefaultValue = false)]
+        public PagesUpdateRequestLinkSettings LinkSettings { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -88,8 +105,10 @@ namespace LinkyHub.Model
             sb.Append("class PagesUpdateRequest {\n");
             sb.Append("  SeoTitle: ").Append(SeoTitle).Append("\n");
             sb.Append("  SeoDescription: ").Append(SeoDescription).Append("\n");
+            sb.Append("  OgImageUrl: ").Append(OgImageUrl).Append("\n");
             sb.Append("  CustomCss: ").Append(CustomCss).Append("\n");
             sb.Append("  HideBranding: ").Append(HideBranding).Append("\n");
+            sb.Append("  LinkSettings: ").Append(LinkSettings).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -121,6 +140,12 @@ namespace LinkyHub.Model
             if (this.SeoDescription != null && this.SeoDescription.Length > 300)
             {
                 yield return new ValidationResult("Invalid value for SeoDescription, length must be less than 300.", new [] { "SeoDescription" });
+            }
+
+            // OgImageUrl (string) maxLength
+            if (this.OgImageUrl != null && this.OgImageUrl.Length > 2048)
+            {
+                yield return new ValidationResult("Invalid value for OgImageUrl, length must be less than 2048.", new [] { "OgImageUrl" });
             }
 
             // CustomCss (string) maxLength

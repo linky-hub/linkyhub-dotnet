@@ -44,7 +44,8 @@ namespace LinkyHub.Model
         /// Initializes a new instance of the <see cref="PagesThemeRequest" /> class.
         /// </summary>
         /// <param name="theme">theme (required).</param>
-        public PagesThemeRequest(PagesThemeRequestTheme theme = default)
+        /// <param name="draft">Write the theme into the page’s draft instead of the live page; see drafts.publish..</param>
+        public PagesThemeRequest(PagesThemeRequestTheme theme = default, bool draft = default)
         {
             // to ensure "theme" is required (not null)
             if (theme == null)
@@ -52,6 +53,7 @@ namespace LinkyHub.Model
                 throw new ArgumentNullException("theme is a required property for PagesThemeRequest and cannot be null");
             }
             this.Theme = theme;
+            this.Draft = draft;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -60,6 +62,13 @@ namespace LinkyHub.Model
         /// </summary>
         [DataMember(Name = "theme", IsRequired = true, EmitDefaultValue = true)]
         public PagesThemeRequestTheme Theme { get; set; }
+
+        /// <summary>
+        /// Write the theme into the page’s draft instead of the live page; see drafts.publish.
+        /// </summary>
+        /// <value>Write the theme into the page’s draft instead of the live page; see drafts.publish.</value>
+        [DataMember(Name = "draft", EmitDefaultValue = true)]
+        public bool Draft { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -76,6 +85,7 @@ namespace LinkyHub.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class PagesThemeRequest {\n");
             sb.Append("  Theme: ").Append(Theme).Append("\n");
+            sb.Append("  Draft: ").Append(Draft).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

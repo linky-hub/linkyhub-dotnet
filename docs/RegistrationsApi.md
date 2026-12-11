@@ -8,7 +8,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="registrationsattendance"></a>
 # **RegistrationsAttendance**
-> Object RegistrationsAttendance (string registrationId, RegistrationsAttendanceRequest registrationsAttendanceRequest)
+> Object RegistrationsAttendance (string registrationId, RegistrationsAttendanceRequest registrationsAttendanceRequest, string? idempotencyKey = null)
 
 Check someone in at the door, or undo it.
 
@@ -40,11 +40,12 @@ namespace Example
             var apiInstance = new RegistrationsApi(httpClient, config, httpClientHandler);
             var registrationId = "registrationId_example";  // string | 
             var registrationsAttendanceRequest = new RegistrationsAttendanceRequest(); // RegistrationsAttendanceRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Check someone in at the door, or undo it.
-                Object result = apiInstance.RegistrationsAttendance(registrationId, registrationsAttendanceRequest);
+                Object result = apiInstance.RegistrationsAttendance(registrationId, registrationsAttendanceRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -65,7 +66,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Check someone in at the door, or undo it.
-    ApiResponse<Object> response = apiInstance.RegistrationsAttendanceWithHttpInfo(registrationId, registrationsAttendanceRequest);
+    ApiResponse<Object> response = apiInstance.RegistrationsAttendanceWithHttpInfo(registrationId, registrationsAttendanceRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -84,6 +85,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **registrationId** | **string** |  |  |
 | **registrationsAttendanceRequest** | [**RegistrationsAttendanceRequest**](RegistrationsAttendanceRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

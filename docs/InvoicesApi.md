@@ -14,7 +14,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="invoicescreate"></a>
 # **InvoicesCreate**
-> Object InvoicesCreate (InvoicesCreateRequest invoicesCreateRequest)
+> Object InvoicesCreate (InvoicesCreateRequest invoicesCreateRequest, string? idempotencyKey = null)
 
 Create a one-line draft invoice.
 
@@ -45,11 +45,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new InvoicesApi(httpClient, config, httpClientHandler);
             var invoicesCreateRequest = new InvoicesCreateRequest(); // InvoicesCreateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Create a one-line draft invoice.
-                Object result = apiInstance.InvoicesCreate(invoicesCreateRequest);
+                Object result = apiInstance.InvoicesCreate(invoicesCreateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -70,7 +71,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Create a one-line draft invoice.
-    ApiResponse<Object> response = apiInstance.InvoicesCreateWithHttpInfo(invoicesCreateRequest);
+    ApiResponse<Object> response = apiInstance.InvoicesCreateWithHttpInfo(invoicesCreateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -88,6 +89,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **invoicesCreateRequest** | [**InvoicesCreateRequest**](InvoicesCreateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -113,7 +115,7 @@ catch (ApiException e)
 
 <a id="invoicesdelete"></a>
 # **InvoicesDelete**
-> Object InvoicesDelete (string invoiceId)
+> Object InvoicesDelete (string invoiceId, string? idempotencyKey = null)
 
 Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous.
 
@@ -144,11 +146,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new InvoicesApi(httpClient, config, httpClientHandler);
             var invoiceId = "invoiceId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous.
-                Object result = apiInstance.InvoicesDelete(invoiceId);
+                Object result = apiInstance.InvoicesDelete(invoiceId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -169,7 +172,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous.
-    ApiResponse<Object> response = apiInstance.InvoicesDeleteWithHttpInfo(invoiceId);
+    ApiResponse<Object> response = apiInstance.InvoicesDeleteWithHttpInfo(invoiceId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -187,6 +190,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **invoiceId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -405,7 +409,7 @@ This endpoint does not need any parameter.
 
 <a id="invoicesreplace"></a>
 # **InvoicesReplace**
-> Object InvoicesReplace (string invoiceId, InvoicesReplaceRequest invoicesReplaceRequest)
+> Object InvoicesReplace (string invoiceId, InvoicesReplaceRequest invoicesReplaceRequest, string? idempotencyKey = null)
 
 Rewrite a draft or sent invoice: client, lines, tax, notes, due date. Paid and void ones are fixed.
 
@@ -437,11 +441,12 @@ namespace Example
             var apiInstance = new InvoicesApi(httpClient, config, httpClientHandler);
             var invoiceId = "invoiceId_example";  // string | 
             var invoicesReplaceRequest = new InvoicesReplaceRequest(); // InvoicesReplaceRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Rewrite a draft or sent invoice: client, lines, tax, notes, due date. Paid and void ones are fixed.
-                Object result = apiInstance.InvoicesReplace(invoiceId, invoicesReplaceRequest);
+                Object result = apiInstance.InvoicesReplace(invoiceId, invoicesReplaceRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -462,7 +467,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Rewrite a draft or sent invoice: client, lines, tax, notes, due date. Paid and void ones are fixed.
-    ApiResponse<Object> response = apiInstance.InvoicesReplaceWithHttpInfo(invoiceId, invoicesReplaceRequest);
+    ApiResponse<Object> response = apiInstance.InvoicesReplaceWithHttpInfo(invoiceId, invoicesReplaceRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -481,6 +486,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **invoiceId** | **string** |  |  |
 | **invoicesReplaceRequest** | [**InvoicesReplaceRequest**](InvoicesReplaceRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -506,7 +512,7 @@ catch (ApiException e)
 
 <a id="invoicessend"></a>
 # **InvoicesSend**
-> Object InvoicesSend (string invoiceId)
+> Object InvoicesSend (string invoiceId, string? idempotencyKey = null)
 
 Mark an invoice sent and email the client its link.
 
@@ -537,11 +543,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new InvoicesApi(httpClient, config, httpClientHandler);
             var invoiceId = "invoiceId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Mark an invoice sent and email the client its link.
-                Object result = apiInstance.InvoicesSend(invoiceId);
+                Object result = apiInstance.InvoicesSend(invoiceId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -562,7 +569,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Mark an invoice sent and email the client its link.
-    ApiResponse<Object> response = apiInstance.InvoicesSendWithHttpInfo(invoiceId);
+    ApiResponse<Object> response = apiInstance.InvoicesSendWithHttpInfo(invoiceId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -580,6 +587,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **invoiceId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -605,7 +613,7 @@ catch (ApiException e)
 
 <a id="invoicesupdate"></a>
 # **InvoicesUpdate**
-> Object InvoicesUpdate (string invoiceId, InvoicesUpdateRequest invoicesUpdateRequest)
+> Object InvoicesUpdate (string invoiceId, InvoicesUpdateRequest invoicesUpdateRequest, string? idempotencyKey = null)
 
 Mark an invoice paid or void.
 
@@ -637,11 +645,12 @@ namespace Example
             var apiInstance = new InvoicesApi(httpClient, config, httpClientHandler);
             var invoiceId = "invoiceId_example";  // string | 
             var invoicesUpdateRequest = new InvoicesUpdateRequest(); // InvoicesUpdateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Mark an invoice paid or void.
-                Object result = apiInstance.InvoicesUpdate(invoiceId, invoicesUpdateRequest);
+                Object result = apiInstance.InvoicesUpdate(invoiceId, invoicesUpdateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -662,7 +671,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Mark an invoice paid or void.
-    ApiResponse<Object> response = apiInstance.InvoicesUpdateWithHttpInfo(invoiceId, invoicesUpdateRequest);
+    ApiResponse<Object> response = apiInstance.InvoicesUpdateWithHttpInfo(invoiceId, invoicesUpdateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -681,6 +690,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **invoiceId** | **string** |  |  |
 | **invoicesUpdateRequest** | [**InvoicesUpdateRequest**](InvoicesUpdateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

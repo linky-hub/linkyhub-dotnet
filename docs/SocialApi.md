@@ -11,7 +11,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="socialconnect"></a>
 # **SocialConnect**
-> Object SocialConnect (SocialConnectRequest socialConnectRequest)
+> Object SocialConnect (SocialConnectRequest socialConnectRequest, string? idempotencyKey = null)
 
 Connect a public profile by handle. It is synced once straight away; a handle that never resolves is refused.
 
@@ -42,11 +42,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new SocialApi(httpClient, config, httpClientHandler);
             var socialConnectRequest = new SocialConnectRequest(); // SocialConnectRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Connect a public profile by handle. It is synced once straight away; a handle that never resolves is refused.
-                Object result = apiInstance.SocialConnect(socialConnectRequest);
+                Object result = apiInstance.SocialConnect(socialConnectRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -67,7 +68,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Connect a public profile by handle. It is synced once straight away; a handle that never resolves is refused.
-    ApiResponse<Object> response = apiInstance.SocialConnectWithHttpInfo(socialConnectRequest);
+    ApiResponse<Object> response = apiInstance.SocialConnectWithHttpInfo(socialConnectRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -85,6 +86,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **socialConnectRequest** | [**SocialConnectRequest**](SocialConnectRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -110,7 +112,7 @@ catch (ApiException e)
 
 <a id="socialdisconnect"></a>
 # **SocialDisconnect**
-> Object SocialDisconnect (string accountId)
+> Object SocialDisconnect (string accountId, string? idempotencyKey = null)
 
 Remove a connected account and its synced posts.
 
@@ -141,11 +143,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new SocialApi(httpClient, config, httpClientHandler);
             var accountId = "accountId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Remove a connected account and its synced posts.
-                Object result = apiInstance.SocialDisconnect(accountId);
+                Object result = apiInstance.SocialDisconnect(accountId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -166,7 +169,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Remove a connected account and its synced posts.
-    ApiResponse<Object> response = apiInstance.SocialDisconnectWithHttpInfo(accountId);
+    ApiResponse<Object> response = apiInstance.SocialDisconnectWithHttpInfo(accountId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -184,6 +187,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **accountId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -303,7 +307,7 @@ This endpoint does not need any parameter.
 
 <a id="socialsync"></a>
 # **SocialSync**
-> Object SocialSync (string accountId)
+> Object SocialSync (string accountId, string? idempotencyKey = null)
 
 Refresh a connected account now. It also refreshes hourly on its own.
 
@@ -334,11 +338,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new SocialApi(httpClient, config, httpClientHandler);
             var accountId = "accountId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Refresh a connected account now. It also refreshes hourly on its own.
-                Object result = apiInstance.SocialSync(accountId);
+                Object result = apiInstance.SocialSync(accountId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -359,7 +364,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Refresh a connected account now. It also refreshes hourly on its own.
-    ApiResponse<Object> response = apiInstance.SocialSyncWithHttpInfo(accountId);
+    ApiResponse<Object> response = apiInstance.SocialSyncWithHttpInfo(accountId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -377,6 +382,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **accountId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

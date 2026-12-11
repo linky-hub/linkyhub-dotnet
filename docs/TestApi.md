@@ -9,7 +9,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="testorderscreate"></a>
 # **TestOrdersCreate**
-> Object TestOrdersCreate (TestOrdersCreateRequest testOrdersCreateRequest)
+> Object TestOrdersCreate (TestOrdersCreateRequest testOrdersCreateRequest, string? idempotencyKey = null)
 
 Test mode: create a PAID order flagged test:true on the creator’s product and fire order.paid. Only for an app in development acting for its owner, or a personal API key. No money moves, the buyer is never emailed, and test orders are left out of earnings, analytics, payouts and salesCount.
 
@@ -40,11 +40,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new TestApi(httpClient, config, httpClientHandler);
             var testOrdersCreateRequest = new TestOrdersCreateRequest(); // TestOrdersCreateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Test mode: create a PAID order flagged test:true on the creator’s product and fire order.paid. Only for an app in development acting for its owner, or a personal API key. No money moves, the buyer is never emailed, and test orders are left out of earnings, analytics, payouts and salesCount.
-                Object result = apiInstance.TestOrdersCreate(testOrdersCreateRequest);
+                Object result = apiInstance.TestOrdersCreate(testOrdersCreateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -65,7 +66,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Test mode: create a PAID order flagged test:true on the creator’s product and fire order.paid. Only for an app in development acting for its owner, or a personal API key. No money moves, the buyer is never emailed, and test orders are left out of earnings, analytics, payouts and salesCount.
-    ApiResponse<Object> response = apiInstance.TestOrdersCreateWithHttpInfo(testOrdersCreateRequest);
+    ApiResponse<Object> response = apiInstance.TestOrdersCreateWithHttpInfo(testOrdersCreateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -83,6 +84,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **testOrdersCreateRequest** | [**TestOrdersCreateRequest**](TestOrdersCreateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -108,7 +110,7 @@ catch (ApiException e)
 
 <a id="testordersrefund"></a>
 # **TestOrdersRefund**
-> Object TestOrdersRefund (string orderId, OrdersRefundRequest ordersRefundRequest)
+> Object TestOrdersRefund (string orderId, OrdersRefundRequest ordersRefundRequest, string? idempotencyKey = null)
 
 Refund a test order in full or in part. Nothing goes through Stripe; the order is marked refunded and order.refunded fires. Idempotency-Key is optional here. Real orders use POST /orders/{orderId}/refunds.
 
@@ -140,11 +142,12 @@ namespace Example
             var apiInstance = new TestApi(httpClient, config, httpClientHandler);
             var orderId = "orderId_example";  // string | 
             var ordersRefundRequest = new OrdersRefundRequest(); // OrdersRefundRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Refund a test order in full or in part. Nothing goes through Stripe; the order is marked refunded and order.refunded fires. Idempotency-Key is optional here. Real orders use POST /orders/{orderId}/refunds.
-                Object result = apiInstance.TestOrdersRefund(orderId, ordersRefundRequest);
+                Object result = apiInstance.TestOrdersRefund(orderId, ordersRefundRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -165,7 +168,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Refund a test order in full or in part. Nothing goes through Stripe; the order is marked refunded and order.refunded fires. Idempotency-Key is optional here. Real orders use POST /orders/{orderId}/refunds.
-    ApiResponse<Object> response = apiInstance.TestOrdersRefundWithHttpInfo(orderId, ordersRefundRequest);
+    ApiResponse<Object> response = apiInstance.TestOrdersRefundWithHttpInfo(orderId, ordersRefundRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -184,6 +187,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **orderId** | **string** |  |  |
 | **ordersRefundRequest** | [**OrdersRefundRequest**](OrdersRefundRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

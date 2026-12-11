@@ -37,14 +37,20 @@ namespace LinkyHub.Model
         /// </summary>
         /// <param name="settings">The full settings; checked against the block type’s schema..</param>
         /// <param name="hidden">hidden.</param>
+        /// <param name="style">style.</param>
         /// <param name="visibleFrom">visibleFrom.</param>
         /// <param name="visibleUntil">visibleUntil.</param>
-        public BlocksUpdateRequest(Object settings = default, bool hidden = default, DateTime? visibleFrom = default, DateTime? visibleUntil = default)
+        /// <param name="dryRun">Validate the settings only; changes nothing..</param>
+        /// <param name="allowEmpty">Allow emptying the type’s required content (see blocks.create)..</param>
+        public BlocksUpdateRequest(Object settings = default, bool hidden = default, BlocksUpdateRequestStyle style = default, DateTime? visibleFrom = default, DateTime? visibleUntil = default, bool dryRun = default, bool allowEmpty = default)
         {
             this.Settings = settings;
             this.Hidden = hidden;
+            this.Style = style;
             this.VisibleFrom = visibleFrom;
             this.VisibleUntil = visibleUntil;
+            this.DryRun = dryRun;
+            this.AllowEmpty = allowEmpty;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -62,6 +68,12 @@ namespace LinkyHub.Model
         public bool Hidden { get; set; }
 
         /// <summary>
+        /// Gets or Sets Style
+        /// </summary>
+        [DataMember(Name = "style", EmitDefaultValue = false)]
+        public BlocksUpdateRequestStyle Style { get; set; }
+
+        /// <summary>
         /// Gets or Sets VisibleFrom
         /// </summary>
         [DataMember(Name = "visibleFrom", EmitDefaultValue = true)]
@@ -72,6 +84,20 @@ namespace LinkyHub.Model
         /// </summary>
         [DataMember(Name = "visibleUntil", EmitDefaultValue = true)]
         public DateTime? VisibleUntil { get; set; }
+
+        /// <summary>
+        /// Validate the settings only; changes nothing.
+        /// </summary>
+        /// <value>Validate the settings only; changes nothing.</value>
+        [DataMember(Name = "dryRun", EmitDefaultValue = true)]
+        public bool DryRun { get; set; }
+
+        /// <summary>
+        /// Allow emptying the type’s required content (see blocks.create).
+        /// </summary>
+        /// <value>Allow emptying the type’s required content (see blocks.create).</value>
+        [DataMember(Name = "allowEmpty", EmitDefaultValue = true)]
+        public bool AllowEmpty { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -89,8 +115,11 @@ namespace LinkyHub.Model
             sb.Append("class BlocksUpdateRequest {\n");
             sb.Append("  Settings: ").Append(Settings).Append("\n");
             sb.Append("  Hidden: ").Append(Hidden).Append("\n");
+            sb.Append("  Style: ").Append(Style).Append("\n");
             sb.Append("  VisibleFrom: ").Append(VisibleFrom).Append("\n");
             sb.Append("  VisibleUntil: ").Append(VisibleUntil).Append("\n");
+            sb.Append("  DryRun: ").Append(DryRun).Append("\n");
+            sb.Append("  AllowEmpty: ").Append(AllowEmpty).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

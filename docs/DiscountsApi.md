@@ -11,7 +11,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="discountscreate"></a>
 # **DiscountsCreate**
-> Object DiscountsCreate (DiscountsCreateRequest discountsCreateRequest)
+> Object DiscountsCreate (DiscountsCreateRequest discountsCreateRequest, string? idempotencyKey = null)
 
 Create a code buyers enter at checkout. Live immediately; it costs the creator real money.
 
@@ -42,11 +42,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new DiscountsApi(httpClient, config, httpClientHandler);
             var discountsCreateRequest = new DiscountsCreateRequest(); // DiscountsCreateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Create a code buyers enter at checkout. Live immediately; it costs the creator real money.
-                Object result = apiInstance.DiscountsCreate(discountsCreateRequest);
+                Object result = apiInstance.DiscountsCreate(discountsCreateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -67,7 +68,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Create a code buyers enter at checkout. Live immediately; it costs the creator real money.
-    ApiResponse<Object> response = apiInstance.DiscountsCreateWithHttpInfo(discountsCreateRequest);
+    ApiResponse<Object> response = apiInstance.DiscountsCreateWithHttpInfo(discountsCreateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -85,6 +86,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **discountsCreateRequest** | [**DiscountsCreateRequest**](DiscountsCreateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -110,7 +112,7 @@ catch (ApiException e)
 
 <a id="discountsdelete"></a>
 # **DiscountsDelete**
-> Object DiscountsDelete (string discountId)
+> Object DiscountsDelete (string discountId, string? idempotencyKey = null)
 
 Delete a code. Orders that used it keep their price.
 
@@ -141,11 +143,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new DiscountsApi(httpClient, config, httpClientHandler);
             var discountId = "discountId_example";  // string | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Delete a code. Orders that used it keep their price.
-                Object result = apiInstance.DiscountsDelete(discountId);
+                Object result = apiInstance.DiscountsDelete(discountId, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -166,7 +169,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Delete a code. Orders that used it keep their price.
-    ApiResponse<Object> response = apiInstance.DiscountsDeleteWithHttpInfo(discountId);
+    ApiResponse<Object> response = apiInstance.DiscountsDeleteWithHttpInfo(discountId, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -184,6 +187,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **discountId** | **string** |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 
@@ -303,7 +307,7 @@ This endpoint does not need any parameter.
 
 <a id="discountsupdate"></a>
 # **DiscountsUpdate**
-> Object DiscountsUpdate (string discountId, DiscountsUpdateRequest discountsUpdateRequest)
+> Object DiscountsUpdate (string discountId, DiscountsUpdateRequest discountsUpdateRequest, string? idempotencyKey = null)
 
 Switch a code on or off.
 
@@ -335,11 +339,12 @@ namespace Example
             var apiInstance = new DiscountsApi(httpClient, config, httpClientHandler);
             var discountId = "discountId_example";  // string | 
             var discountsUpdateRequest = new DiscountsUpdateRequest(); // DiscountsUpdateRequest | 
+            var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
             {
                 // Switch a code on or off.
-                Object result = apiInstance.DiscountsUpdate(discountId, discountsUpdateRequest);
+                Object result = apiInstance.DiscountsUpdate(discountId, discountsUpdateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -360,7 +365,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Switch a code on or off.
-    ApiResponse<Object> response = apiInstance.DiscountsUpdateWithHttpInfo(discountId, discountsUpdateRequest);
+    ApiResponse<Object> response = apiInstance.DiscountsUpdateWithHttpInfo(discountId, discountsUpdateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -379,6 +384,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **discountId** | **string** |  |  |
 | **discountsUpdateRequest** | [**DiscountsUpdateRequest**](DiscountsUpdateRequest.md) |  |  |
+| **idempotencyKey** | **string?** | A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional]  |
 
 ### Return type
 

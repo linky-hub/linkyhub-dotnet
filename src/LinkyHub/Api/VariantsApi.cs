@@ -33,8 +33,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId"></param>
         /// <param name="productsCreateRequestVariantsInner"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object VariantsCreate(string productId, ProductsCreateRequestVariantsInner productsCreateRequestVariantsInner);
+        Object VariantsCreate(string productId, ProductsCreateRequestVariantsInner productsCreateRequestVariantsInner, string? idempotencyKey = default);
 
         /// <summary>
         /// Add a size, colour or other option. Buyers must then pick one at checkout.
@@ -45,15 +46,17 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId"></param>
         /// <param name="productsCreateRequestVariantsInner"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> VariantsCreateWithHttpInfo(string productId, ProductsCreateRequestVariantsInner productsCreateRequestVariantsInner);
+        ApiResponse<Object> VariantsCreateWithHttpInfo(string productId, ProductsCreateRequestVariantsInner productsCreateRequestVariantsInner, string? idempotencyKey = default);
         /// <summary>
         /// Delete a variant. Past orders keep their amounts.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object VariantsDelete(string variantId);
+        Object VariantsDelete(string variantId, string? idempotencyKey = default);
 
         /// <summary>
         /// Delete a variant. Past orders keep their amounts.
@@ -63,16 +66,18 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> VariantsDeleteWithHttpInfo(string variantId);
+        ApiResponse<Object> VariantsDeleteWithHttpInfo(string variantId, string? idempotencyKey = default);
         /// <summary>
         /// Set one variant’s stock; null means untracked.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
         /// <param name="inventorySetRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object VariantsInventory(string variantId, InventorySetRequest inventorySetRequest);
+        Object VariantsInventory(string variantId, InventorySetRequest inventorySetRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Set one variant’s stock; null means untracked.
@@ -83,16 +88,18 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
         /// <param name="inventorySetRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> VariantsInventoryWithHttpInfo(string variantId, InventorySetRequest inventorySetRequest);
+        ApiResponse<Object> VariantsInventoryWithHttpInfo(string variantId, InventorySetRequest inventorySetRequest, string? idempotencyKey = default);
         /// <summary>
         /// Change a variant’s name, SKU, price, stock, order or availability.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
         /// <param name="variantsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object VariantsUpdate(string variantId, VariantsUpdateRequest variantsUpdateRequest);
+        Object VariantsUpdate(string variantId, VariantsUpdateRequest variantsUpdateRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Change a variant’s name, SKU, price, stock, order or availability.
@@ -103,8 +110,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
         /// <param name="variantsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> VariantsUpdateWithHttpInfo(string variantId, VariantsUpdateRequest variantsUpdateRequest);
+        ApiResponse<Object> VariantsUpdateWithHttpInfo(string variantId, VariantsUpdateRequest variantsUpdateRequest, string? idempotencyKey = default);
         #endregion Synchronous Operations
     }
 
@@ -123,9 +131,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId"></param>
         /// <param name="productsCreateRequestVariantsInner"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> VariantsCreateAsync(string productId, ProductsCreateRequestVariantsInner productsCreateRequestVariantsInner, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> VariantsCreateAsync(string productId, ProductsCreateRequestVariantsInner productsCreateRequestVariantsInner, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add a size, colour or other option. Buyers must then pick one at checkout.
@@ -136,9 +145,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId"></param>
         /// <param name="productsCreateRequestVariantsInner"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> VariantsCreateWithHttpInfoAsync(string productId, ProductsCreateRequestVariantsInner productsCreateRequestVariantsInner, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> VariantsCreateWithHttpInfoAsync(string productId, ProductsCreateRequestVariantsInner productsCreateRequestVariantsInner, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Delete a variant. Past orders keep their amounts.
         /// </summary>
@@ -147,9 +157,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> VariantsDeleteAsync(string variantId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> VariantsDeleteAsync(string variantId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete a variant. Past orders keep their amounts.
@@ -159,9 +170,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> VariantsDeleteWithHttpInfoAsync(string variantId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> VariantsDeleteWithHttpInfoAsync(string variantId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Set one variant’s stock; null means untracked.
         /// </summary>
@@ -171,9 +183,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
         /// <param name="inventorySetRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> VariantsInventoryAsync(string variantId, InventorySetRequest inventorySetRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> VariantsInventoryAsync(string variantId, InventorySetRequest inventorySetRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Set one variant’s stock; null means untracked.
@@ -184,9 +197,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
         /// <param name="inventorySetRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> VariantsInventoryWithHttpInfoAsync(string variantId, InventorySetRequest inventorySetRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> VariantsInventoryWithHttpInfoAsync(string variantId, InventorySetRequest inventorySetRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Change a variant’s name, SKU, price, stock, order or availability.
         /// </summary>
@@ -196,9 +210,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
         /// <param name="variantsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> VariantsUpdateAsync(string variantId, VariantsUpdateRequest variantsUpdateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> VariantsUpdateAsync(string variantId, VariantsUpdateRequest variantsUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Change a variant’s name, SKU, price, stock, order or availability.
@@ -209,9 +224,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
         /// <param name="variantsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> VariantsUpdateWithHttpInfoAsync(string variantId, VariantsUpdateRequest variantsUpdateRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> VariantsUpdateWithHttpInfoAsync(string variantId, VariantsUpdateRequest variantsUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -431,10 +447,11 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId"></param>
         /// <param name="productsCreateRequestVariantsInner"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object VariantsCreate(string productId, ProductsCreateRequestVariantsInner productsCreateRequestVariantsInner)
+        public Object VariantsCreate(string productId, ProductsCreateRequestVariantsInner productsCreateRequestVariantsInner, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = VariantsCreateWithHttpInfo(productId, productsCreateRequestVariantsInner);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = VariantsCreateWithHttpInfo(productId, productsCreateRequestVariantsInner, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -444,8 +461,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId"></param>
         /// <param name="productsCreateRequestVariantsInner"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> VariantsCreateWithHttpInfo(string productId, ProductsCreateRequestVariantsInner productsCreateRequestVariantsInner)
+        public LinkyHub.Client.ApiResponse<Object> VariantsCreateWithHttpInfo(string productId, ProductsCreateRequestVariantsInner productsCreateRequestVariantsInner, string? idempotencyKey = default)
         {
             // verify the required parameter 'productId' is set
             if (productId == null)
@@ -473,6 +491,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("productId", LinkyHub.Client.ClientUtils.ParameterToString(productId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = productsCreateRequestVariantsInner;
 
             // authentication (personalKey) required
@@ -506,11 +528,12 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId"></param>
         /// <param name="productsCreateRequestVariantsInner"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> VariantsCreateAsync(string productId, ProductsCreateRequestVariantsInner productsCreateRequestVariantsInner, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> VariantsCreateAsync(string productId, ProductsCreateRequestVariantsInner productsCreateRequestVariantsInner, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await VariantsCreateWithHttpInfoAsync(productId, productsCreateRequestVariantsInner, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await VariantsCreateWithHttpInfoAsync(productId, productsCreateRequestVariantsInner, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -520,9 +543,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId"></param>
         /// <param name="productsCreateRequestVariantsInner"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> VariantsCreateWithHttpInfoAsync(string productId, ProductsCreateRequestVariantsInner productsCreateRequestVariantsInner, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> VariantsCreateWithHttpInfoAsync(string productId, ProductsCreateRequestVariantsInner productsCreateRequestVariantsInner, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'productId' is set
             if (productId == null)
@@ -552,6 +576,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("productId", LinkyHub.Client.ClientUtils.ParameterToString(productId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = productsCreateRequestVariantsInner;
 
             // authentication (personalKey) required
@@ -585,10 +613,11 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object VariantsDelete(string variantId)
+        public Object VariantsDelete(string variantId, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = VariantsDeleteWithHttpInfo(variantId);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = VariantsDeleteWithHttpInfo(variantId, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -597,8 +626,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> VariantsDeleteWithHttpInfo(string variantId)
+        public LinkyHub.Client.ApiResponse<Object> VariantsDeleteWithHttpInfo(string variantId, string? idempotencyKey = default)
         {
             // verify the required parameter 'variantId' is set
             if (variantId == null)
@@ -621,6 +651,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("variantId", LinkyHub.Client.ClientUtils.ParameterToString(variantId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -652,11 +686,12 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> VariantsDeleteAsync(string variantId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> VariantsDeleteAsync(string variantId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await VariantsDeleteWithHttpInfoAsync(variantId, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await VariantsDeleteWithHttpInfoAsync(variantId, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -665,9 +700,10 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> VariantsDeleteWithHttpInfoAsync(string variantId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> VariantsDeleteWithHttpInfoAsync(string variantId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'variantId' is set
             if (variantId == null)
@@ -692,6 +728,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("variantId", LinkyHub.Client.ClientUtils.ParameterToString(variantId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
 
             // authentication (personalKey) required
             // bearer authentication required
@@ -725,10 +765,11 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
         /// <param name="inventorySetRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object VariantsInventory(string variantId, InventorySetRequest inventorySetRequest)
+        public Object VariantsInventory(string variantId, InventorySetRequest inventorySetRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = VariantsInventoryWithHttpInfo(variantId, inventorySetRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = VariantsInventoryWithHttpInfo(variantId, inventorySetRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -738,8 +779,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
         /// <param name="inventorySetRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> VariantsInventoryWithHttpInfo(string variantId, InventorySetRequest inventorySetRequest)
+        public LinkyHub.Client.ApiResponse<Object> VariantsInventoryWithHttpInfo(string variantId, InventorySetRequest inventorySetRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'variantId' is set
             if (variantId == null)
@@ -767,6 +809,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("variantId", LinkyHub.Client.ClientUtils.ParameterToString(variantId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = inventorySetRequest;
 
             // authentication (personalKey) required
@@ -800,11 +846,12 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
         /// <param name="inventorySetRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> VariantsInventoryAsync(string variantId, InventorySetRequest inventorySetRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> VariantsInventoryAsync(string variantId, InventorySetRequest inventorySetRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await VariantsInventoryWithHttpInfoAsync(variantId, inventorySetRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await VariantsInventoryWithHttpInfoAsync(variantId, inventorySetRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -814,9 +861,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
         /// <param name="inventorySetRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> VariantsInventoryWithHttpInfoAsync(string variantId, InventorySetRequest inventorySetRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> VariantsInventoryWithHttpInfoAsync(string variantId, InventorySetRequest inventorySetRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'variantId' is set
             if (variantId == null)
@@ -846,6 +894,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("variantId", LinkyHub.Client.ClientUtils.ParameterToString(variantId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = inventorySetRequest;
 
             // authentication (personalKey) required
@@ -880,10 +932,11 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
         /// <param name="variantsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object VariantsUpdate(string variantId, VariantsUpdateRequest variantsUpdateRequest)
+        public Object VariantsUpdate(string variantId, VariantsUpdateRequest variantsUpdateRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = VariantsUpdateWithHttpInfo(variantId, variantsUpdateRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = VariantsUpdateWithHttpInfo(variantId, variantsUpdateRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -893,8 +946,9 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
         /// <param name="variantsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> VariantsUpdateWithHttpInfo(string variantId, VariantsUpdateRequest variantsUpdateRequest)
+        public LinkyHub.Client.ApiResponse<Object> VariantsUpdateWithHttpInfo(string variantId, VariantsUpdateRequest variantsUpdateRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'variantId' is set
             if (variantId == null)
@@ -922,6 +976,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("variantId", LinkyHub.Client.ClientUtils.ParameterToString(variantId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = variantsUpdateRequest;
 
             // authentication (personalKey) required
@@ -955,11 +1013,12 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
         /// <param name="variantsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> VariantsUpdateAsync(string variantId, VariantsUpdateRequest variantsUpdateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> VariantsUpdateAsync(string variantId, VariantsUpdateRequest variantsUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await VariantsUpdateWithHttpInfoAsync(variantId, variantsUpdateRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await VariantsUpdateWithHttpInfoAsync(variantId, variantsUpdateRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -969,9 +1028,10 @@ namespace LinkyHub.Api
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="variantId"></param>
         /// <param name="variantsUpdateRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> VariantsUpdateWithHttpInfoAsync(string variantId, VariantsUpdateRequest variantsUpdateRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> VariantsUpdateWithHttpInfoAsync(string variantId, VariantsUpdateRequest variantsUpdateRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'variantId' is set
             if (variantId == null)
@@ -1001,6 +1061,10 @@ namespace LinkyHub.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("variantId", LinkyHub.Client.ClientUtils.ParameterToString(variantId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = variantsUpdateRequest;
 
             // authentication (personalKey) required

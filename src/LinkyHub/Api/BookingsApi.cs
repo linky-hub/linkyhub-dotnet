@@ -48,8 +48,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bookingsAvailabilitySetRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        Object BookingsAvailabilitySet(BookingsAvailabilitySetRequest bookingsAvailabilitySetRequest);
+        Object BookingsAvailabilitySet(BookingsAvailabilitySetRequest bookingsAvailabilitySetRequest, string? idempotencyKey = default);
 
         /// <summary>
         /// Replace the weekly availability. Minutes count from midnight in each rule’s time zone.
@@ -59,8 +60,9 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bookingsAvailabilitySetRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> BookingsAvailabilitySetWithHttpInfo(BookingsAvailabilitySetRequest bookingsAvailabilitySetRequest);
+        ApiResponse<Object> BookingsAvailabilitySetWithHttpInfo(BookingsAvailabilitySetRequest bookingsAvailabilitySetRequest, string? idempotencyKey = default);
         /// <summary>
         /// Upcoming and past bookings. Attendee details only with orders:read_customer.
         /// </summary>
@@ -117,9 +119,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bookingsAvailabilitySetRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> BookingsAvailabilitySetAsync(BookingsAvailabilitySetRequest bookingsAvailabilitySetRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> BookingsAvailabilitySetAsync(BookingsAvailabilitySetRequest bookingsAvailabilitySetRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Replace the weekly availability. Minutes count from midnight in each rule’s time zone.
@@ -129,9 +132,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bookingsAvailabilitySetRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> BookingsAvailabilitySetWithHttpInfoAsync(BookingsAvailabilitySetRequest bookingsAvailabilitySetRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> BookingsAvailabilitySetWithHttpInfoAsync(BookingsAvailabilitySetRequest bookingsAvailabilitySetRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Upcoming and past bookings. Attendee details only with orders:read_customer.
         /// </summary>
@@ -498,10 +502,11 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bookingsAvailabilitySetRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>Object</returns>
-        public Object BookingsAvailabilitySet(BookingsAvailabilitySetRequest bookingsAvailabilitySetRequest)
+        public Object BookingsAvailabilitySet(BookingsAvailabilitySetRequest bookingsAvailabilitySetRequest, string? idempotencyKey = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = BookingsAvailabilitySetWithHttpInfo(bookingsAvailabilitySetRequest);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = BookingsAvailabilitySetWithHttpInfo(bookingsAvailabilitySetRequest, idempotencyKey);
             return localVarResponse.Data;
         }
 
@@ -510,8 +515,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bookingsAvailabilitySetRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> BookingsAvailabilitySetWithHttpInfo(BookingsAvailabilitySetRequest bookingsAvailabilitySetRequest)
+        public LinkyHub.Client.ApiResponse<Object> BookingsAvailabilitySetWithHttpInfo(BookingsAvailabilitySetRequest bookingsAvailabilitySetRequest, string? idempotencyKey = default)
         {
             // verify the required parameter 'bookingsAvailabilitySetRequest' is set
             if (bookingsAvailabilitySetRequest == null)
@@ -534,6 +540,10 @@ namespace LinkyHub.Api
             var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = bookingsAvailabilitySetRequest;
 
             // authentication (personalKey) required
@@ -566,11 +576,12 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bookingsAvailabilitySetRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> BookingsAvailabilitySetAsync(BookingsAvailabilitySetRequest bookingsAvailabilitySetRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> BookingsAvailabilitySetAsync(BookingsAvailabilitySetRequest bookingsAvailabilitySetRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BookingsAvailabilitySetWithHttpInfoAsync(bookingsAvailabilitySetRequest, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await BookingsAvailabilitySetWithHttpInfoAsync(bookingsAvailabilitySetRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -579,9 +590,10 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="bookingsAvailabilitySetRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BookingsAvailabilitySetWithHttpInfoAsync(BookingsAvailabilitySetRequest bookingsAvailabilitySetRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> BookingsAvailabilitySetWithHttpInfoAsync(BookingsAvailabilitySetRequest bookingsAvailabilitySetRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'bookingsAvailabilitySetRequest' is set
             if (bookingsAvailabilitySetRequest == null)
@@ -606,6 +618,10 @@ namespace LinkyHub.Api
             var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
             localVarRequestOptions.Data = bookingsAvailabilitySetRequest;
 
             // authentication (personalKey) required
