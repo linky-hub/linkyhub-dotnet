@@ -33,6 +33,31 @@ namespace LinkyHub.Model
     public partial class PagesApplyTemplateRequest : IValidatableObject
     {
         /// <summary>
+        /// Defines Mode
+        /// </summary>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum ModeEnum
+        {
+            /// <summary>
+            /// Enum Full for value: full
+            /// </summary>
+            [EnumMember(Value = "full")]
+            Full = 1,
+
+            /// <summary>
+            /// Enum ThemeOnly for value: themeOnly
+            /// </summary>
+            [EnumMember(Value = "themeOnly")]
+            ThemeOnly = 2
+        }
+
+
+        /// <summary>
+        /// Gets or Sets Mode
+        /// </summary>
+        [DataMember(Name = "mode", EmitDefaultValue = false)]
+        public ModeEnum? Mode { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="PagesApplyTemplateRequest" /> class.
         /// </summary>
         [JsonConstructorAttribute]
@@ -44,7 +69,8 @@ namespace LinkyHub.Model
         /// Initializes a new instance of the <see cref="PagesApplyTemplateRequest" /> class.
         /// </summary>
         /// <param name="templateId">The template id. (required).</param>
-        public PagesApplyTemplateRequest(string templateId = default)
+        /// <param name="mode">mode.</param>
+        public PagesApplyTemplateRequest(string templateId = default, ModeEnum? mode = default)
         {
             // to ensure "templateId" is required (not null)
             if (templateId == null)
@@ -52,6 +78,7 @@ namespace LinkyHub.Model
                 throw new ArgumentNullException("templateId is a required property for PagesApplyTemplateRequest and cannot be null");
             }
             this.TemplateId = templateId;
+            this.Mode = mode;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -77,6 +104,7 @@ namespace LinkyHub.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class PagesApplyTemplateRequest {\n");
             sb.Append("  TemplateId: ").Append(TemplateId).Append("\n");
+            sb.Append("  Mode: ").Append(Mode).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

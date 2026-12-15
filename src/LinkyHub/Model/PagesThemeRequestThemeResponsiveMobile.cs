@@ -79,7 +79,7 @@ namespace LinkyHub.Model
         /// Initializes a new instance of the <see cref="PagesThemeRequestThemeResponsiveMobile" /> class.
         /// </summary>
         /// <param name="backgroundType">backgroundType.</param>
-        /// <param name="backgroundColor">backgroundColor.</param>
+        /// <param name="backgroundColor">Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white..</param>
         /// <param name="backgroundImageUrl">backgroundImageUrl.</param>
         /// <param name="backgroundVideoUrl">backgroundVideoUrl.</param>
         /// <param name="backgroundConfig">backgroundConfig.</param>
@@ -100,9 +100,10 @@ namespace LinkyHub.Model
         }
 
         /// <summary>
-        /// Gets or Sets BackgroundColor
+        /// Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
         /// </summary>
-        [DataMember(Name = "backgroundColor", EmitDefaultValue = false)]
+        /// <value>Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.</value>
+        [DataMember(Name = "backgroundColor", EmitDefaultValue = true)]
         public string BackgroundColor { get; set; }
 
         /// <summary>
@@ -185,6 +186,21 @@ namespace LinkyHub.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // BackgroundColor (string) maxLength
+            if (this.BackgroundColor != null && this.BackgroundColor.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for BackgroundColor, length must be less than 120.", new [] { "BackgroundColor" });
+            }
+
+            if (this.BackgroundColor != null) {
+                // BackgroundColor (string) pattern
+                Regex regexBackgroundColor = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexBackgroundColor.Match(this.BackgroundColor).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for BackgroundColor, must match a pattern of " + regexBackgroundColor, new [] { "BackgroundColor" });
+                }
+            }
+
             // BackgroundImageUrl (string) maxLength
             if (this.BackgroundImageUrl != null && this.BackgroundImageUrl.Length > 2048)
             {

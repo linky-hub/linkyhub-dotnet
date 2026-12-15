@@ -33,6 +33,33 @@ namespace LinkyHub.Model
     public partial class PagesThemeRequestThemeTypographyCustomFontsInner : IValidatableObject
     {
         /// <summary>
+        /// Absent &#x3D; normal.
+        /// </summary>
+        /// <value>Absent &#x3D; normal.</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum StyleEnum
+        {
+            /// <summary>
+            /// Enum Normal for value: normal
+            /// </summary>
+            [EnumMember(Value = "normal")]
+            Normal = 1,
+
+            /// <summary>
+            /// Enum Italic for value: italic
+            /// </summary>
+            [EnumMember(Value = "italic")]
+            Italic = 2
+        }
+
+
+        /// <summary>
+        /// Absent &#x3D; normal.
+        /// </summary>
+        /// <value>Absent &#x3D; normal.</value>
+        [DataMember(Name = "style", EmitDefaultValue = false)]
+        public StyleEnum? Style { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="PagesThemeRequestThemeTypographyCustomFontsInner" /> class.
         /// </summary>
         [JsonConstructorAttribute]
@@ -45,7 +72,9 @@ namespace LinkyHub.Model
         /// </summary>
         /// <param name="family">family (required).</param>
         /// <param name="url">url (required).</param>
-        public PagesThemeRequestThemeTypographyCustomFontsInner(string family = default, string url = default)
+        /// <param name="weight">The weight this file is (100 to 900). Upload several files with the same family for regular, bold… Absent &#x3D; 400..</param>
+        /// <param name="style">Absent &#x3D; normal..</param>
+        public PagesThemeRequestThemeTypographyCustomFontsInner(string family = default, string url = default, int weight = default, StyleEnum? style = default)
         {
             // to ensure "family" is required (not null)
             if (family == null)
@@ -59,6 +88,8 @@ namespace LinkyHub.Model
                 throw new ArgumentNullException("url is a required property for PagesThemeRequestThemeTypographyCustomFontsInner and cannot be null");
             }
             this.Url = url;
+            this.Weight = weight;
+            this.Style = style;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -73,6 +104,13 @@ namespace LinkyHub.Model
         /// </summary>
         [DataMember(Name = "url", IsRequired = true, EmitDefaultValue = true)]
         public string Url { get; set; }
+
+        /// <summary>
+        /// The weight this file is (100 to 900). Upload several files with the same family for regular, bold… Absent &#x3D; 400.
+        /// </summary>
+        /// <value>The weight this file is (100 to 900). Upload several files with the same family for regular, bold… Absent &#x3D; 400.</value>
+        [DataMember(Name = "weight", EmitDefaultValue = false)]
+        public int Weight { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -90,6 +128,8 @@ namespace LinkyHub.Model
             sb.Append("class PagesThemeRequestThemeTypographyCustomFontsInner {\n");
             sb.Append("  Family: ").Append(Family).Append("\n");
             sb.Append("  Url: ").Append(Url).Append("\n");
+            sb.Append("  Weight: ").Append(Weight).Append("\n");
+            sb.Append("  Style: ").Append(Style).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -115,6 +155,18 @@ namespace LinkyHub.Model
             if (this.Url != null && this.Url.Length > 2048)
             {
                 yield return new ValidationResult("Invalid value for Url, length must be less than 2048.", new [] { "Url" });
+            }
+
+            // Weight (int) maximum
+            if (this.Weight > (int)900)
+            {
+                yield return new ValidationResult("Invalid value for Weight, must be a value less than or equal to 900.", new [] { "Weight" });
+            }
+
+            // Weight (int) minimum
+            if (this.Weight < (int)100)
+            {
+                yield return new ValidationResult("Invalid value for Weight, must be a value greater than or equal to 100.", new [] { "Weight" });
             }
 
             yield break;

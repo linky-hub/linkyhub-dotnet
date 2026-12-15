@@ -36,8 +36,11 @@ namespace LinkyHub.Api
         /// <param name="size"> (optional)</param>
         /// <param name="logo"> (optional)</param>
         /// <param name="margin"> (optional)</param>
+        /// <param name="track"> (optional)</param>
+        /// <param name="utmMedium"> (optional)</param>
+        /// <param name="shortLinkId"> (optional)</param>
         /// <returns>Object</returns>
-        Object QrGet(string? foreground = default, string? background = default, int? size = default, bool? logo = default, int? margin = default);
+        Object QrGet(string? foreground = default, string? background = default, int? size = default, bool? logo = default, int? margin = default, bool? track = default, string? utmMedium = default, string? shortLinkId = default);
 
         /// <summary>
         /// An SVG QR code pointing at the creator’s page, in their colours and optionally with their avatar.
@@ -51,8 +54,11 @@ namespace LinkyHub.Api
         /// <param name="size"> (optional)</param>
         /// <param name="logo"> (optional)</param>
         /// <param name="margin"> (optional)</param>
+        /// <param name="track"> (optional)</param>
+        /// <param name="utmMedium"> (optional)</param>
+        /// <param name="shortLinkId"> (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> QrGetWithHttpInfo(string? foreground = default, string? background = default, int? size = default, bool? logo = default, int? margin = default);
+        ApiResponse<Object> QrGetWithHttpInfo(string? foreground = default, string? background = default, int? size = default, bool? logo = default, int? margin = default, bool? track = default, string? utmMedium = default, string? shortLinkId = default);
         #endregion Synchronous Operations
     }
 
@@ -74,9 +80,12 @@ namespace LinkyHub.Api
         /// <param name="size"> (optional)</param>
         /// <param name="logo"> (optional)</param>
         /// <param name="margin"> (optional)</param>
+        /// <param name="track"> (optional)</param>
+        /// <param name="utmMedium"> (optional)</param>
+        /// <param name="shortLinkId"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> QrGetAsync(string? foreground = default, string? background = default, int? size = default, bool? logo = default, int? margin = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> QrGetAsync(string? foreground = default, string? background = default, int? size = default, bool? logo = default, int? margin = default, bool? track = default, string? utmMedium = default, string? shortLinkId = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// An SVG QR code pointing at the creator’s page, in their colours and optionally with their avatar.
@@ -90,9 +99,12 @@ namespace LinkyHub.Api
         /// <param name="size"> (optional)</param>
         /// <param name="logo"> (optional)</param>
         /// <param name="margin"> (optional)</param>
+        /// <param name="track"> (optional)</param>
+        /// <param name="utmMedium"> (optional)</param>
+        /// <param name="shortLinkId"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> QrGetWithHttpInfoAsync(string? foreground = default, string? background = default, int? size = default, bool? logo = default, int? margin = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> QrGetWithHttpInfoAsync(string? foreground = default, string? background = default, int? size = default, bool? logo = default, int? margin = default, bool? track = default, string? utmMedium = default, string? shortLinkId = default, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -315,10 +327,13 @@ namespace LinkyHub.Api
         /// <param name="size"> (optional)</param>
         /// <param name="logo"> (optional)</param>
         /// <param name="margin"> (optional)</param>
+        /// <param name="track"> (optional)</param>
+        /// <param name="utmMedium"> (optional)</param>
+        /// <param name="shortLinkId"> (optional)</param>
         /// <returns>Object</returns>
-        public Object QrGet(string? foreground = default, string? background = default, int? size = default, bool? logo = default, int? margin = default)
+        public Object QrGet(string? foreground = default, string? background = default, int? size = default, bool? logo = default, int? margin = default, bool? track = default, string? utmMedium = default, string? shortLinkId = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = QrGetWithHttpInfo(foreground, background, size, logo, margin);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = QrGetWithHttpInfo(foreground, background, size, logo, margin, track, utmMedium, shortLinkId);
             return localVarResponse.Data;
         }
 
@@ -331,8 +346,11 @@ namespace LinkyHub.Api
         /// <param name="size"> (optional)</param>
         /// <param name="logo"> (optional)</param>
         /// <param name="margin"> (optional)</param>
+        /// <param name="track"> (optional)</param>
+        /// <param name="utmMedium"> (optional)</param>
+        /// <param name="shortLinkId"> (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> QrGetWithHttpInfo(string? foreground = default, string? background = default, int? size = default, bool? logo = default, int? margin = default)
+        public LinkyHub.Client.ApiResponse<Object> QrGetWithHttpInfo(string? foreground = default, string? background = default, int? size = default, bool? logo = default, int? margin = default, bool? track = default, string? utmMedium = default, string? shortLinkId = default)
         {
             LinkyHub.Client.RequestOptions localVarRequestOptions = new LinkyHub.Client.RequestOptions();
 
@@ -369,6 +387,18 @@ namespace LinkyHub.Api
             if (margin != null)
             {
                 localVarRequestOptions.QueryParameters.Add(LinkyHub.Client.ClientUtils.ParameterToMultiMap("", "margin", margin));
+            }
+            if (track != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LinkyHub.Client.ClientUtils.ParameterToMultiMap("", "track", track));
+            }
+            if (utmMedium != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LinkyHub.Client.ClientUtils.ParameterToMultiMap("", "utmMedium", utmMedium));
+            }
+            if (shortLinkId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LinkyHub.Client.ClientUtils.ParameterToMultiMap("", "shortLinkId", shortLinkId));
             }
 
             // authentication (personalKey) required
@@ -405,11 +435,14 @@ namespace LinkyHub.Api
         /// <param name="size"> (optional)</param>
         /// <param name="logo"> (optional)</param>
         /// <param name="margin"> (optional)</param>
+        /// <param name="track"> (optional)</param>
+        /// <param name="utmMedium"> (optional)</param>
+        /// <param name="shortLinkId"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> QrGetAsync(string? foreground = default, string? background = default, int? size = default, bool? logo = default, int? margin = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> QrGetAsync(string? foreground = default, string? background = default, int? size = default, bool? logo = default, int? margin = default, bool? track = default, string? utmMedium = default, string? shortLinkId = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await QrGetWithHttpInfoAsync(foreground, background, size, logo, margin, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await QrGetWithHttpInfoAsync(foreground, background, size, logo, margin, track, utmMedium, shortLinkId, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -422,9 +455,12 @@ namespace LinkyHub.Api
         /// <param name="size"> (optional)</param>
         /// <param name="logo"> (optional)</param>
         /// <param name="margin"> (optional)</param>
+        /// <param name="track"> (optional)</param>
+        /// <param name="utmMedium"> (optional)</param>
+        /// <param name="shortLinkId"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> QrGetWithHttpInfoAsync(string? foreground = default, string? background = default, int? size = default, bool? logo = default, int? margin = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> QrGetWithHttpInfoAsync(string? foreground = default, string? background = default, int? size = default, bool? logo = default, int? margin = default, bool? track = default, string? utmMedium = default, string? shortLinkId = default, System.Threading.CancellationToken cancellationToken = default)
         {
 
             LinkyHub.Client.RequestOptions localVarRequestOptions = new LinkyHub.Client.RequestOptions();
@@ -463,6 +499,18 @@ namespace LinkyHub.Api
             if (margin != null)
             {
                 localVarRequestOptions.QueryParameters.Add(LinkyHub.Client.ClientUtils.ParameterToMultiMap("", "margin", margin));
+            }
+            if (track != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LinkyHub.Client.ClientUtils.ParameterToMultiMap("", "track", track));
+            }
+            if (utmMedium != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LinkyHub.Client.ClientUtils.ParameterToMultiMap("", "utmMedium", utmMedium));
+            }
+            if (shortLinkId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LinkyHub.Client.ClientUtils.ParameterToMultiMap("", "shortLinkId", shortLinkId));
             }
 
             // authentication (personalKey) required

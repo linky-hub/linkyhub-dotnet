@@ -72,6 +72,72 @@ namespace LinkyHub.Model
         [DataMember(Name = "chevronTurn", EmitDefaultValue = false)]
         public ChevronTurnEnum? ChevronTurn { get; set; }
         /// <summary>
+        /// Video play button size (unset &#x3D; each player&#39;s own)
+        /// </summary>
+        /// <value>Video play button size (unset &#x3D; each player&#39;s own)</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum PlayButtonSizeEnum
+        {
+            /// <summary>
+            /// Enum Sm for value: sm
+            /// </summary>
+            [EnumMember(Value = "sm")]
+            Sm = 1,
+
+            /// <summary>
+            /// Enum Md for value: md
+            /// </summary>
+            [EnumMember(Value = "md")]
+            Md = 2,
+
+            /// <summary>
+            /// Enum Lg for value: lg
+            /// </summary>
+            [EnumMember(Value = "lg")]
+            Lg = 3
+        }
+
+
+        /// <summary>
+        /// Video play button size (unset &#x3D; each player&#39;s own)
+        /// </summary>
+        /// <value>Video play button size (unset &#x3D; each player&#39;s own)</value>
+        [DataMember(Name = "playButtonSize", EmitDefaultValue = false)]
+        public PlayButtonSizeEnum? PlayButtonSize { get; set; }
+        /// <summary>
+        /// Video play button shape
+        /// </summary>
+        /// <value>Video play button shape</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum PlayButtonShapeEnum
+        {
+            /// <summary>
+            /// Enum Circle for value: circle
+            /// </summary>
+            [EnumMember(Value = "circle")]
+            Circle = 1,
+
+            /// <summary>
+            /// Enum Rounded for value: rounded
+            /// </summary>
+            [EnumMember(Value = "rounded")]
+            Rounded = 2,
+
+            /// <summary>
+            /// Enum Square for value: square
+            /// </summary>
+            [EnumMember(Value = "square")]
+            Square = 3
+        }
+
+
+        /// <summary>
+        /// Video play button shape
+        /// </summary>
+        /// <value>Video play button shape</value>
+        [DataMember(Name = "playButtonShape", EmitDefaultValue = false)]
+        public PlayButtonShapeEnum? PlayButtonShape { get; set; }
+        /// <summary>
         /// Testimonial avatar
         /// </summary>
         /// <value>Testimonial avatar</value>
@@ -155,27 +221,36 @@ namespace LinkyHub.Model
         /// <param name="arrowBg">Carousel arrow background.</param>
         /// <param name="arrowText">Carousel arrow icon.</param>
         /// <param name="arrowBorder">Carousel arrow border.</param>
-        /// <param name="arrowRadius">Carousel arrow radius (px).</param>
+        /// <param name="arrowRadius">Carousel arrow radius (px, 0 to 32).</param>
+        /// <param name="arrowSize">Carousel arrow size (px, 24 to 64).</param>
         /// <param name="dot">Carousel dot.</param>
         /// <param name="dotActive">Carousel active dot.</param>
-        /// <param name="dotSize">Carousel dot size (px).</param>
+        /// <param name="dotSize">Carousel dot size (px, 4 to 16).</param>
         /// <param name="tabActiveText">Active tab text.</param>
         /// <param name="chevronTurn">Accordion chevron.</param>
         /// <param name="star">Star rating.</param>
         /// <param name="starOff">Star rating (empty).</param>
         /// <param name="progressTrack">Progress track.</param>
         /// <param name="progressFill">Progress fill.</param>
-        /// <param name="progressHeight">Progress height (px).</param>
-        /// <param name="progressRadius">Progress radius (px).</param>
+        /// <param name="progressHeight">Progress height (px, 2 to 24).</param>
+        /// <param name="progressRadius">Progress radius (px, 0 to 24).</param>
+        /// <param name="handleBg">Slider handle background.</param>
+        /// <param name="handleText">Slider handle icon.</param>
+        /// <param name="liveBg">Live badge background.</param>
+        /// <param name="liveText">Live badge text.</param>
+        /// <param name="deviceFrame">Device mockup frame.</param>
+        /// <param name="playButtonSize">Video play button size (unset &#x3D; each player&#39;s own).</param>
+        /// <param name="playButtonShape">Video play button shape.</param>
         /// <param name="avatarShape">Testimonial avatar.</param>
-        /// <param name="iconSize">Icon size (px).</param>
+        /// <param name="iconSize">Icon size (px, 12 to 48).</param>
         /// <param name="iconStroke">Icon stroke.</param>
-        public PagesThemeRequestThemeResponsiveMobileComponentsWidgets(string arrowBg = default, string arrowText = default, string arrowBorder = default, int arrowRadius = default, string dot = default, string dotActive = default, int dotSize = default, string tabActiveText = default, ChevronTurnEnum? chevronTurn = default, string star = default, string starOff = default, string progressTrack = default, string progressFill = default, int progressHeight = default, int progressRadius = default, AvatarShapeEnum? avatarShape = default, int iconSize = default, IconStrokeEnum? iconStroke = default)
+        public PagesThemeRequestThemeResponsiveMobileComponentsWidgets(string arrowBg = default, string arrowText = default, string arrowBorder = default, int arrowRadius = default, int arrowSize = default, string dot = default, string dotActive = default, int dotSize = default, string tabActiveText = default, ChevronTurnEnum? chevronTurn = default, string star = default, string starOff = default, string progressTrack = default, string progressFill = default, int progressHeight = default, int progressRadius = default, string handleBg = default, string handleText = default, string liveBg = default, string liveText = default, string deviceFrame = default, PlayButtonSizeEnum? playButtonSize = default, PlayButtonShapeEnum? playButtonShape = default, AvatarShapeEnum? avatarShape = default, int iconSize = default, IconStrokeEnum? iconStroke = default)
         {
             this.ArrowBg = arrowBg;
             this.ArrowText = arrowText;
             this.ArrowBorder = arrowBorder;
             this.ArrowRadius = arrowRadius;
+            this.ArrowSize = arrowSize;
             this.Dot = dot;
             this.DotActive = dotActive;
             this.DotSize = dotSize;
@@ -187,6 +262,13 @@ namespace LinkyHub.Model
             this.ProgressFill = progressFill;
             this.ProgressHeight = progressHeight;
             this.ProgressRadius = progressRadius;
+            this.HandleBg = handleBg;
+            this.HandleText = handleText;
+            this.LiveBg = liveBg;
+            this.LiveText = liveText;
+            this.DeviceFrame = deviceFrame;
+            this.PlayButtonSize = playButtonSize;
+            this.PlayButtonShape = playButtonShape;
             this.AvatarShape = avatarShape;
             this.IconSize = iconSize;
             this.IconStroke = iconStroke;
@@ -215,11 +297,18 @@ namespace LinkyHub.Model
         public string ArrowBorder { get; set; }
 
         /// <summary>
-        /// Carousel arrow radius (px)
+        /// Carousel arrow radius (px, 0 to 32)
         /// </summary>
-        /// <value>Carousel arrow radius (px)</value>
+        /// <value>Carousel arrow radius (px, 0 to 32)</value>
         [DataMember(Name = "arrowRadius", EmitDefaultValue = false)]
         public int ArrowRadius { get; set; }
+
+        /// <summary>
+        /// Carousel arrow size (px, 24 to 64)
+        /// </summary>
+        /// <value>Carousel arrow size (px, 24 to 64)</value>
+        [DataMember(Name = "arrowSize", EmitDefaultValue = false)]
+        public int ArrowSize { get; set; }
 
         /// <summary>
         /// Carousel dot
@@ -236,9 +325,9 @@ namespace LinkyHub.Model
         public string DotActive { get; set; }
 
         /// <summary>
-        /// Carousel dot size (px)
+        /// Carousel dot size (px, 4 to 16)
         /// </summary>
-        /// <value>Carousel dot size (px)</value>
+        /// <value>Carousel dot size (px, 4 to 16)</value>
         [DataMember(Name = "dotSize", EmitDefaultValue = false)]
         public int DotSize { get; set; }
 
@@ -278,23 +367,58 @@ namespace LinkyHub.Model
         public string ProgressFill { get; set; }
 
         /// <summary>
-        /// Progress height (px)
+        /// Progress height (px, 2 to 24)
         /// </summary>
-        /// <value>Progress height (px)</value>
+        /// <value>Progress height (px, 2 to 24)</value>
         [DataMember(Name = "progressHeight", EmitDefaultValue = false)]
         public int ProgressHeight { get; set; }
 
         /// <summary>
-        /// Progress radius (px)
+        /// Progress radius (px, 0 to 24)
         /// </summary>
-        /// <value>Progress radius (px)</value>
+        /// <value>Progress radius (px, 0 to 24)</value>
         [DataMember(Name = "progressRadius", EmitDefaultValue = false)]
         public int ProgressRadius { get; set; }
 
         /// <summary>
-        /// Icon size (px)
+        /// Slider handle background
         /// </summary>
-        /// <value>Icon size (px)</value>
+        /// <value>Slider handle background</value>
+        [DataMember(Name = "handleBg", EmitDefaultValue = false)]
+        public string HandleBg { get; set; }
+
+        /// <summary>
+        /// Slider handle icon
+        /// </summary>
+        /// <value>Slider handle icon</value>
+        [DataMember(Name = "handleText", EmitDefaultValue = false)]
+        public string HandleText { get; set; }
+
+        /// <summary>
+        /// Live badge background
+        /// </summary>
+        /// <value>Live badge background</value>
+        [DataMember(Name = "liveBg", EmitDefaultValue = false)]
+        public string LiveBg { get; set; }
+
+        /// <summary>
+        /// Live badge text
+        /// </summary>
+        /// <value>Live badge text</value>
+        [DataMember(Name = "liveText", EmitDefaultValue = false)]
+        public string LiveText { get; set; }
+
+        /// <summary>
+        /// Device mockup frame
+        /// </summary>
+        /// <value>Device mockup frame</value>
+        [DataMember(Name = "deviceFrame", EmitDefaultValue = false)]
+        public string DeviceFrame { get; set; }
+
+        /// <summary>
+        /// Icon size (px, 12 to 48)
+        /// </summary>
+        /// <value>Icon size (px, 12 to 48)</value>
         [DataMember(Name = "iconSize", EmitDefaultValue = false)]
         public int IconSize { get; set; }
 
@@ -316,6 +440,7 @@ namespace LinkyHub.Model
             sb.Append("  ArrowText: ").Append(ArrowText).Append("\n");
             sb.Append("  ArrowBorder: ").Append(ArrowBorder).Append("\n");
             sb.Append("  ArrowRadius: ").Append(ArrowRadius).Append("\n");
+            sb.Append("  ArrowSize: ").Append(ArrowSize).Append("\n");
             sb.Append("  Dot: ").Append(Dot).Append("\n");
             sb.Append("  DotActive: ").Append(DotActive).Append("\n");
             sb.Append("  DotSize: ").Append(DotSize).Append("\n");
@@ -327,6 +452,13 @@ namespace LinkyHub.Model
             sb.Append("  ProgressFill: ").Append(ProgressFill).Append("\n");
             sb.Append("  ProgressHeight: ").Append(ProgressHeight).Append("\n");
             sb.Append("  ProgressRadius: ").Append(ProgressRadius).Append("\n");
+            sb.Append("  HandleBg: ").Append(HandleBg).Append("\n");
+            sb.Append("  HandleText: ").Append(HandleText).Append("\n");
+            sb.Append("  LiveBg: ").Append(LiveBg).Append("\n");
+            sb.Append("  LiveText: ").Append(LiveText).Append("\n");
+            sb.Append("  DeviceFrame: ").Append(DeviceFrame).Append("\n");
+            sb.Append("  PlayButtonSize: ").Append(PlayButtonSize).Append("\n");
+            sb.Append("  PlayButtonShape: ").Append(PlayButtonShape).Append("\n");
             sb.Append("  AvatarShape: ").Append(AvatarShape).Append("\n");
             sb.Append("  IconSize: ").Append(IconSize).Append("\n");
             sb.Append("  IconStroke: ").Append(IconStroke).Append("\n");
@@ -351,6 +483,51 @@ namespace LinkyHub.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // ArrowBg (string) maxLength
+            if (this.ArrowBg != null && this.ArrowBg.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for ArrowBg, length must be less than 120.", new [] { "ArrowBg" });
+            }
+
+            if (this.ArrowBg != null) {
+                // ArrowBg (string) pattern
+                Regex regexArrowBg = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexArrowBg.Match(this.ArrowBg).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ArrowBg, must match a pattern of " + regexArrowBg, new [] { "ArrowBg" });
+                }
+            }
+
+            // ArrowText (string) maxLength
+            if (this.ArrowText != null && this.ArrowText.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for ArrowText, length must be less than 120.", new [] { "ArrowText" });
+            }
+
+            if (this.ArrowText != null) {
+                // ArrowText (string) pattern
+                Regex regexArrowText = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexArrowText.Match(this.ArrowText).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ArrowText, must match a pattern of " + regexArrowText, new [] { "ArrowText" });
+                }
+            }
+
+            // ArrowBorder (string) maxLength
+            if (this.ArrowBorder != null && this.ArrowBorder.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for ArrowBorder, length must be less than 120.", new [] { "ArrowBorder" });
+            }
+
+            if (this.ArrowBorder != null) {
+                // ArrowBorder (string) pattern
+                Regex regexArrowBorder = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexArrowBorder.Match(this.ArrowBorder).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ArrowBorder, must match a pattern of " + regexArrowBorder, new [] { "ArrowBorder" });
+                }
+            }
+
             // ArrowRadius (int) maximum
             if (this.ArrowRadius > (int)32)
             {
@@ -363,6 +540,48 @@ namespace LinkyHub.Model
                 yield return new ValidationResult("Invalid value for ArrowRadius, must be a value greater than or equal to 0.", new [] { "ArrowRadius" });
             }
 
+            // ArrowSize (int) maximum
+            if (this.ArrowSize > (int)64)
+            {
+                yield return new ValidationResult("Invalid value for ArrowSize, must be a value less than or equal to 64.", new [] { "ArrowSize" });
+            }
+
+            // ArrowSize (int) minimum
+            if (this.ArrowSize < (int)24)
+            {
+                yield return new ValidationResult("Invalid value for ArrowSize, must be a value greater than or equal to 24.", new [] { "ArrowSize" });
+            }
+
+            // Dot (string) maxLength
+            if (this.Dot != null && this.Dot.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for Dot, length must be less than 120.", new [] { "Dot" });
+            }
+
+            if (this.Dot != null) {
+                // Dot (string) pattern
+                Regex regexDot = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexDot.Match(this.Dot).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Dot, must match a pattern of " + regexDot, new [] { "Dot" });
+                }
+            }
+
+            // DotActive (string) maxLength
+            if (this.DotActive != null && this.DotActive.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for DotActive, length must be less than 120.", new [] { "DotActive" });
+            }
+
+            if (this.DotActive != null) {
+                // DotActive (string) pattern
+                Regex regexDotActive = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexDotActive.Match(this.DotActive).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for DotActive, must match a pattern of " + regexDotActive, new [] { "DotActive" });
+                }
+            }
+
             // DotSize (int) maximum
             if (this.DotSize > (int)16)
             {
@@ -373,6 +592,81 @@ namespace LinkyHub.Model
             if (this.DotSize < (int)4)
             {
                 yield return new ValidationResult("Invalid value for DotSize, must be a value greater than or equal to 4.", new [] { "DotSize" });
+            }
+
+            // TabActiveText (string) maxLength
+            if (this.TabActiveText != null && this.TabActiveText.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for TabActiveText, length must be less than 120.", new [] { "TabActiveText" });
+            }
+
+            if (this.TabActiveText != null) {
+                // TabActiveText (string) pattern
+                Regex regexTabActiveText = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexTabActiveText.Match(this.TabActiveText).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TabActiveText, must match a pattern of " + regexTabActiveText, new [] { "TabActiveText" });
+                }
+            }
+
+            // Star (string) maxLength
+            if (this.Star != null && this.Star.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for Star, length must be less than 120.", new [] { "Star" });
+            }
+
+            if (this.Star != null) {
+                // Star (string) pattern
+                Regex regexStar = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexStar.Match(this.Star).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Star, must match a pattern of " + regexStar, new [] { "Star" });
+                }
+            }
+
+            // StarOff (string) maxLength
+            if (this.StarOff != null && this.StarOff.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for StarOff, length must be less than 120.", new [] { "StarOff" });
+            }
+
+            if (this.StarOff != null) {
+                // StarOff (string) pattern
+                Regex regexStarOff = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexStarOff.Match(this.StarOff).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for StarOff, must match a pattern of " + regexStarOff, new [] { "StarOff" });
+                }
+            }
+
+            // ProgressTrack (string) maxLength
+            if (this.ProgressTrack != null && this.ProgressTrack.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for ProgressTrack, length must be less than 120.", new [] { "ProgressTrack" });
+            }
+
+            if (this.ProgressTrack != null) {
+                // ProgressTrack (string) pattern
+                Regex regexProgressTrack = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexProgressTrack.Match(this.ProgressTrack).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ProgressTrack, must match a pattern of " + regexProgressTrack, new [] { "ProgressTrack" });
+                }
+            }
+
+            // ProgressFill (string) maxLength
+            if (this.ProgressFill != null && this.ProgressFill.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for ProgressFill, length must be less than 120.", new [] { "ProgressFill" });
+            }
+
+            if (this.ProgressFill != null) {
+                // ProgressFill (string) pattern
+                Regex regexProgressFill = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexProgressFill.Match(this.ProgressFill).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ProgressFill, must match a pattern of " + regexProgressFill, new [] { "ProgressFill" });
+                }
             }
 
             // ProgressHeight (int) maximum
@@ -397,6 +691,81 @@ namespace LinkyHub.Model
             if (this.ProgressRadius < (int)0)
             {
                 yield return new ValidationResult("Invalid value for ProgressRadius, must be a value greater than or equal to 0.", new [] { "ProgressRadius" });
+            }
+
+            // HandleBg (string) maxLength
+            if (this.HandleBg != null && this.HandleBg.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for HandleBg, length must be less than 120.", new [] { "HandleBg" });
+            }
+
+            if (this.HandleBg != null) {
+                // HandleBg (string) pattern
+                Regex regexHandleBg = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexHandleBg.Match(this.HandleBg).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for HandleBg, must match a pattern of " + regexHandleBg, new [] { "HandleBg" });
+                }
+            }
+
+            // HandleText (string) maxLength
+            if (this.HandleText != null && this.HandleText.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for HandleText, length must be less than 120.", new [] { "HandleText" });
+            }
+
+            if (this.HandleText != null) {
+                // HandleText (string) pattern
+                Regex regexHandleText = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexHandleText.Match(this.HandleText).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for HandleText, must match a pattern of " + regexHandleText, new [] { "HandleText" });
+                }
+            }
+
+            // LiveBg (string) maxLength
+            if (this.LiveBg != null && this.LiveBg.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for LiveBg, length must be less than 120.", new [] { "LiveBg" });
+            }
+
+            if (this.LiveBg != null) {
+                // LiveBg (string) pattern
+                Regex regexLiveBg = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexLiveBg.Match(this.LiveBg).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LiveBg, must match a pattern of " + regexLiveBg, new [] { "LiveBg" });
+                }
+            }
+
+            // LiveText (string) maxLength
+            if (this.LiveText != null && this.LiveText.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for LiveText, length must be less than 120.", new [] { "LiveText" });
+            }
+
+            if (this.LiveText != null) {
+                // LiveText (string) pattern
+                Regex regexLiveText = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexLiveText.Match(this.LiveText).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LiveText, must match a pattern of " + regexLiveText, new [] { "LiveText" });
+                }
+            }
+
+            // DeviceFrame (string) maxLength
+            if (this.DeviceFrame != null && this.DeviceFrame.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for DeviceFrame, length must be less than 120.", new [] { "DeviceFrame" });
+            }
+
+            if (this.DeviceFrame != null) {
+                // DeviceFrame (string) pattern
+                Regex regexDeviceFrame = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexDeviceFrame.Match(this.DeviceFrame).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for DeviceFrame, must match a pattern of " + regexDeviceFrame, new [] { "DeviceFrame" });
+                }
             }
 
             // IconSize (int) maximum

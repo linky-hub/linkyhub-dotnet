@@ -82,26 +82,318 @@ namespace LinkyHub.Model
         [DataMember(Name = "headingWeight", EmitDefaultValue = false)]
         public HeadingWeightEnum? HeadingWeight { get; set; }
         /// <summary>
+        /// Defines BodyWeight
+        /// </summary>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum BodyWeightEnum
+        {
+            /// <summary>
+            /// Enum _300 for value: 300
+            /// </summary>
+            [EnumMember(Value = "300")]
+            _300 = 1,
+
+            /// <summary>
+            /// Enum _400 for value: 400
+            /// </summary>
+            [EnumMember(Value = "400")]
+            _400 = 2,
+
+            /// <summary>
+            /// Enum _500 for value: 500
+            /// </summary>
+            [EnumMember(Value = "500")]
+            _500 = 3,
+
+            /// <summary>
+            /// Enum _600 for value: 600
+            /// </summary>
+            [EnumMember(Value = "600")]
+            _600 = 4,
+
+            /// <summary>
+            /// Enum _700 for value: 700
+            /// </summary>
+            [EnumMember(Value = "700")]
+            _700 = 5,
+
+            /// <summary>
+            /// Enum _800 for value: 800
+            /// </summary>
+            [EnumMember(Value = "800")]
+            _800 = 6,
+
+            /// <summary>
+            /// Enum _900 for value: 900
+            /// </summary>
+            [EnumMember(Value = "900")]
+            _900 = 7
+        }
+
+
+        /// <summary>
+        /// Gets or Sets BodyWeight
+        /// </summary>
+        [DataMember(Name = "bodyWeight", EmitDefaultValue = false)]
+        public BodyWeightEnum? BodyWeight { get; set; }
+        /// <summary>
+        /// Defines NameWeight
+        /// </summary>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum NameWeightEnum
+        {
+            /// <summary>
+            /// Enum _300 for value: 300
+            /// </summary>
+            [EnumMember(Value = "300")]
+            _300 = 1,
+
+            /// <summary>
+            /// Enum _400 for value: 400
+            /// </summary>
+            [EnumMember(Value = "400")]
+            _400 = 2,
+
+            /// <summary>
+            /// Enum _500 for value: 500
+            /// </summary>
+            [EnumMember(Value = "500")]
+            _500 = 3,
+
+            /// <summary>
+            /// Enum _600 for value: 600
+            /// </summary>
+            [EnumMember(Value = "600")]
+            _600 = 4,
+
+            /// <summary>
+            /// Enum _700 for value: 700
+            /// </summary>
+            [EnumMember(Value = "700")]
+            _700 = 5,
+
+            /// <summary>
+            /// Enum _800 for value: 800
+            /// </summary>
+            [EnumMember(Value = "800")]
+            _800 = 6,
+
+            /// <summary>
+            /// Enum _900 for value: 900
+            /// </summary>
+            [EnumMember(Value = "900")]
+            _900 = 7
+        }
+
+
+        /// <summary>
+        /// Gets or Sets NameWeight
+        /// </summary>
+        [DataMember(Name = "nameWeight", EmitDefaultValue = false)]
+        public NameWeightEnum? NameWeight { get; set; }
+        /// <summary>
+        /// Link buttons.
+        /// </summary>
+        /// <value>Link buttons.</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum ButtonWeightEnum
+        {
+            /// <summary>
+            /// Enum _300 for value: 300
+            /// </summary>
+            [EnumMember(Value = "300")]
+            _300 = 1,
+
+            /// <summary>
+            /// Enum _400 for value: 400
+            /// </summary>
+            [EnumMember(Value = "400")]
+            _400 = 2,
+
+            /// <summary>
+            /// Enum _500 for value: 500
+            /// </summary>
+            [EnumMember(Value = "500")]
+            _500 = 3,
+
+            /// <summary>
+            /// Enum _600 for value: 600
+            /// </summary>
+            [EnumMember(Value = "600")]
+            _600 = 4,
+
+            /// <summary>
+            /// Enum _700 for value: 700
+            /// </summary>
+            [EnumMember(Value = "700")]
+            _700 = 5,
+
+            /// <summary>
+            /// Enum _800 for value: 800
+            /// </summary>
+            [EnumMember(Value = "800")]
+            _800 = 6,
+
+            /// <summary>
+            /// Enum _900 for value: 900
+            /// </summary>
+            [EnumMember(Value = "900")]
+            _900 = 7
+        }
+
+
+        /// <summary>
+        /// Link buttons.
+        /// </summary>
+        /// <value>Link buttons.</value>
+        [DataMember(Name = "buttonWeight", EmitDefaultValue = false)]
+        public ButtonWeightEnum? ButtonWeight { get; set; }
+        /// <summary>
+        /// Defines NameCase
+        /// </summary>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum NameCaseEnum
+        {
+            /// <summary>
+            /// Enum None for value: none
+            /// </summary>
+            [EnumMember(Value = "none")]
+            None = 1,
+
+            /// <summary>
+            /// Enum Uppercase for value: uppercase
+            /// </summary>
+            [EnumMember(Value = "uppercase")]
+            Uppercase = 2,
+
+            /// <summary>
+            /// Enum Lowercase for value: lowercase
+            /// </summary>
+            [EnumMember(Value = "lowercase")]
+            Lowercase = 3,
+
+            /// <summary>
+            /// Enum Capitalize for value: capitalize
+            /// </summary>
+            [EnumMember(Value = "capitalize")]
+            Capitalize = 4
+        }
+
+
+        /// <summary>
+        /// Gets or Sets NameCase
+        /// </summary>
+        [DataMember(Name = "nameCase", EmitDefaultValue = false)]
+        public NameCaseEnum? NameCase { get; set; }
+        /// <summary>
+        /// Defines HeadingCase
+        /// </summary>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum HeadingCaseEnum
+        {
+            /// <summary>
+            /// Enum None for value: none
+            /// </summary>
+            [EnumMember(Value = "none")]
+            None = 1,
+
+            /// <summary>
+            /// Enum Uppercase for value: uppercase
+            /// </summary>
+            [EnumMember(Value = "uppercase")]
+            Uppercase = 2,
+
+            /// <summary>
+            /// Enum Lowercase for value: lowercase
+            /// </summary>
+            [EnumMember(Value = "lowercase")]
+            Lowercase = 3,
+
+            /// <summary>
+            /// Enum Capitalize for value: capitalize
+            /// </summary>
+            [EnumMember(Value = "capitalize")]
+            Capitalize = 4
+        }
+
+
+        /// <summary>
+        /// Gets or Sets HeadingCase
+        /// </summary>
+        [DataMember(Name = "headingCase", EmitDefaultValue = false)]
+        public HeadingCaseEnum? HeadingCase { get; set; }
+        /// <summary>
+        /// balance evens out heading lines; pretty avoids a lone last word in paragraphs. Absent &#x3D; auto.
+        /// </summary>
+        /// <value>balance evens out heading lines; pretty avoids a lone last word in paragraphs. Absent &#x3D; auto.</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum TextWrapEnum
+        {
+            /// <summary>
+            /// Enum Auto for value: auto
+            /// </summary>
+            [EnumMember(Value = "auto")]
+            Auto = 1,
+
+            /// <summary>
+            /// Enum Balance for value: balance
+            /// </summary>
+            [EnumMember(Value = "balance")]
+            Balance = 2,
+
+            /// <summary>
+            /// Enum Pretty for value: pretty
+            /// </summary>
+            [EnumMember(Value = "pretty")]
+            Pretty = 3
+        }
+
+
+        /// <summary>
+        /// balance evens out heading lines; pretty avoids a lone last word in paragraphs. Absent &#x3D; auto.
+        /// </summary>
+        /// <value>balance evens out heading lines; pretty avoids a lone last word in paragraphs. Absent &#x3D; auto.</value>
+        [DataMember(Name = "textWrap", EmitDefaultValue = false)]
+        public TextWrapEnum? TextWrap { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="PagesThemeRequestThemeTypography" /> class.
         /// </summary>
         /// <param name="headingFont">headingFont.</param>
         /// <param name="buttonFont">buttonFont.</param>
-        /// <param name="nameSize">nameSize.</param>
-        /// <param name="bodySize">bodySize.</param>
-        /// <param name="buttonSize">buttonSize.</param>
+        /// <param name="nameSize">Number in px, 14 to 72..</param>
+        /// <param name="bodySize">Number in px, 12 to 22..</param>
+        /// <param name="buttonSize">Number in px, 12 to 22..</param>
+        /// <param name="headingSize">Block titles and section headings (h2, h3). Absent &#x3D; each one&#39;s built-in size..</param>
+        /// <param name="bioSize">Number in px, 11 to 24..</param>
+        /// <param name="captionSize">Image and media captions..</param>
         /// <param name="headingWeight">headingWeight.</param>
-        /// <param name="lineHeight">lineHeight.</param>
-        /// <param name="letterSpacing">letterSpacing.</param>
-        /// <param name="headingLetterSpacing">headingLetterSpacing.</param>
-        /// <param name="customFonts">customFonts.</param>
-        public PagesThemeRequestThemeTypography(string headingFont = default, string buttonFont = default, int nameSize = default, int bodySize = default, int buttonSize = default, HeadingWeightEnum? headingWeight = default, decimal lineHeight = default, decimal letterSpacing = default, decimal headingLetterSpacing = default, List<PagesThemeRequestThemeTypographyCustomFontsInner> customFonts = default)
+        /// <param name="bodyWeight">bodyWeight.</param>
+        /// <param name="nameWeight">nameWeight.</param>
+        /// <param name="buttonWeight">Link buttons..</param>
+        /// <param name="nameCase">nameCase.</param>
+        /// <param name="headingCase">headingCase.</param>
+        /// <param name="textWrap">balance evens out heading lines; pretty avoids a lone last word in paragraphs. Absent &#x3D; auto..</param>
+        /// <param name="lineHeight">Number in × the font size (unitless), 1 to 2.2..</param>
+        /// <param name="letterSpacing">Number in em, -0.05 to 0.3..</param>
+        /// <param name="headingLetterSpacing">Number in em, -0.05 to 0.3..</param>
+        /// <param name="customFonts">Uploaded fonts; several files may share a family (one per weight/style)..</param>
+        public PagesThemeRequestThemeTypography(string headingFont = default, string buttonFont = default, int nameSize = default, int bodySize = default, int buttonSize = default, int headingSize = default, int bioSize = default, int captionSize = default, HeadingWeightEnum? headingWeight = default, BodyWeightEnum? bodyWeight = default, NameWeightEnum? nameWeight = default, ButtonWeightEnum? buttonWeight = default, NameCaseEnum? nameCase = default, HeadingCaseEnum? headingCase = default, TextWrapEnum? textWrap = default, decimal lineHeight = default, decimal letterSpacing = default, decimal headingLetterSpacing = default, List<PagesThemeRequestThemeTypographyCustomFontsInner> customFonts = default)
         {
             this.HeadingFont = headingFont;
             this.ButtonFont = buttonFont;
             this.NameSize = nameSize;
             this.BodySize = bodySize;
             this.ButtonSize = buttonSize;
+            this.HeadingSize = headingSize;
+            this.BioSize = bioSize;
+            this.CaptionSize = captionSize;
             this.HeadingWeight = headingWeight;
+            this.BodyWeight = bodyWeight;
+            this.NameWeight = nameWeight;
+            this.ButtonWeight = buttonWeight;
+            this.NameCase = nameCase;
+            this.HeadingCase = headingCase;
+            this.TextWrap = textWrap;
             this.LineHeight = lineHeight;
             this.LetterSpacing = letterSpacing;
             this.HeadingLetterSpacing = headingLetterSpacing;
@@ -122,44 +414,72 @@ namespace LinkyHub.Model
         public string ButtonFont { get; set; }
 
         /// <summary>
-        /// Gets or Sets NameSize
+        /// Number in px, 14 to 72.
         /// </summary>
+        /// <value>Number in px, 14 to 72.</value>
         [DataMember(Name = "nameSize", EmitDefaultValue = false)]
         public int NameSize { get; set; }
 
         /// <summary>
-        /// Gets or Sets BodySize
+        /// Number in px, 12 to 22.
         /// </summary>
+        /// <value>Number in px, 12 to 22.</value>
         [DataMember(Name = "bodySize", EmitDefaultValue = false)]
         public int BodySize { get; set; }
 
         /// <summary>
-        /// Gets or Sets ButtonSize
+        /// Number in px, 12 to 22.
         /// </summary>
+        /// <value>Number in px, 12 to 22.</value>
         [DataMember(Name = "buttonSize", EmitDefaultValue = false)]
         public int ButtonSize { get; set; }
 
         /// <summary>
-        /// Gets or Sets LineHeight
+        /// Block titles and section headings (h2, h3). Absent &#x3D; each one&#39;s built-in size.
         /// </summary>
+        /// <value>Block titles and section headings (h2, h3). Absent &#x3D; each one&#39;s built-in size.</value>
+        [DataMember(Name = "headingSize", EmitDefaultValue = false)]
+        public int HeadingSize { get; set; }
+
+        /// <summary>
+        /// Number in px, 11 to 24.
+        /// </summary>
+        /// <value>Number in px, 11 to 24.</value>
+        [DataMember(Name = "bioSize", EmitDefaultValue = false)]
+        public int BioSize { get; set; }
+
+        /// <summary>
+        /// Image and media captions.
+        /// </summary>
+        /// <value>Image and media captions.</value>
+        [DataMember(Name = "captionSize", EmitDefaultValue = false)]
+        public int CaptionSize { get; set; }
+
+        /// <summary>
+        /// Number in × the font size (unitless), 1 to 2.2.
+        /// </summary>
+        /// <value>Number in × the font size (unitless), 1 to 2.2.</value>
         [DataMember(Name = "lineHeight", EmitDefaultValue = false)]
         public decimal LineHeight { get; set; }
 
         /// <summary>
-        /// Gets or Sets LetterSpacing
+        /// Number in em, -0.05 to 0.3.
         /// </summary>
+        /// <value>Number in em, -0.05 to 0.3.</value>
         [DataMember(Name = "letterSpacing", EmitDefaultValue = false)]
         public decimal LetterSpacing { get; set; }
 
         /// <summary>
-        /// Gets or Sets HeadingLetterSpacing
+        /// Number in em, -0.05 to 0.3.
         /// </summary>
+        /// <value>Number in em, -0.05 to 0.3.</value>
         [DataMember(Name = "headingLetterSpacing", EmitDefaultValue = false)]
         public decimal HeadingLetterSpacing { get; set; }
 
         /// <summary>
-        /// Gets or Sets CustomFonts
+        /// Uploaded fonts; several files may share a family (one per weight/style).
         /// </summary>
+        /// <value>Uploaded fonts; several files may share a family (one per weight/style).</value>
         [DataMember(Name = "customFonts", EmitDefaultValue = false)]
         public List<PagesThemeRequestThemeTypographyCustomFontsInner> CustomFonts { get; set; }
 
@@ -182,7 +502,16 @@ namespace LinkyHub.Model
             sb.Append("  NameSize: ").Append(NameSize).Append("\n");
             sb.Append("  BodySize: ").Append(BodySize).Append("\n");
             sb.Append("  ButtonSize: ").Append(ButtonSize).Append("\n");
+            sb.Append("  HeadingSize: ").Append(HeadingSize).Append("\n");
+            sb.Append("  BioSize: ").Append(BioSize).Append("\n");
+            sb.Append("  CaptionSize: ").Append(CaptionSize).Append("\n");
             sb.Append("  HeadingWeight: ").Append(HeadingWeight).Append("\n");
+            sb.Append("  BodyWeight: ").Append(BodyWeight).Append("\n");
+            sb.Append("  NameWeight: ").Append(NameWeight).Append("\n");
+            sb.Append("  ButtonWeight: ").Append(ButtonWeight).Append("\n");
+            sb.Append("  NameCase: ").Append(NameCase).Append("\n");
+            sb.Append("  HeadingCase: ").Append(HeadingCase).Append("\n");
+            sb.Append("  TextWrap: ").Append(TextWrap).Append("\n");
             sb.Append("  LineHeight: ").Append(LineHeight).Append("\n");
             sb.Append("  LetterSpacing: ").Append(LetterSpacing).Append("\n");
             sb.Append("  HeadingLetterSpacing: ").Append(HeadingLetterSpacing).Append("\n");
@@ -254,6 +583,42 @@ namespace LinkyHub.Model
             if (this.ButtonSize < (int)12)
             {
                 yield return new ValidationResult("Invalid value for ButtonSize, must be a value greater than or equal to 12.", new [] { "ButtonSize" });
+            }
+
+            // HeadingSize (int) maximum
+            if (this.HeadingSize > (int)64)
+            {
+                yield return new ValidationResult("Invalid value for HeadingSize, must be a value less than or equal to 64.", new [] { "HeadingSize" });
+            }
+
+            // HeadingSize (int) minimum
+            if (this.HeadingSize < (int)14)
+            {
+                yield return new ValidationResult("Invalid value for HeadingSize, must be a value greater than or equal to 14.", new [] { "HeadingSize" });
+            }
+
+            // BioSize (int) maximum
+            if (this.BioSize > (int)24)
+            {
+                yield return new ValidationResult("Invalid value for BioSize, must be a value less than or equal to 24.", new [] { "BioSize" });
+            }
+
+            // BioSize (int) minimum
+            if (this.BioSize < (int)11)
+            {
+                yield return new ValidationResult("Invalid value for BioSize, must be a value greater than or equal to 11.", new [] { "BioSize" });
+            }
+
+            // CaptionSize (int) maximum
+            if (this.CaptionSize > (int)18)
+            {
+                yield return new ValidationResult("Invalid value for CaptionSize, must be a value less than or equal to 18.", new [] { "CaptionSize" });
+            }
+
+            // CaptionSize (int) minimum
+            if (this.CaptionSize < (int)10)
+            {
+                yield return new ValidationResult("Invalid value for CaptionSize, must be a value greater than or equal to 10.", new [] { "CaptionSize" });
             }
 
             // LineHeight (decimal) maximum

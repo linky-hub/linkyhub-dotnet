@@ -33,6 +33,33 @@ namespace LinkyHub.Model
     public partial class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces : IValidatableObject
     {
         /// <summary>
+        /// Corners
+        /// </summary>
+        /// <value>Corners</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum CornersEnum
+        {
+            /// <summary>
+            /// Enum MatchButtons for value: match-buttons
+            /// </summary>
+            [EnumMember(Value = "match-buttons")]
+            MatchButtons = 1,
+
+            /// <summary>
+            /// Enum Custom for value: custom
+            /// </summary>
+            [EnumMember(Value = "custom")]
+            Custom = 2
+        }
+
+
+        /// <summary>
+        /// Corners
+        /// </summary>
+        /// <value>Corners</value>
+        [DataMember(Name = "corners", EmitDefaultValue = false)]
+        public CornersEnum? Corners { get; set; }
+        /// <summary>
         /// Card shadow
         /// </summary>
         /// <value>Card shadow</value>
@@ -83,6 +110,195 @@ namespace LinkyHub.Model
         /// <value>Card shadow</value>
         [DataMember(Name = "cardShadow", EmitDefaultValue = false)]
         public CardShadowEnum? CardShadow { get; set; }
+        /// <summary>
+        /// Outline strength (% of built-in; keeps weak/normal/hover steps)
+        /// </summary>
+        /// <value>Outline strength (% of built-in; keeps weak/normal/hover steps)</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum OutlineStrengthEnum
+        {
+            /// <summary>
+            /// Enum _0 for value: 0
+            /// </summary>
+            [EnumMember(Value = "0")]
+            _0 = 1,
+
+            /// <summary>
+            /// Enum _25 for value: 25
+            /// </summary>
+            [EnumMember(Value = "25")]
+            _25 = 2,
+
+            /// <summary>
+            /// Enum _50 for value: 50
+            /// </summary>
+            [EnumMember(Value = "50")]
+            _50 = 3,
+
+            /// <summary>
+            /// Enum _75 for value: 75
+            /// </summary>
+            [EnumMember(Value = "75")]
+            _75 = 4,
+
+            /// <summary>
+            /// Enum _100 for value: 100
+            /// </summary>
+            [EnumMember(Value = "100")]
+            _100 = 5,
+
+            /// <summary>
+            /// Enum _125 for value: 125
+            /// </summary>
+            [EnumMember(Value = "125")]
+            _125 = 6,
+
+            /// <summary>
+            /// Enum _150 for value: 150
+            /// </summary>
+            [EnumMember(Value = "150")]
+            _150 = 7,
+
+            /// <summary>
+            /// Enum _200 for value: 200
+            /// </summary>
+            [EnumMember(Value = "200")]
+            _200 = 8,
+
+            /// <summary>
+            /// Enum _300 for value: 300
+            /// </summary>
+            [EnumMember(Value = "300")]
+            _300 = 9
+        }
+
+
+        /// <summary>
+        /// Outline strength (% of built-in; keeps weak/normal/hover steps)
+        /// </summary>
+        /// <value>Outline strength (% of built-in; keeps weak/normal/hover steps)</value>
+        [DataMember(Name = "outlineStrength", EmitDefaultValue = false)]
+        public OutlineStrengthEnum? OutlineStrength { get; set; }
+        /// <summary>
+        /// Tint strength (% of built-in; keeps the steps)
+        /// </summary>
+        /// <value>Tint strength (% of built-in; keeps the steps)</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum TintStrengthEnum
+        {
+            /// <summary>
+            /// Enum _0 for value: 0
+            /// </summary>
+            [EnumMember(Value = "0")]
+            _0 = 1,
+
+            /// <summary>
+            /// Enum _25 for value: 25
+            /// </summary>
+            [EnumMember(Value = "25")]
+            _25 = 2,
+
+            /// <summary>
+            /// Enum _50 for value: 50
+            /// </summary>
+            [EnumMember(Value = "50")]
+            _50 = 3,
+
+            /// <summary>
+            /// Enum _75 for value: 75
+            /// </summary>
+            [EnumMember(Value = "75")]
+            _75 = 4,
+
+            /// <summary>
+            /// Enum _100 for value: 100
+            /// </summary>
+            [EnumMember(Value = "100")]
+            _100 = 5,
+
+            /// <summary>
+            /// Enum _125 for value: 125
+            /// </summary>
+            [EnumMember(Value = "125")]
+            _125 = 6,
+
+            /// <summary>
+            /// Enum _150 for value: 150
+            /// </summary>
+            [EnumMember(Value = "150")]
+            _150 = 7,
+
+            /// <summary>
+            /// Enum _200 for value: 200
+            /// </summary>
+            [EnumMember(Value = "200")]
+            _200 = 8,
+
+            /// <summary>
+            /// Enum _300 for value: 300
+            /// </summary>
+            [EnumMember(Value = "300")]
+            _300 = 9
+        }
+
+
+        /// <summary>
+        /// Tint strength (% of built-in; keeps the steps)
+        /// </summary>
+        /// <value>Tint strength (% of built-in; keeps the steps)</value>
+        [DataMember(Name = "tintStrength", EmitDefaultValue = false)]
+        public TintStrengthEnum? TintStrength { get; set; }
+        /// <summary>
+        /// Floating element shadow (buttons, popovers)
+        /// </summary>
+        /// <value>Floating element shadow (buttons, popovers)</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum FloatShadowEnum
+        {
+            /// <summary>
+            /// Enum None for value: none
+            /// </summary>
+            [EnumMember(Value = "none")]
+            None = 1,
+
+            /// <summary>
+            /// Enum Sm for value: sm
+            /// </summary>
+            [EnumMember(Value = "sm")]
+            Sm = 2,
+
+            /// <summary>
+            /// Enum Md for value: md
+            /// </summary>
+            [EnumMember(Value = "md")]
+            Md = 3,
+
+            /// <summary>
+            /// Enum Lg for value: lg
+            /// </summary>
+            [EnumMember(Value = "lg")]
+            Lg = 4,
+
+            /// <summary>
+            /// Enum Hard for value: hard
+            /// </summary>
+            [EnumMember(Value = "hard")]
+            Hard = 5,
+
+            /// <summary>
+            /// Enum Glow for value: glow
+            /// </summary>
+            [EnumMember(Value = "glow")]
+            Glow = 6
+        }
+
+
+        /// <summary>
+        /// Floating element shadow (buttons, popovers)
+        /// </summary>
+        /// <value>Floating element shadow (buttons, popovers)</value>
+        [DataMember(Name = "floatShadow", EmitDefaultValue = false)]
+        public FloatShadowEnum? FloatShadow { get; set; }
         /// <summary>
         /// Divider style
         /// </summary>
@@ -156,44 +372,197 @@ namespace LinkyHub.Model
         [DataMember(Name = "modalAnimation", EmitDefaultValue = false)]
         public ModalAnimationEnum? ModalAnimation { get; set; }
         /// <summary>
+        /// Toast position
+        /// </summary>
+        /// <value>Toast position</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum ToastPositionEnum
+        {
+            /// <summary>
+            /// Enum Bottom for value: bottom
+            /// </summary>
+            [EnumMember(Value = "bottom")]
+            Bottom = 1,
+
+            /// <summary>
+            /// Enum Top for value: top
+            /// </summary>
+            [EnumMember(Value = "top")]
+            Top = 2,
+
+            /// <summary>
+            /// Enum BottomLeft for value: bottom-left
+            /// </summary>
+            [EnumMember(Value = "bottom-left")]
+            BottomLeft = 3,
+
+            /// <summary>
+            /// Enum BottomRight for value: bottom-right
+            /// </summary>
+            [EnumMember(Value = "bottom-right")]
+            BottomRight = 4,
+
+            /// <summary>
+            /// Enum TopRight for value: top-right
+            /// </summary>
+            [EnumMember(Value = "top-right")]
+            TopRight = 5
+        }
+
+
+        /// <summary>
+        /// Toast position
+        /// </summary>
+        /// <value>Toast position</value>
+        [DataMember(Name = "toastPosition", EmitDefaultValue = false)]
+        public ToastPositionEnum? ToastPosition { get; set; }
+        /// <summary>
+        /// Loading placeholder animation
+        /// </summary>
+        /// <value>Loading placeholder animation</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum SkeletonStyleEnum
+        {
+            /// <summary>
+            /// Enum Shimmer for value: shimmer
+            /// </summary>
+            [EnumMember(Value = "shimmer")]
+            Shimmer = 1,
+
+            /// <summary>
+            /// Enum Pulse for value: pulse
+            /// </summary>
+            [EnumMember(Value = "pulse")]
+            Pulse = 2,
+
+            /// <summary>
+            /// Enum Static for value: static
+            /// </summary>
+            [EnumMember(Value = "static")]
+            Static = 3
+        }
+
+
+        /// <summary>
+        /// Loading placeholder animation
+        /// </summary>
+        /// <value>Loading placeholder animation</value>
+        [DataMember(Name = "skeletonStyle", EmitDefaultValue = false)]
+        public SkeletonStyleEnum? SkeletonStyle { get; set; }
+        /// <summary>
+        /// Card hover
+        /// </summary>
+        /// <value>Card hover</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum CardHoverEnum
+        {
+            /// <summary>
+            /// Enum Ring for value: ring
+            /// </summary>
+            [EnumMember(Value = "ring")]
+            Ring = 1,
+
+            /// <summary>
+            /// Enum Lift for value: lift
+            /// </summary>
+            [EnumMember(Value = "lift")]
+            Lift = 2,
+
+            /// <summary>
+            /// Enum Shadow for value: shadow
+            /// </summary>
+            [EnumMember(Value = "shadow")]
+            Shadow = 3,
+
+            /// <summary>
+            /// Enum None for value: none
+            /// </summary>
+            [EnumMember(Value = "none")]
+            None = 4
+        }
+
+
+        /// <summary>
+        /// Card hover
+        /// </summary>
+        /// <value>Card hover</value>
+        [DataMember(Name = "cardHover", EmitDefaultValue = false)]
+        public CardHoverEnum? CardHover { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="PagesThemeRequestThemeResponsiveMobileComponentsSurfaces" /> class.
         /// </summary>
+        /// <param name="corners">Corners.</param>
+        /// <param name="roundness">Corner roundness (px, 0 to 48).</param>
         /// <param name="cardBg">Card background.</param>
         /// <param name="cardBorder">Card border.</param>
-        /// <param name="cardBorderWidth">Card border width (px).</param>
-        /// <param name="cardRadius">Card radius (px).</param>
+        /// <param name="cardBorderWidth">Card border width (px, 0 to 8).</param>
+        /// <param name="cardRadius">Card radius (px, 0 to 48).</param>
         /// <param name="cardShadow">Card shadow.</param>
-        /// <param name="cardBlur">Card glass blur (px).</param>
+        /// <param name="cardBlur">Card glass blur (px, 0 to 40).</param>
+        /// <param name="outlineColor">Outline base colour (cards, tiles, chips; default the text colour).</param>
+        /// <param name="outlineStrength">Outline strength (% of built-in; keeps weak/normal/hover steps).</param>
+        /// <param name="tintBg">Tint base colour (tiles, rows, placeholders; default the text colour).</param>
+        /// <param name="tintStrength">Tint strength (% of built-in; keeps the steps).</param>
+        /// <param name="floatShadow">Floating element shadow (buttons, popovers).</param>
+        /// <param name="shadowColor">Shadow colour (every shadow preset).</param>
+        /// <param name="shadowStrength">Shadow strength (%, 0 to 200).</param>
+        /// <param name="scrimBg">Scrim on media (labels, overlays).</param>
+        /// <param name="scrimText">Text on scrim.</param>
+        /// <param name="mediaBg">Media letterbox background.</param>
         /// <param name="dividerColor">Divider colour.</param>
-        /// <param name="dividerWidth">Divider width (px).</param>
+        /// <param name="dividerWidth">Divider width (px, 0 to 8).</param>
         /// <param name="dividerStyle">Divider style.</param>
         /// <param name="chipBg">Badge/chip background.</param>
         /// <param name="chipText">Badge/chip text.</param>
         /// <param name="chipActiveBg">Selected chip background.</param>
         /// <param name="chipActiveText">Selected chip text.</param>
-        /// <param name="chipRadius">Chip radius (px).</param>
+        /// <param name="chipRadius">Chip radius (px, 0 to 40).</param>
         /// <param name="tooltipBg">Tooltip background.</param>
         /// <param name="tooltipText">Tooltip text.</param>
-        /// <param name="tooltipRadius">Tooltip radius (px).</param>
+        /// <param name="tooltipRadius">Tooltip radius (px, 0 to 24).</param>
         /// <param name="overlay">Modal overlay.</param>
-        /// <param name="overlayBlur">Modal overlay blur (px).</param>
+        /// <param name="overlayBlur">Modal overlay blur (px, 0 to 40).</param>
+        /// <param name="lightboxBg">Full-screen image backdrop (unset &#x3D; modal overlay).</param>
+        /// <param name="lightboxBlur">Full-screen image backdrop blur (px, 0 to 24).</param>
         /// <param name="modalBg">Modal background.</param>
-        /// <param name="modalRadius">Modal radius (px).</param>
+        /// <param name="modalText">Modal text.</param>
+        /// <param name="modalRadius">Modal radius (px, 0 to 48).</param>
         /// <param name="modalAnimation">Modal entrance.</param>
+        /// <param name="modalMs">Modal entrance duration (ms, 0 to 800).</param>
         /// <param name="toastBg">Toast background.</param>
         /// <param name="toastText">Toast text.</param>
-        /// <param name="toastRadius">Toast radius (px).</param>
+        /// <param name="toastRadius">Toast radius (px, 0 to 32).</param>
+        /// <param name="toastPosition">Toast position.</param>
+        /// <param name="toastOffset">Toast distance from the screen edge (px, 0 to 96).</param>
+        /// <param name="toastDurationMs">Toast shows for (ms, 1000 to 15000).</param>
+        /// <param name="toastErrorBg">Error toast background (unset &#x3D; the error colour).</param>
+        /// <param name="toastErrorText">Error toast text.</param>
         /// <param name="skeletonBase">Loading shimmer base.</param>
         /// <param name="skeletonShine">Loading shimmer shine.</param>
-        /// <param name="skeletonRadius">Loading shimmer radius (px).</param>
-        public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces(string cardBg = default, string cardBorder = default, int cardBorderWidth = default, int cardRadius = default, CardShadowEnum? cardShadow = default, int cardBlur = default, string dividerColor = default, int dividerWidth = default, DividerStyleEnum? dividerStyle = default, string chipBg = default, string chipText = default, string chipActiveBg = default, string chipActiveText = default, int chipRadius = default, string tooltipBg = default, string tooltipText = default, int tooltipRadius = default, string overlay = default, int overlayBlur = default, string modalBg = default, int modalRadius = default, ModalAnimationEnum? modalAnimation = default, string toastBg = default, string toastText = default, int toastRadius = default, string skeletonBase = default, string skeletonShine = default, int skeletonRadius = default)
+        /// <param name="skeletonRadius">Loading shimmer radius (px, 0 to 32).</param>
+        /// <param name="skeletonStyle">Loading placeholder animation.</param>
+        /// <param name="skeletonMs">Loading placeholder cycle (ms, 600 to 4000).</param>
+        /// <param name="cardHover">Card hover.</param>
+        public PagesThemeRequestThemeResponsiveMobileComponentsSurfaces(CornersEnum? corners = default, int roundness = default, string cardBg = default, string cardBorder = default, int cardBorderWidth = default, int cardRadius = default, CardShadowEnum? cardShadow = default, int cardBlur = default, string outlineColor = default, OutlineStrengthEnum? outlineStrength = default, string tintBg = default, TintStrengthEnum? tintStrength = default, FloatShadowEnum? floatShadow = default, string shadowColor = default, int shadowStrength = default, string scrimBg = default, string scrimText = default, string mediaBg = default, string dividerColor = default, int dividerWidth = default, DividerStyleEnum? dividerStyle = default, string chipBg = default, string chipText = default, string chipActiveBg = default, string chipActiveText = default, int chipRadius = default, string tooltipBg = default, string tooltipText = default, int tooltipRadius = default, string overlay = default, int overlayBlur = default, string lightboxBg = default, int lightboxBlur = default, string modalBg = default, string modalText = default, int modalRadius = default, ModalAnimationEnum? modalAnimation = default, int modalMs = default, string toastBg = default, string toastText = default, int toastRadius = default, ToastPositionEnum? toastPosition = default, int toastOffset = default, int toastDurationMs = default, string toastErrorBg = default, string toastErrorText = default, string skeletonBase = default, string skeletonShine = default, int skeletonRadius = default, SkeletonStyleEnum? skeletonStyle = default, int skeletonMs = default, CardHoverEnum? cardHover = default)
         {
+            this.Corners = corners;
+            this.Roundness = roundness;
             this.CardBg = cardBg;
             this.CardBorder = cardBorder;
             this.CardBorderWidth = cardBorderWidth;
             this.CardRadius = cardRadius;
             this.CardShadow = cardShadow;
             this.CardBlur = cardBlur;
+            this.OutlineColor = outlineColor;
+            this.OutlineStrength = outlineStrength;
+            this.TintBg = tintBg;
+            this.TintStrength = tintStrength;
+            this.FloatShadow = floatShadow;
+            this.ShadowColor = shadowColor;
+            this.ShadowStrength = shadowStrength;
+            this.ScrimBg = scrimBg;
+            this.ScrimText = scrimText;
+            this.MediaBg = mediaBg;
             this.DividerColor = dividerColor;
             this.DividerWidth = dividerWidth;
             this.DividerStyle = dividerStyle;
@@ -207,17 +576,36 @@ namespace LinkyHub.Model
             this.TooltipRadius = tooltipRadius;
             this.Overlay = overlay;
             this.OverlayBlur = overlayBlur;
+            this.LightboxBg = lightboxBg;
+            this.LightboxBlur = lightboxBlur;
             this.ModalBg = modalBg;
+            this.ModalText = modalText;
             this.ModalRadius = modalRadius;
             this.ModalAnimation = modalAnimation;
+            this.ModalMs = modalMs;
             this.ToastBg = toastBg;
             this.ToastText = toastText;
             this.ToastRadius = toastRadius;
+            this.ToastPosition = toastPosition;
+            this.ToastOffset = toastOffset;
+            this.ToastDurationMs = toastDurationMs;
+            this.ToastErrorBg = toastErrorBg;
+            this.ToastErrorText = toastErrorText;
             this.SkeletonBase = skeletonBase;
             this.SkeletonShine = skeletonShine;
             this.SkeletonRadius = skeletonRadius;
+            this.SkeletonStyle = skeletonStyle;
+            this.SkeletonMs = skeletonMs;
+            this.CardHover = cardHover;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
+
+        /// <summary>
+        /// Corner roundness (px, 0 to 48)
+        /// </summary>
+        /// <value>Corner roundness (px, 0 to 48)</value>
+        [DataMember(Name = "roundness", EmitDefaultValue = false)]
+        public int Roundness { get; set; }
 
         /// <summary>
         /// Card background
@@ -234,25 +622,74 @@ namespace LinkyHub.Model
         public string CardBorder { get; set; }
 
         /// <summary>
-        /// Card border width (px)
+        /// Card border width (px, 0 to 8)
         /// </summary>
-        /// <value>Card border width (px)</value>
+        /// <value>Card border width (px, 0 to 8)</value>
         [DataMember(Name = "cardBorderWidth", EmitDefaultValue = false)]
         public int CardBorderWidth { get; set; }
 
         /// <summary>
-        /// Card radius (px)
+        /// Card radius (px, 0 to 48)
         /// </summary>
-        /// <value>Card radius (px)</value>
+        /// <value>Card radius (px, 0 to 48)</value>
         [DataMember(Name = "cardRadius", EmitDefaultValue = false)]
         public int CardRadius { get; set; }
 
         /// <summary>
-        /// Card glass blur (px)
+        /// Card glass blur (px, 0 to 40)
         /// </summary>
-        /// <value>Card glass blur (px)</value>
+        /// <value>Card glass blur (px, 0 to 40)</value>
         [DataMember(Name = "cardBlur", EmitDefaultValue = false)]
         public int CardBlur { get; set; }
+
+        /// <summary>
+        /// Outline base colour (cards, tiles, chips; default the text colour)
+        /// </summary>
+        /// <value>Outline base colour (cards, tiles, chips; default the text colour)</value>
+        [DataMember(Name = "outlineColor", EmitDefaultValue = false)]
+        public string OutlineColor { get; set; }
+
+        /// <summary>
+        /// Tint base colour (tiles, rows, placeholders; default the text colour)
+        /// </summary>
+        /// <value>Tint base colour (tiles, rows, placeholders; default the text colour)</value>
+        [DataMember(Name = "tintBg", EmitDefaultValue = false)]
+        public string TintBg { get; set; }
+
+        /// <summary>
+        /// Shadow colour (every shadow preset)
+        /// </summary>
+        /// <value>Shadow colour (every shadow preset)</value>
+        [DataMember(Name = "shadowColor", EmitDefaultValue = false)]
+        public string ShadowColor { get; set; }
+
+        /// <summary>
+        /// Shadow strength (%, 0 to 200)
+        /// </summary>
+        /// <value>Shadow strength (%, 0 to 200)</value>
+        [DataMember(Name = "shadowStrength", EmitDefaultValue = false)]
+        public int ShadowStrength { get; set; }
+
+        /// <summary>
+        /// Scrim on media (labels, overlays)
+        /// </summary>
+        /// <value>Scrim on media (labels, overlays)</value>
+        [DataMember(Name = "scrimBg", EmitDefaultValue = false)]
+        public string ScrimBg { get; set; }
+
+        /// <summary>
+        /// Text on scrim
+        /// </summary>
+        /// <value>Text on scrim</value>
+        [DataMember(Name = "scrimText", EmitDefaultValue = false)]
+        public string ScrimText { get; set; }
+
+        /// <summary>
+        /// Media letterbox background
+        /// </summary>
+        /// <value>Media letterbox background</value>
+        [DataMember(Name = "mediaBg", EmitDefaultValue = false)]
+        public string MediaBg { get; set; }
 
         /// <summary>
         /// Divider colour
@@ -262,9 +699,9 @@ namespace LinkyHub.Model
         public string DividerColor { get; set; }
 
         /// <summary>
-        /// Divider width (px)
+        /// Divider width (px, 0 to 8)
         /// </summary>
-        /// <value>Divider width (px)</value>
+        /// <value>Divider width (px, 0 to 8)</value>
         [DataMember(Name = "dividerWidth", EmitDefaultValue = false)]
         public int DividerWidth { get; set; }
 
@@ -297,9 +734,9 @@ namespace LinkyHub.Model
         public string ChipActiveText { get; set; }
 
         /// <summary>
-        /// Chip radius (px)
+        /// Chip radius (px, 0 to 40)
         /// </summary>
-        /// <value>Chip radius (px)</value>
+        /// <value>Chip radius (px, 0 to 40)</value>
         [DataMember(Name = "chipRadius", EmitDefaultValue = false)]
         public int ChipRadius { get; set; }
 
@@ -318,9 +755,9 @@ namespace LinkyHub.Model
         public string TooltipText { get; set; }
 
         /// <summary>
-        /// Tooltip radius (px)
+        /// Tooltip radius (px, 0 to 24)
         /// </summary>
-        /// <value>Tooltip radius (px)</value>
+        /// <value>Tooltip radius (px, 0 to 24)</value>
         [DataMember(Name = "tooltipRadius", EmitDefaultValue = false)]
         public int TooltipRadius { get; set; }
 
@@ -332,11 +769,25 @@ namespace LinkyHub.Model
         public string Overlay { get; set; }
 
         /// <summary>
-        /// Modal overlay blur (px)
+        /// Modal overlay blur (px, 0 to 40)
         /// </summary>
-        /// <value>Modal overlay blur (px)</value>
+        /// <value>Modal overlay blur (px, 0 to 40)</value>
         [DataMember(Name = "overlayBlur", EmitDefaultValue = false)]
         public int OverlayBlur { get; set; }
+
+        /// <summary>
+        /// Full-screen image backdrop (unset &#x3D; modal overlay)
+        /// </summary>
+        /// <value>Full-screen image backdrop (unset &#x3D; modal overlay)</value>
+        [DataMember(Name = "lightboxBg", EmitDefaultValue = false)]
+        public string LightboxBg { get; set; }
+
+        /// <summary>
+        /// Full-screen image backdrop blur (px, 0 to 24)
+        /// </summary>
+        /// <value>Full-screen image backdrop blur (px, 0 to 24)</value>
+        [DataMember(Name = "lightboxBlur", EmitDefaultValue = false)]
+        public int LightboxBlur { get; set; }
 
         /// <summary>
         /// Modal background
@@ -346,11 +797,25 @@ namespace LinkyHub.Model
         public string ModalBg { get; set; }
 
         /// <summary>
-        /// Modal radius (px)
+        /// Modal text
         /// </summary>
-        /// <value>Modal radius (px)</value>
+        /// <value>Modal text</value>
+        [DataMember(Name = "modalText", EmitDefaultValue = false)]
+        public string ModalText { get; set; }
+
+        /// <summary>
+        /// Modal radius (px, 0 to 48)
+        /// </summary>
+        /// <value>Modal radius (px, 0 to 48)</value>
         [DataMember(Name = "modalRadius", EmitDefaultValue = false)]
         public int ModalRadius { get; set; }
+
+        /// <summary>
+        /// Modal entrance duration (ms, 0 to 800)
+        /// </summary>
+        /// <value>Modal entrance duration (ms, 0 to 800)</value>
+        [DataMember(Name = "modalMs", EmitDefaultValue = false)]
+        public int ModalMs { get; set; }
 
         /// <summary>
         /// Toast background
@@ -367,11 +832,39 @@ namespace LinkyHub.Model
         public string ToastText { get; set; }
 
         /// <summary>
-        /// Toast radius (px)
+        /// Toast radius (px, 0 to 32)
         /// </summary>
-        /// <value>Toast radius (px)</value>
+        /// <value>Toast radius (px, 0 to 32)</value>
         [DataMember(Name = "toastRadius", EmitDefaultValue = false)]
         public int ToastRadius { get; set; }
+
+        /// <summary>
+        /// Toast distance from the screen edge (px, 0 to 96)
+        /// </summary>
+        /// <value>Toast distance from the screen edge (px, 0 to 96)</value>
+        [DataMember(Name = "toastOffset", EmitDefaultValue = false)]
+        public int ToastOffset { get; set; }
+
+        /// <summary>
+        /// Toast shows for (ms, 1000 to 15000)
+        /// </summary>
+        /// <value>Toast shows for (ms, 1000 to 15000)</value>
+        [DataMember(Name = "toastDurationMs", EmitDefaultValue = false)]
+        public int ToastDurationMs { get; set; }
+
+        /// <summary>
+        /// Error toast background (unset &#x3D; the error colour)
+        /// </summary>
+        /// <value>Error toast background (unset &#x3D; the error colour)</value>
+        [DataMember(Name = "toastErrorBg", EmitDefaultValue = false)]
+        public string ToastErrorBg { get; set; }
+
+        /// <summary>
+        /// Error toast text
+        /// </summary>
+        /// <value>Error toast text</value>
+        [DataMember(Name = "toastErrorText", EmitDefaultValue = false)]
+        public string ToastErrorText { get; set; }
 
         /// <summary>
         /// Loading shimmer base
@@ -388,11 +881,18 @@ namespace LinkyHub.Model
         public string SkeletonShine { get; set; }
 
         /// <summary>
-        /// Loading shimmer radius (px)
+        /// Loading shimmer radius (px, 0 to 32)
         /// </summary>
-        /// <value>Loading shimmer radius (px)</value>
+        /// <value>Loading shimmer radius (px, 0 to 32)</value>
         [DataMember(Name = "skeletonRadius", EmitDefaultValue = false)]
         public int SkeletonRadius { get; set; }
+
+        /// <summary>
+        /// Loading placeholder cycle (ms, 600 to 4000)
+        /// </summary>
+        /// <value>Loading placeholder cycle (ms, 600 to 4000)</value>
+        [DataMember(Name = "skeletonMs", EmitDefaultValue = false)]
+        public int SkeletonMs { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -408,12 +908,24 @@ namespace LinkyHub.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {\n");
+            sb.Append("  Corners: ").Append(Corners).Append("\n");
+            sb.Append("  Roundness: ").Append(Roundness).Append("\n");
             sb.Append("  CardBg: ").Append(CardBg).Append("\n");
             sb.Append("  CardBorder: ").Append(CardBorder).Append("\n");
             sb.Append("  CardBorderWidth: ").Append(CardBorderWidth).Append("\n");
             sb.Append("  CardRadius: ").Append(CardRadius).Append("\n");
             sb.Append("  CardShadow: ").Append(CardShadow).Append("\n");
             sb.Append("  CardBlur: ").Append(CardBlur).Append("\n");
+            sb.Append("  OutlineColor: ").Append(OutlineColor).Append("\n");
+            sb.Append("  OutlineStrength: ").Append(OutlineStrength).Append("\n");
+            sb.Append("  TintBg: ").Append(TintBg).Append("\n");
+            sb.Append("  TintStrength: ").Append(TintStrength).Append("\n");
+            sb.Append("  FloatShadow: ").Append(FloatShadow).Append("\n");
+            sb.Append("  ShadowColor: ").Append(ShadowColor).Append("\n");
+            sb.Append("  ShadowStrength: ").Append(ShadowStrength).Append("\n");
+            sb.Append("  ScrimBg: ").Append(ScrimBg).Append("\n");
+            sb.Append("  ScrimText: ").Append(ScrimText).Append("\n");
+            sb.Append("  MediaBg: ").Append(MediaBg).Append("\n");
             sb.Append("  DividerColor: ").Append(DividerColor).Append("\n");
             sb.Append("  DividerWidth: ").Append(DividerWidth).Append("\n");
             sb.Append("  DividerStyle: ").Append(DividerStyle).Append("\n");
@@ -427,15 +939,27 @@ namespace LinkyHub.Model
             sb.Append("  TooltipRadius: ").Append(TooltipRadius).Append("\n");
             sb.Append("  Overlay: ").Append(Overlay).Append("\n");
             sb.Append("  OverlayBlur: ").Append(OverlayBlur).Append("\n");
+            sb.Append("  LightboxBg: ").Append(LightboxBg).Append("\n");
+            sb.Append("  LightboxBlur: ").Append(LightboxBlur).Append("\n");
             sb.Append("  ModalBg: ").Append(ModalBg).Append("\n");
+            sb.Append("  ModalText: ").Append(ModalText).Append("\n");
             sb.Append("  ModalRadius: ").Append(ModalRadius).Append("\n");
             sb.Append("  ModalAnimation: ").Append(ModalAnimation).Append("\n");
+            sb.Append("  ModalMs: ").Append(ModalMs).Append("\n");
             sb.Append("  ToastBg: ").Append(ToastBg).Append("\n");
             sb.Append("  ToastText: ").Append(ToastText).Append("\n");
             sb.Append("  ToastRadius: ").Append(ToastRadius).Append("\n");
+            sb.Append("  ToastPosition: ").Append(ToastPosition).Append("\n");
+            sb.Append("  ToastOffset: ").Append(ToastOffset).Append("\n");
+            sb.Append("  ToastDurationMs: ").Append(ToastDurationMs).Append("\n");
+            sb.Append("  ToastErrorBg: ").Append(ToastErrorBg).Append("\n");
+            sb.Append("  ToastErrorText: ").Append(ToastErrorText).Append("\n");
             sb.Append("  SkeletonBase: ").Append(SkeletonBase).Append("\n");
             sb.Append("  SkeletonShine: ").Append(SkeletonShine).Append("\n");
             sb.Append("  SkeletonRadius: ").Append(SkeletonRadius).Append("\n");
+            sb.Append("  SkeletonStyle: ").Append(SkeletonStyle).Append("\n");
+            sb.Append("  SkeletonMs: ").Append(SkeletonMs).Append("\n");
+            sb.Append("  CardHover: ").Append(CardHover).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -457,6 +981,48 @@ namespace LinkyHub.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Roundness (int) maximum
+            if (this.Roundness > (int)48)
+            {
+                yield return new ValidationResult("Invalid value for Roundness, must be a value less than or equal to 48.", new [] { "Roundness" });
+            }
+
+            // Roundness (int) minimum
+            if (this.Roundness < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for Roundness, must be a value greater than or equal to 0.", new [] { "Roundness" });
+            }
+
+            // CardBg (string) maxLength
+            if (this.CardBg != null && this.CardBg.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for CardBg, length must be less than 120.", new [] { "CardBg" });
+            }
+
+            if (this.CardBg != null) {
+                // CardBg (string) pattern
+                Regex regexCardBg = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexCardBg.Match(this.CardBg).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for CardBg, must match a pattern of " + regexCardBg, new [] { "CardBg" });
+                }
+            }
+
+            // CardBorder (string) maxLength
+            if (this.CardBorder != null && this.CardBorder.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for CardBorder, length must be less than 120.", new [] { "CardBorder" });
+            }
+
+            if (this.CardBorder != null) {
+                // CardBorder (string) pattern
+                Regex regexCardBorder = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexCardBorder.Match(this.CardBorder).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for CardBorder, must match a pattern of " + regexCardBorder, new [] { "CardBorder" });
+                }
+            }
+
             // CardBorderWidth (int) maximum
             if (this.CardBorderWidth > (int)8)
             {
@@ -493,6 +1059,123 @@ namespace LinkyHub.Model
                 yield return new ValidationResult("Invalid value for CardBlur, must be a value greater than or equal to 0.", new [] { "CardBlur" });
             }
 
+            // OutlineColor (string) maxLength
+            if (this.OutlineColor != null && this.OutlineColor.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for OutlineColor, length must be less than 120.", new [] { "OutlineColor" });
+            }
+
+            if (this.OutlineColor != null) {
+                // OutlineColor (string) pattern
+                Regex regexOutlineColor = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexOutlineColor.Match(this.OutlineColor).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for OutlineColor, must match a pattern of " + regexOutlineColor, new [] { "OutlineColor" });
+                }
+            }
+
+            // TintBg (string) maxLength
+            if (this.TintBg != null && this.TintBg.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for TintBg, length must be less than 120.", new [] { "TintBg" });
+            }
+
+            if (this.TintBg != null) {
+                // TintBg (string) pattern
+                Regex regexTintBg = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexTintBg.Match(this.TintBg).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TintBg, must match a pattern of " + regexTintBg, new [] { "TintBg" });
+                }
+            }
+
+            // ShadowColor (string) maxLength
+            if (this.ShadowColor != null && this.ShadowColor.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for ShadowColor, length must be less than 120.", new [] { "ShadowColor" });
+            }
+
+            if (this.ShadowColor != null) {
+                // ShadowColor (string) pattern
+                Regex regexShadowColor = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexShadowColor.Match(this.ShadowColor).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ShadowColor, must match a pattern of " + regexShadowColor, new [] { "ShadowColor" });
+                }
+            }
+
+            // ShadowStrength (int) maximum
+            if (this.ShadowStrength > (int)200)
+            {
+                yield return new ValidationResult("Invalid value for ShadowStrength, must be a value less than or equal to 200.", new [] { "ShadowStrength" });
+            }
+
+            // ShadowStrength (int) minimum
+            if (this.ShadowStrength < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for ShadowStrength, must be a value greater than or equal to 0.", new [] { "ShadowStrength" });
+            }
+
+            // ScrimBg (string) maxLength
+            if (this.ScrimBg != null && this.ScrimBg.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for ScrimBg, length must be less than 120.", new [] { "ScrimBg" });
+            }
+
+            if (this.ScrimBg != null) {
+                // ScrimBg (string) pattern
+                Regex regexScrimBg = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexScrimBg.Match(this.ScrimBg).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ScrimBg, must match a pattern of " + regexScrimBg, new [] { "ScrimBg" });
+                }
+            }
+
+            // ScrimText (string) maxLength
+            if (this.ScrimText != null && this.ScrimText.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for ScrimText, length must be less than 120.", new [] { "ScrimText" });
+            }
+
+            if (this.ScrimText != null) {
+                // ScrimText (string) pattern
+                Regex regexScrimText = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexScrimText.Match(this.ScrimText).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ScrimText, must match a pattern of " + regexScrimText, new [] { "ScrimText" });
+                }
+            }
+
+            // MediaBg (string) maxLength
+            if (this.MediaBg != null && this.MediaBg.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for MediaBg, length must be less than 120.", new [] { "MediaBg" });
+            }
+
+            if (this.MediaBg != null) {
+                // MediaBg (string) pattern
+                Regex regexMediaBg = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexMediaBg.Match(this.MediaBg).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MediaBg, must match a pattern of " + regexMediaBg, new [] { "MediaBg" });
+                }
+            }
+
+            // DividerColor (string) maxLength
+            if (this.DividerColor != null && this.DividerColor.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for DividerColor, length must be less than 120.", new [] { "DividerColor" });
+            }
+
+            if (this.DividerColor != null) {
+                // DividerColor (string) pattern
+                Regex regexDividerColor = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexDividerColor.Match(this.DividerColor).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for DividerColor, must match a pattern of " + regexDividerColor, new [] { "DividerColor" });
+                }
+            }
+
             // DividerWidth (int) maximum
             if (this.DividerWidth > (int)8)
             {
@@ -503,6 +1186,66 @@ namespace LinkyHub.Model
             if (this.DividerWidth < (int)0)
             {
                 yield return new ValidationResult("Invalid value for DividerWidth, must be a value greater than or equal to 0.", new [] { "DividerWidth" });
+            }
+
+            // ChipBg (string) maxLength
+            if (this.ChipBg != null && this.ChipBg.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for ChipBg, length must be less than 120.", new [] { "ChipBg" });
+            }
+
+            if (this.ChipBg != null) {
+                // ChipBg (string) pattern
+                Regex regexChipBg = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexChipBg.Match(this.ChipBg).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ChipBg, must match a pattern of " + regexChipBg, new [] { "ChipBg" });
+                }
+            }
+
+            // ChipText (string) maxLength
+            if (this.ChipText != null && this.ChipText.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for ChipText, length must be less than 120.", new [] { "ChipText" });
+            }
+
+            if (this.ChipText != null) {
+                // ChipText (string) pattern
+                Regex regexChipText = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexChipText.Match(this.ChipText).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ChipText, must match a pattern of " + regexChipText, new [] { "ChipText" });
+                }
+            }
+
+            // ChipActiveBg (string) maxLength
+            if (this.ChipActiveBg != null && this.ChipActiveBg.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for ChipActiveBg, length must be less than 120.", new [] { "ChipActiveBg" });
+            }
+
+            if (this.ChipActiveBg != null) {
+                // ChipActiveBg (string) pattern
+                Regex regexChipActiveBg = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexChipActiveBg.Match(this.ChipActiveBg).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ChipActiveBg, must match a pattern of " + regexChipActiveBg, new [] { "ChipActiveBg" });
+                }
+            }
+
+            // ChipActiveText (string) maxLength
+            if (this.ChipActiveText != null && this.ChipActiveText.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for ChipActiveText, length must be less than 120.", new [] { "ChipActiveText" });
+            }
+
+            if (this.ChipActiveText != null) {
+                // ChipActiveText (string) pattern
+                Regex regexChipActiveText = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexChipActiveText.Match(this.ChipActiveText).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ChipActiveText, must match a pattern of " + regexChipActiveText, new [] { "ChipActiveText" });
+                }
             }
 
             // ChipRadius (int) maximum
@@ -517,6 +1260,36 @@ namespace LinkyHub.Model
                 yield return new ValidationResult("Invalid value for ChipRadius, must be a value greater than or equal to 0.", new [] { "ChipRadius" });
             }
 
+            // TooltipBg (string) maxLength
+            if (this.TooltipBg != null && this.TooltipBg.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for TooltipBg, length must be less than 120.", new [] { "TooltipBg" });
+            }
+
+            if (this.TooltipBg != null) {
+                // TooltipBg (string) pattern
+                Regex regexTooltipBg = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexTooltipBg.Match(this.TooltipBg).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TooltipBg, must match a pattern of " + regexTooltipBg, new [] { "TooltipBg" });
+                }
+            }
+
+            // TooltipText (string) maxLength
+            if (this.TooltipText != null && this.TooltipText.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for TooltipText, length must be less than 120.", new [] { "TooltipText" });
+            }
+
+            if (this.TooltipText != null) {
+                // TooltipText (string) pattern
+                Regex regexTooltipText = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexTooltipText.Match(this.TooltipText).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TooltipText, must match a pattern of " + regexTooltipText, new [] { "TooltipText" });
+                }
+            }
+
             // TooltipRadius (int) maximum
             if (this.TooltipRadius > (int)24)
             {
@@ -527,6 +1300,21 @@ namespace LinkyHub.Model
             if (this.TooltipRadius < (int)0)
             {
                 yield return new ValidationResult("Invalid value for TooltipRadius, must be a value greater than or equal to 0.", new [] { "TooltipRadius" });
+            }
+
+            // Overlay (string) maxLength
+            if (this.Overlay != null && this.Overlay.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for Overlay, length must be less than 120.", new [] { "Overlay" });
+            }
+
+            if (this.Overlay != null) {
+                // Overlay (string) pattern
+                Regex regexOverlay = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexOverlay.Match(this.Overlay).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Overlay, must match a pattern of " + regexOverlay, new [] { "Overlay" });
+                }
             }
 
             // OverlayBlur (int) maximum
@@ -541,6 +1329,63 @@ namespace LinkyHub.Model
                 yield return new ValidationResult("Invalid value for OverlayBlur, must be a value greater than or equal to 0.", new [] { "OverlayBlur" });
             }
 
+            // LightboxBg (string) maxLength
+            if (this.LightboxBg != null && this.LightboxBg.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for LightboxBg, length must be less than 120.", new [] { "LightboxBg" });
+            }
+
+            if (this.LightboxBg != null) {
+                // LightboxBg (string) pattern
+                Regex regexLightboxBg = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexLightboxBg.Match(this.LightboxBg).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LightboxBg, must match a pattern of " + regexLightboxBg, new [] { "LightboxBg" });
+                }
+            }
+
+            // LightboxBlur (int) maximum
+            if (this.LightboxBlur > (int)24)
+            {
+                yield return new ValidationResult("Invalid value for LightboxBlur, must be a value less than or equal to 24.", new [] { "LightboxBlur" });
+            }
+
+            // LightboxBlur (int) minimum
+            if (this.LightboxBlur < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for LightboxBlur, must be a value greater than or equal to 0.", new [] { "LightboxBlur" });
+            }
+
+            // ModalBg (string) maxLength
+            if (this.ModalBg != null && this.ModalBg.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for ModalBg, length must be less than 120.", new [] { "ModalBg" });
+            }
+
+            if (this.ModalBg != null) {
+                // ModalBg (string) pattern
+                Regex regexModalBg = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexModalBg.Match(this.ModalBg).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ModalBg, must match a pattern of " + regexModalBg, new [] { "ModalBg" });
+                }
+            }
+
+            // ModalText (string) maxLength
+            if (this.ModalText != null && this.ModalText.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for ModalText, length must be less than 120.", new [] { "ModalText" });
+            }
+
+            if (this.ModalText != null) {
+                // ModalText (string) pattern
+                Regex regexModalText = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexModalText.Match(this.ModalText).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ModalText, must match a pattern of " + regexModalText, new [] { "ModalText" });
+                }
+            }
+
             // ModalRadius (int) maximum
             if (this.ModalRadius > (int)48)
             {
@@ -551,6 +1396,48 @@ namespace LinkyHub.Model
             if (this.ModalRadius < (int)0)
             {
                 yield return new ValidationResult("Invalid value for ModalRadius, must be a value greater than or equal to 0.", new [] { "ModalRadius" });
+            }
+
+            // ModalMs (int) maximum
+            if (this.ModalMs > (int)800)
+            {
+                yield return new ValidationResult("Invalid value for ModalMs, must be a value less than or equal to 800.", new [] { "ModalMs" });
+            }
+
+            // ModalMs (int) minimum
+            if (this.ModalMs < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for ModalMs, must be a value greater than or equal to 0.", new [] { "ModalMs" });
+            }
+
+            // ToastBg (string) maxLength
+            if (this.ToastBg != null && this.ToastBg.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for ToastBg, length must be less than 120.", new [] { "ToastBg" });
+            }
+
+            if (this.ToastBg != null) {
+                // ToastBg (string) pattern
+                Regex regexToastBg = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexToastBg.Match(this.ToastBg).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ToastBg, must match a pattern of " + regexToastBg, new [] { "ToastBg" });
+                }
+            }
+
+            // ToastText (string) maxLength
+            if (this.ToastText != null && this.ToastText.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for ToastText, length must be less than 120.", new [] { "ToastText" });
+            }
+
+            if (this.ToastText != null) {
+                // ToastText (string) pattern
+                Regex regexToastText = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexToastText.Match(this.ToastText).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ToastText, must match a pattern of " + regexToastText, new [] { "ToastText" });
+                }
             }
 
             // ToastRadius (int) maximum
@@ -565,6 +1452,90 @@ namespace LinkyHub.Model
                 yield return new ValidationResult("Invalid value for ToastRadius, must be a value greater than or equal to 0.", new [] { "ToastRadius" });
             }
 
+            // ToastOffset (int) maximum
+            if (this.ToastOffset > (int)96)
+            {
+                yield return new ValidationResult("Invalid value for ToastOffset, must be a value less than or equal to 96.", new [] { "ToastOffset" });
+            }
+
+            // ToastOffset (int) minimum
+            if (this.ToastOffset < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for ToastOffset, must be a value greater than or equal to 0.", new [] { "ToastOffset" });
+            }
+
+            // ToastDurationMs (int) maximum
+            if (this.ToastDurationMs > (int)15000)
+            {
+                yield return new ValidationResult("Invalid value for ToastDurationMs, must be a value less than or equal to 15000.", new [] { "ToastDurationMs" });
+            }
+
+            // ToastDurationMs (int) minimum
+            if (this.ToastDurationMs < (int)1000)
+            {
+                yield return new ValidationResult("Invalid value for ToastDurationMs, must be a value greater than or equal to 1000.", new [] { "ToastDurationMs" });
+            }
+
+            // ToastErrorBg (string) maxLength
+            if (this.ToastErrorBg != null && this.ToastErrorBg.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for ToastErrorBg, length must be less than 120.", new [] { "ToastErrorBg" });
+            }
+
+            if (this.ToastErrorBg != null) {
+                // ToastErrorBg (string) pattern
+                Regex regexToastErrorBg = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexToastErrorBg.Match(this.ToastErrorBg).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ToastErrorBg, must match a pattern of " + regexToastErrorBg, new [] { "ToastErrorBg" });
+                }
+            }
+
+            // ToastErrorText (string) maxLength
+            if (this.ToastErrorText != null && this.ToastErrorText.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for ToastErrorText, length must be less than 120.", new [] { "ToastErrorText" });
+            }
+
+            if (this.ToastErrorText != null) {
+                // ToastErrorText (string) pattern
+                Regex regexToastErrorText = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexToastErrorText.Match(this.ToastErrorText).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ToastErrorText, must match a pattern of " + regexToastErrorText, new [] { "ToastErrorText" });
+                }
+            }
+
+            // SkeletonBase (string) maxLength
+            if (this.SkeletonBase != null && this.SkeletonBase.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for SkeletonBase, length must be less than 120.", new [] { "SkeletonBase" });
+            }
+
+            if (this.SkeletonBase != null) {
+                // SkeletonBase (string) pattern
+                Regex regexSkeletonBase = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexSkeletonBase.Match(this.SkeletonBase).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for SkeletonBase, must match a pattern of " + regexSkeletonBase, new [] { "SkeletonBase" });
+                }
+            }
+
+            // SkeletonShine (string) maxLength
+            if (this.SkeletonShine != null && this.SkeletonShine.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for SkeletonShine, length must be less than 120.", new [] { "SkeletonShine" });
+            }
+
+            if (this.SkeletonShine != null) {
+                // SkeletonShine (string) pattern
+                Regex regexSkeletonShine = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexSkeletonShine.Match(this.SkeletonShine).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for SkeletonShine, must match a pattern of " + regexSkeletonShine, new [] { "SkeletonShine" });
+                }
+            }
+
             // SkeletonRadius (int) maximum
             if (this.SkeletonRadius > (int)32)
             {
@@ -575,6 +1546,18 @@ namespace LinkyHub.Model
             if (this.SkeletonRadius < (int)0)
             {
                 yield return new ValidationResult("Invalid value for SkeletonRadius, must be a value greater than or equal to 0.", new [] { "SkeletonRadius" });
+            }
+
+            // SkeletonMs (int) maximum
+            if (this.SkeletonMs > (int)4000)
+            {
+                yield return new ValidationResult("Invalid value for SkeletonMs, must be a value less than or equal to 4000.", new [] { "SkeletonMs" });
+            }
+
+            // SkeletonMs (int) minimum
+            if (this.SkeletonMs < (int)600)
+            {
+                yield return new ValidationResult("Invalid value for SkeletonMs, must be a value greater than or equal to 600.", new [] { "SkeletonMs" });
             }
 
             yield break;

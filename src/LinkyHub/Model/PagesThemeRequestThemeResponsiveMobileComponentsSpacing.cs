@@ -66,15 +66,78 @@ namespace LinkyHub.Model
         [DataMember(Name = "align", EmitDefaultValue = false)]
         public AlignEnum? Align { get; set; }
         /// <summary>
+        /// Short pages sit
+        /// </summary>
+        /// <value>Short pages sit</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum ContentAlignVEnum
+        {
+            /// <summary>
+            /// Enum Top for value: top
+            /// </summary>
+            [EnumMember(Value = "top")]
+            Top = 1,
+
+            /// <summary>
+            /// Enum Center for value: center
+            /// </summary>
+            [EnumMember(Value = "center")]
+            Center = 2
+        }
+
+
+        /// <summary>
+        /// Short pages sit
+        /// </summary>
+        /// <value>Short pages sit</value>
+        [DataMember(Name = "contentAlignV", EmitDefaultValue = false)]
+        public ContentAlignVEnum? ContentAlignV { get; set; }
+        /// <summary>
+        /// Corner blocks line up with
+        /// </summary>
+        /// <value>Corner blocks line up with</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum CornerAnchorEnum
+        {
+            /// <summary>
+            /// Enum Viewport for value: viewport
+            /// </summary>
+            [EnumMember(Value = "viewport")]
+            Viewport = 1,
+
+            /// <summary>
+            /// Enum Column for value: column
+            /// </summary>
+            [EnumMember(Value = "column")]
+            Column = 2
+        }
+
+
+        /// <summary>
+        /// Corner blocks line up with
+        /// </summary>
+        /// <value>Corner blocks line up with</value>
+        [DataMember(Name = "cornerAnchor", EmitDefaultValue = false)]
+        public CornerAnchorEnum? CornerAnchor { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="PagesThemeRequestThemeResponsiveMobileComponentsSpacing" /> class.
         /// </summary>
-        /// <param name="blockGap">Gap between blocks (px).</param>
-        /// <param name="sectionPadding">Section padding (px).</param>
-        /// <param name="cardPadding">Card padding (px).</param>
-        /// <param name="innerGap">Gap inside blocks (px).</param>
-        /// <param name="maxWidth">Content max width (px).</param>
+        /// <param name="blockGap">Gap between blocks (px, 0 to 96).</param>
+        /// <param name="sectionPadding">Section padding (px, 0 to 128).</param>
+        /// <param name="cardPadding">Card padding (px, 0 to 64).</param>
+        /// <param name="innerGap">Gap inside blocks (px, 0 to 48).</param>
+        /// <param name="maxWidth">Content max width (px, 320 to 1600).</param>
         /// <param name="align">Default alignment.</param>
-        public PagesThemeRequestThemeResponsiveMobileComponentsSpacing(int blockGap = default, int sectionPadding = default, int cardPadding = default, int innerGap = default, int maxWidth = default, AlignEnum? align = default)
+        /// <param name="pagePaddingX">Page side padding (px, 0 to 64).</param>
+        /// <param name="pagePaddingTop">Page top padding (px, 0 to 200).</param>
+        /// <param name="pagePaddingBottom">Page bottom padding (px, 0 to 200).</param>
+        /// <param name="contentAlignV">Short pages sit.</param>
+        /// <param name="bottomZoneGap">Space above the bottom blocks (px, 0 to 160).</param>
+        /// <param name="bottomZoneItemGap">Gap between the bottom blocks (px, 0 to 48).</param>
+        /// <param name="cornerInset">Corner blocks: distance from the edge (px, 0 to 48).</param>
+        /// <param name="cornerGap">Corner blocks: gap between them (px, 0 to 24).</param>
+        /// <param name="cornerAnchor">Corner blocks line up with.</param>
+        public PagesThemeRequestThemeResponsiveMobileComponentsSpacing(int blockGap = default, int sectionPadding = default, int cardPadding = default, int innerGap = default, int maxWidth = default, AlignEnum? align = default, int pagePaddingX = default, int pagePaddingTop = default, int pagePaddingBottom = default, ContentAlignVEnum? contentAlignV = default, int bottomZoneGap = default, int bottomZoneItemGap = default, int cornerInset = default, int cornerGap = default, CornerAnchorEnum? cornerAnchor = default)
         {
             this.BlockGap = blockGap;
             this.SectionPadding = sectionPadding;
@@ -82,43 +145,101 @@ namespace LinkyHub.Model
             this.InnerGap = innerGap;
             this.MaxWidth = maxWidth;
             this.Align = align;
+            this.PagePaddingX = pagePaddingX;
+            this.PagePaddingTop = pagePaddingTop;
+            this.PagePaddingBottom = pagePaddingBottom;
+            this.ContentAlignV = contentAlignV;
+            this.BottomZoneGap = bottomZoneGap;
+            this.BottomZoneItemGap = bottomZoneItemGap;
+            this.CornerInset = cornerInset;
+            this.CornerGap = cornerGap;
+            this.CornerAnchor = cornerAnchor;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
         /// <summary>
-        /// Gap between blocks (px)
+        /// Gap between blocks (px, 0 to 96)
         /// </summary>
-        /// <value>Gap between blocks (px)</value>
+        /// <value>Gap between blocks (px, 0 to 96)</value>
         [DataMember(Name = "blockGap", EmitDefaultValue = false)]
         public int BlockGap { get; set; }
 
         /// <summary>
-        /// Section padding (px)
+        /// Section padding (px, 0 to 128)
         /// </summary>
-        /// <value>Section padding (px)</value>
+        /// <value>Section padding (px, 0 to 128)</value>
         [DataMember(Name = "sectionPadding", EmitDefaultValue = false)]
         public int SectionPadding { get; set; }
 
         /// <summary>
-        /// Card padding (px)
+        /// Card padding (px, 0 to 64)
         /// </summary>
-        /// <value>Card padding (px)</value>
+        /// <value>Card padding (px, 0 to 64)</value>
         [DataMember(Name = "cardPadding", EmitDefaultValue = false)]
         public int CardPadding { get; set; }
 
         /// <summary>
-        /// Gap inside blocks (px)
+        /// Gap inside blocks (px, 0 to 48)
         /// </summary>
-        /// <value>Gap inside blocks (px)</value>
+        /// <value>Gap inside blocks (px, 0 to 48)</value>
         [DataMember(Name = "innerGap", EmitDefaultValue = false)]
         public int InnerGap { get; set; }
 
         /// <summary>
-        /// Content max width (px)
+        /// Content max width (px, 320 to 1600)
         /// </summary>
-        /// <value>Content max width (px)</value>
+        /// <value>Content max width (px, 320 to 1600)</value>
         [DataMember(Name = "maxWidth", EmitDefaultValue = false)]
         public int MaxWidth { get; set; }
+
+        /// <summary>
+        /// Page side padding (px, 0 to 64)
+        /// </summary>
+        /// <value>Page side padding (px, 0 to 64)</value>
+        [DataMember(Name = "pagePaddingX", EmitDefaultValue = false)]
+        public int PagePaddingX { get; set; }
+
+        /// <summary>
+        /// Page top padding (px, 0 to 200)
+        /// </summary>
+        /// <value>Page top padding (px, 0 to 200)</value>
+        [DataMember(Name = "pagePaddingTop", EmitDefaultValue = false)]
+        public int PagePaddingTop { get; set; }
+
+        /// <summary>
+        /// Page bottom padding (px, 0 to 200)
+        /// </summary>
+        /// <value>Page bottom padding (px, 0 to 200)</value>
+        [DataMember(Name = "pagePaddingBottom", EmitDefaultValue = false)]
+        public int PagePaddingBottom { get; set; }
+
+        /// <summary>
+        /// Space above the bottom blocks (px, 0 to 160)
+        /// </summary>
+        /// <value>Space above the bottom blocks (px, 0 to 160)</value>
+        [DataMember(Name = "bottomZoneGap", EmitDefaultValue = false)]
+        public int BottomZoneGap { get; set; }
+
+        /// <summary>
+        /// Gap between the bottom blocks (px, 0 to 48)
+        /// </summary>
+        /// <value>Gap between the bottom blocks (px, 0 to 48)</value>
+        [DataMember(Name = "bottomZoneItemGap", EmitDefaultValue = false)]
+        public int BottomZoneItemGap { get; set; }
+
+        /// <summary>
+        /// Corner blocks: distance from the edge (px, 0 to 48)
+        /// </summary>
+        /// <value>Corner blocks: distance from the edge (px, 0 to 48)</value>
+        [DataMember(Name = "cornerInset", EmitDefaultValue = false)]
+        public int CornerInset { get; set; }
+
+        /// <summary>
+        /// Corner blocks: gap between them (px, 0 to 24)
+        /// </summary>
+        /// <value>Corner blocks: gap between them (px, 0 to 24)</value>
+        [DataMember(Name = "cornerGap", EmitDefaultValue = false)]
+        public int CornerGap { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -140,6 +261,15 @@ namespace LinkyHub.Model
             sb.Append("  InnerGap: ").Append(InnerGap).Append("\n");
             sb.Append("  MaxWidth: ").Append(MaxWidth).Append("\n");
             sb.Append("  Align: ").Append(Align).Append("\n");
+            sb.Append("  PagePaddingX: ").Append(PagePaddingX).Append("\n");
+            sb.Append("  PagePaddingTop: ").Append(PagePaddingTop).Append("\n");
+            sb.Append("  PagePaddingBottom: ").Append(PagePaddingBottom).Append("\n");
+            sb.Append("  ContentAlignV: ").Append(ContentAlignV).Append("\n");
+            sb.Append("  BottomZoneGap: ").Append(BottomZoneGap).Append("\n");
+            sb.Append("  BottomZoneItemGap: ").Append(BottomZoneItemGap).Append("\n");
+            sb.Append("  CornerInset: ").Append(CornerInset).Append("\n");
+            sb.Append("  CornerGap: ").Append(CornerGap).Append("\n");
+            sb.Append("  CornerAnchor: ").Append(CornerAnchor).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -219,6 +349,90 @@ namespace LinkyHub.Model
             if (this.MaxWidth < (int)320)
             {
                 yield return new ValidationResult("Invalid value for MaxWidth, must be a value greater than or equal to 320.", new [] { "MaxWidth" });
+            }
+
+            // PagePaddingX (int) maximum
+            if (this.PagePaddingX > (int)64)
+            {
+                yield return new ValidationResult("Invalid value for PagePaddingX, must be a value less than or equal to 64.", new [] { "PagePaddingX" });
+            }
+
+            // PagePaddingX (int) minimum
+            if (this.PagePaddingX < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for PagePaddingX, must be a value greater than or equal to 0.", new [] { "PagePaddingX" });
+            }
+
+            // PagePaddingTop (int) maximum
+            if (this.PagePaddingTop > (int)200)
+            {
+                yield return new ValidationResult("Invalid value for PagePaddingTop, must be a value less than or equal to 200.", new [] { "PagePaddingTop" });
+            }
+
+            // PagePaddingTop (int) minimum
+            if (this.PagePaddingTop < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for PagePaddingTop, must be a value greater than or equal to 0.", new [] { "PagePaddingTop" });
+            }
+
+            // PagePaddingBottom (int) maximum
+            if (this.PagePaddingBottom > (int)200)
+            {
+                yield return new ValidationResult("Invalid value for PagePaddingBottom, must be a value less than or equal to 200.", new [] { "PagePaddingBottom" });
+            }
+
+            // PagePaddingBottom (int) minimum
+            if (this.PagePaddingBottom < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for PagePaddingBottom, must be a value greater than or equal to 0.", new [] { "PagePaddingBottom" });
+            }
+
+            // BottomZoneGap (int) maximum
+            if (this.BottomZoneGap > (int)160)
+            {
+                yield return new ValidationResult("Invalid value for BottomZoneGap, must be a value less than or equal to 160.", new [] { "BottomZoneGap" });
+            }
+
+            // BottomZoneGap (int) minimum
+            if (this.BottomZoneGap < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for BottomZoneGap, must be a value greater than or equal to 0.", new [] { "BottomZoneGap" });
+            }
+
+            // BottomZoneItemGap (int) maximum
+            if (this.BottomZoneItemGap > (int)48)
+            {
+                yield return new ValidationResult("Invalid value for BottomZoneItemGap, must be a value less than or equal to 48.", new [] { "BottomZoneItemGap" });
+            }
+
+            // BottomZoneItemGap (int) minimum
+            if (this.BottomZoneItemGap < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for BottomZoneItemGap, must be a value greater than or equal to 0.", new [] { "BottomZoneItemGap" });
+            }
+
+            // CornerInset (int) maximum
+            if (this.CornerInset > (int)48)
+            {
+                yield return new ValidationResult("Invalid value for CornerInset, must be a value less than or equal to 48.", new [] { "CornerInset" });
+            }
+
+            // CornerInset (int) minimum
+            if (this.CornerInset < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for CornerInset, must be a value greater than or equal to 0.", new [] { "CornerInset" });
+            }
+
+            // CornerGap (int) maximum
+            if (this.CornerGap > (int)24)
+            {
+                yield return new ValidationResult("Invalid value for CornerGap, must be a value less than or equal to 24.", new [] { "CornerGap" });
+            }
+
+            // CornerGap (int) minimum
+            if (this.CornerGap < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for CornerGap, must be a value greater than or equal to 0.", new [] { "CornerGap" });
             }
 
             yield break;

@@ -46,7 +46,7 @@ namespace LinkyHub.Api
         /// <returns>ApiResponse of Object</returns>
         ApiResponse<Object> ProfileAvatarDeleteWithHttpInfo(string? idempotencyKey = default);
         /// <summary>
-        /// Replace the avatar (multipart, part \&quot;file\&quot;).
+        /// Replace the avatar (multipart, part \&quot;file\&quot;; ≤8 MB; 10 avatar uploads an hour).
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>
@@ -55,7 +55,7 @@ namespace LinkyHub.Api
         Object ProfileAvatarUpload(string file, string? idempotencyKey = default);
 
         /// <summary>
-        /// Replace the avatar (multipart, part \&quot;file\&quot;).
+        /// Replace the avatar (multipart, part \&quot;file\&quot;; ≤8 MB; 10 avatar uploads an hour).
         /// </summary>
         /// <remarks>
         /// 
@@ -208,7 +208,7 @@ namespace LinkyHub.Api
         /// <returns>Task of ApiResponse (Object)</returns>
         System.Threading.Tasks.Task<ApiResponse<Object>> ProfileAvatarDeleteWithHttpInfoAsync(string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
-        /// Replace the avatar (multipart, part \&quot;file\&quot;).
+        /// Replace the avatar (multipart, part \&quot;file\&quot;; ≤8 MB; 10 avatar uploads an hour).
         /// </summary>
         /// <remarks>
         /// 
@@ -221,7 +221,7 @@ namespace LinkyHub.Api
         System.Threading.Tasks.Task<Object> ProfileAvatarUploadAsync(string file, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Replace the avatar (multipart, part \&quot;file\&quot;).
+        /// Replace the avatar (multipart, part \&quot;file\&quot;; ≤8 MB; 10 avatar uploads an hour).
         /// </summary>
         /// <remarks>
         /// 
@@ -723,7 +723,7 @@ namespace LinkyHub.Api
         }
 
         /// <summary>
-        /// Replace the avatar (multipart, part \&quot;file\&quot;). 
+        /// Replace the avatar (multipart, part \&quot;file\&quot;; ≤8 MB; 10 avatar uploads an hour). 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>
@@ -736,7 +736,7 @@ namespace LinkyHub.Api
         }
 
         /// <summary>
-        /// Replace the avatar (multipart, part \&quot;file\&quot;). 
+        /// Replace the avatar (multipart, part \&quot;file\&quot;; ≤8 MB; 10 avatar uploads an hour). 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>
@@ -797,7 +797,7 @@ namespace LinkyHub.Api
         }
 
         /// <summary>
-        /// Replace the avatar (multipart, part \&quot;file\&quot;). 
+        /// Replace the avatar (multipart, part \&quot;file\&quot;; ≤8 MB; 10 avatar uploads an hour). 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>
@@ -811,7 +811,7 @@ namespace LinkyHub.Api
         }
 
         /// <summary>
-        /// Replace the avatar (multipart, part \&quot;file\&quot;). 
+        /// Replace the avatar (multipart, part \&quot;file\&quot;; ≤8 MB; 10 avatar uploads an hour). 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>

@@ -28,7 +28,7 @@ namespace LinkyHub.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// Upload a custom font (Pro; multipart part \&quot;file\&quot;; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts.
+        /// Upload a custom font (Pro; multipart part \&quot;file\&quot;; WOFF2, WOFF, TTF or OTF, ≤2 MB; 10 font uploads an hour; rebuilt and stored as WOFF2). Use the url in theme.typography.customFonts.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>
@@ -38,7 +38,7 @@ namespace LinkyHub.Api
         Object MediaFonts(string file, string? idempotencyKey = default, string? family = default);
 
         /// <summary>
-        /// Upload a custom font (Pro; multipart part \&quot;file\&quot;; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts.
+        /// Upload a custom font (Pro; multipart part \&quot;file\&quot;; WOFF2, WOFF, TTF or OTF, ≤2 MB; 10 font uploads an hour; rebuilt and stored as WOFF2). Use the url in theme.typography.customFonts.
         /// </summary>
         /// <remarks>
         /// 
@@ -50,7 +50,7 @@ namespace LinkyHub.Api
         /// <returns>ApiResponse of Object</returns>
         ApiResponse<Object> MediaFontsWithHttpInfo(string file, string? idempotencyKey = default, string? family = default);
         /// <summary>
-        /// Upload an image (multipart, part \&quot;file\&quot;) and get a URL for product images or block settings.
+        /// Upload an image or SVG icon (multipart, part \&quot;file\&quot;; images ≤8 MB, SVG ≤100 KB, sanitised) and get a URL for product images or block settings.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>
@@ -59,7 +59,7 @@ namespace LinkyHub.Api
         Object MediaUpload(string file, string? idempotencyKey = default);
 
         /// <summary>
-        /// Upload an image (multipart, part \&quot;file\&quot;) and get a URL for product images or block settings.
+        /// Upload an image or SVG icon (multipart, part \&quot;file\&quot;; images ≤8 MB, SVG ≤100 KB, sanitised) and get a URL for product images or block settings.
         /// </summary>
         /// <remarks>
         /// 
@@ -70,7 +70,7 @@ namespace LinkyHub.Api
         /// <returns>ApiResponse of Object</returns>
         ApiResponse<Object> MediaUploadWithHttpInfo(string file, string? idempotencyKey = default);
         /// <summary>
-        /// Upload a video (Pro) for a video background or block: multipart part \&quot;file\&quot; (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side &#x60;width&#x60;, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
+        /// Upload a video (Pro) for a video background or block: multipart part \&quot;file\&quot;, or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB either way, streamed to disk; 10 video uploads an hour). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side &#x60;width&#x60;, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>
@@ -83,7 +83,7 @@ namespace LinkyHub.Api
         Object MediaVideos(string file, string? idempotencyKey = default, int? width = default, decimal? start = default, decimal? duration = default, bool? mute = default);
 
         /// <summary>
-        /// Upload a video (Pro) for a video background or block: multipart part \&quot;file\&quot; (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side &#x60;width&#x60;, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
+        /// Upload a video (Pro) for a video background or block: multipart part \&quot;file\&quot;, or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB either way, streamed to disk; 10 video uploads an hour). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side &#x60;width&#x60;, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
         /// </summary>
         /// <remarks>
         /// 
@@ -107,7 +107,7 @@ namespace LinkyHub.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// Upload a custom font (Pro; multipart part \&quot;file\&quot;; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts.
+        /// Upload a custom font (Pro; multipart part \&quot;file\&quot;; WOFF2, WOFF, TTF or OTF, ≤2 MB; 10 font uploads an hour; rebuilt and stored as WOFF2). Use the url in theme.typography.customFonts.
         /// </summary>
         /// <remarks>
         /// 
@@ -121,7 +121,7 @@ namespace LinkyHub.Api
         System.Threading.Tasks.Task<Object> MediaFontsAsync(string file, string? idempotencyKey = default, string? family = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Upload a custom font (Pro; multipart part \&quot;file\&quot;; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts.
+        /// Upload a custom font (Pro; multipart part \&quot;file\&quot;; WOFF2, WOFF, TTF or OTF, ≤2 MB; 10 font uploads an hour; rebuilt and stored as WOFF2). Use the url in theme.typography.customFonts.
         /// </summary>
         /// <remarks>
         /// 
@@ -134,7 +134,7 @@ namespace LinkyHub.Api
         /// <returns>Task of ApiResponse (Object)</returns>
         System.Threading.Tasks.Task<ApiResponse<Object>> MediaFontsWithHttpInfoAsync(string file, string? idempotencyKey = default, string? family = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
-        /// Upload an image (multipart, part \&quot;file\&quot;) and get a URL for product images or block settings.
+        /// Upload an image or SVG icon (multipart, part \&quot;file\&quot;; images ≤8 MB, SVG ≤100 KB, sanitised) and get a URL for product images or block settings.
         /// </summary>
         /// <remarks>
         /// 
@@ -147,7 +147,7 @@ namespace LinkyHub.Api
         System.Threading.Tasks.Task<Object> MediaUploadAsync(string file, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Upload an image (multipart, part \&quot;file\&quot;) and get a URL for product images or block settings.
+        /// Upload an image or SVG icon (multipart, part \&quot;file\&quot;; images ≤8 MB, SVG ≤100 KB, sanitised) and get a URL for product images or block settings.
         /// </summary>
         /// <remarks>
         /// 
@@ -159,7 +159,7 @@ namespace LinkyHub.Api
         /// <returns>Task of ApiResponse (Object)</returns>
         System.Threading.Tasks.Task<ApiResponse<Object>> MediaUploadWithHttpInfoAsync(string file, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
-        /// Upload a video (Pro) for a video background or block: multipart part \&quot;file\&quot; (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side &#x60;width&#x60;, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
+        /// Upload a video (Pro) for a video background or block: multipart part \&quot;file\&quot;, or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB either way, streamed to disk; 10 video uploads an hour). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side &#x60;width&#x60;, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
         /// </summary>
         /// <remarks>
         /// 
@@ -176,7 +176,7 @@ namespace LinkyHub.Api
         System.Threading.Tasks.Task<Object> MediaVideosAsync(string file, string? idempotencyKey = default, int? width = default, decimal? start = default, decimal? duration = default, bool? mute = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Upload a video (Pro) for a video background or block: multipart part \&quot;file\&quot; (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side &#x60;width&#x60;, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
+        /// Upload a video (Pro) for a video background or block: multipart part \&quot;file\&quot;, or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB either way, streamed to disk; 10 video uploads an hour). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side &#x60;width&#x60;, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
         /// </summary>
         /// <remarks>
         /// 
@@ -405,7 +405,7 @@ namespace LinkyHub.Api
         }
 
         /// <summary>
-        /// Upload a custom font (Pro; multipart part \&quot;file\&quot;; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts. 
+        /// Upload a custom font (Pro; multipart part \&quot;file\&quot;; WOFF2, WOFF, TTF or OTF, ≤2 MB; 10 font uploads an hour; rebuilt and stored as WOFF2). Use the url in theme.typography.customFonts. 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>
@@ -419,7 +419,7 @@ namespace LinkyHub.Api
         }
 
         /// <summary>
-        /// Upload a custom font (Pro; multipart part \&quot;file\&quot;; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts. 
+        /// Upload a custom font (Pro; multipart part \&quot;file\&quot;; WOFF2, WOFF, TTF or OTF, ≤2 MB; 10 font uploads an hour; rebuilt and stored as WOFF2). Use the url in theme.typography.customFonts. 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>
@@ -485,7 +485,7 @@ namespace LinkyHub.Api
         }
 
         /// <summary>
-        /// Upload a custom font (Pro; multipart part \&quot;file\&quot;; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts. 
+        /// Upload a custom font (Pro; multipart part \&quot;file\&quot;; WOFF2, WOFF, TTF or OTF, ≤2 MB; 10 font uploads an hour; rebuilt and stored as WOFF2). Use the url in theme.typography.customFonts. 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>
@@ -500,7 +500,7 @@ namespace LinkyHub.Api
         }
 
         /// <summary>
-        /// Upload a custom font (Pro; multipart part \&quot;file\&quot;; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts. 
+        /// Upload a custom font (Pro; multipart part \&quot;file\&quot;; WOFF2, WOFF, TTF or OTF, ≤2 MB; 10 font uploads an hour; rebuilt and stored as WOFF2). Use the url in theme.typography.customFonts. 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>
@@ -570,7 +570,7 @@ namespace LinkyHub.Api
         }
 
         /// <summary>
-        /// Upload an image (multipart, part \&quot;file\&quot;) and get a URL for product images or block settings. 
+        /// Upload an image or SVG icon (multipart, part \&quot;file\&quot;; images ≤8 MB, SVG ≤100 KB, sanitised) and get a URL for product images or block settings. 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>
@@ -583,7 +583,7 @@ namespace LinkyHub.Api
         }
 
         /// <summary>
-        /// Upload an image (multipart, part \&quot;file\&quot;) and get a URL for product images or block settings. 
+        /// Upload an image or SVG icon (multipart, part \&quot;file\&quot;; images ≤8 MB, SVG ≤100 KB, sanitised) and get a URL for product images or block settings. 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>
@@ -644,7 +644,7 @@ namespace LinkyHub.Api
         }
 
         /// <summary>
-        /// Upload an image (multipart, part \&quot;file\&quot;) and get a URL for product images or block settings. 
+        /// Upload an image or SVG icon (multipart, part \&quot;file\&quot;; images ≤8 MB, SVG ≤100 KB, sanitised) and get a URL for product images or block settings. 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>
@@ -658,7 +658,7 @@ namespace LinkyHub.Api
         }
 
         /// <summary>
-        /// Upload an image (multipart, part \&quot;file\&quot;) and get a URL for product images or block settings. 
+        /// Upload an image or SVG icon (multipart, part \&quot;file\&quot;; images ≤8 MB, SVG ≤100 KB, sanitised) and get a URL for product images or block settings. 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>
@@ -723,7 +723,7 @@ namespace LinkyHub.Api
         }
 
         /// <summary>
-        /// Upload a video (Pro) for a video background or block: multipart part \&quot;file\&quot; (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side &#x60;width&#x60;, default 720) and a WebP poster. Optional start, duration (≤120 s), mute. 
+        /// Upload a video (Pro) for a video background or block: multipart part \&quot;file\&quot;, or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB either way, streamed to disk; 10 video uploads an hour). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side &#x60;width&#x60;, default 720) and a WebP poster. Optional start, duration (≤120 s), mute. 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>
@@ -740,7 +740,7 @@ namespace LinkyHub.Api
         }
 
         /// <summary>
-        /// Upload a video (Pro) for a video background or block: multipart part \&quot;file\&quot; (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side &#x60;width&#x60;, default 720) and a WebP poster. Optional start, duration (≤120 s), mute. 
+        /// Upload a video (Pro) for a video background or block: multipart part \&quot;file\&quot;, or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB either way, streamed to disk; 10 video uploads an hour). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side &#x60;width&#x60;, default 720) and a WebP poster. Optional start, duration (≤120 s), mute. 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>
@@ -821,7 +821,7 @@ namespace LinkyHub.Api
         }
 
         /// <summary>
-        /// Upload a video (Pro) for a video background or block: multipart part \&quot;file\&quot; (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side &#x60;width&#x60;, default 720) and a WebP poster. Optional start, duration (≤120 s), mute. 
+        /// Upload a video (Pro) for a video background or block: multipart part \&quot;file\&quot;, or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB either way, streamed to disk; 10 video uploads an hour). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side &#x60;width&#x60;, default 720) and a WebP poster. Optional start, duration (≤120 s), mute. 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>
@@ -839,7 +839,7 @@ namespace LinkyHub.Api
         }
 
         /// <summary>
-        /// Upload a video (Pro) for a video background or block: multipart part \&quot;file\&quot; (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side &#x60;width&#x60;, default 720) and a WebP poster. Optional start, duration (≤120 s), mute. 
+        /// Upload a video (Pro) for a video background or block: multipart part \&quot;file\&quot;, or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB either way, streamed to disk; 10 video uploads an hour). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side &#x60;width&#x60;, default 720) and a WebP poster. Optional start, duration (≤120 s), mute. 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="file"></param>

@@ -110,7 +110,7 @@ catch (ApiException e)
 
 <a id="siteget"></a>
 # **SiteGet**
-> Object SiteGet (string? path = null)
+> Object SiteGet (string? path = null, bool? subpages = null)
 
 Serving the page on your own site: its address there (the canonical) and ready-made setups. A proxy must send the `x-linkhub-proxy: 1` header.
 
@@ -141,11 +141,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new SiteApi(httpClient, config, httpClientHandler);
             var path = "path_example";  // string? |  (optional) 
+            var subpages = true;  // bool? |  (optional) 
 
             try
             {
                 // Serving the page on your own site: its address there (the canonical) and ready-made setups. A proxy must send the `x-linkhub-proxy: 1` header.
-                Object result = apiInstance.SiteGet(path);
+                Object result = apiInstance.SiteGet(path, subpages);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -166,7 +167,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Serving the page on your own site: its address there (the canonical) and ready-made setups. A proxy must send the `x-linkhub-proxy: 1` header.
-    ApiResponse<Object> response = apiInstance.SiteGetWithHttpInfo(path);
+    ApiResponse<Object> response = apiInstance.SiteGetWithHttpInfo(path, subpages);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -184,6 +185,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **path** | **string?** |  | [optional]  |
+| **subpages** | **bool?** |  | [optional]  |
 
 ### Return type
 
@@ -209,7 +211,7 @@ catch (ApiException e)
 
 <a id="siteproxysnippet"></a>
 # **SiteProxySnippet**
-> Object SiteProxySnippet (string platform, string? path = null, string? host = null)
+> Object SiteProxySnippet (string platform, string? path = null, string? host = null, bool? subpages = null)
 
 One ready-made proxy setup for serving the page at a path on your site: nginx, cloudflare-worker, vercel, next, caddy (or iframe). Serves /path and /path/ without a redirect, rewrites redirects, strips Cookie/Authorization and Set-Cookie, answers only on your host.
 
@@ -242,11 +244,12 @@ namespace Example
             var platform = "nginx";  // string | 
             var path = "path_example";  // string? |  (optional) 
             var host = "host_example";  // string? |  (optional) 
+            var subpages = true;  // bool? |  (optional) 
 
             try
             {
                 // One ready-made proxy setup for serving the page at a path on your site: nginx, cloudflare-worker, vercel, next, caddy (or iframe). Serves /path and /path/ without a redirect, rewrites redirects, strips Cookie/Authorization and Set-Cookie, answers only on your host.
-                Object result = apiInstance.SiteProxySnippet(platform, path, host);
+                Object result = apiInstance.SiteProxySnippet(platform, path, host, subpages);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -267,7 +270,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // One ready-made proxy setup for serving the page at a path on your site: nginx, cloudflare-worker, vercel, next, caddy (or iframe). Serves /path and /path/ without a redirect, rewrites redirects, strips Cookie/Authorization and Set-Cookie, answers only on your host.
-    ApiResponse<Object> response = apiInstance.SiteProxySnippetWithHttpInfo(platform, path, host);
+    ApiResponse<Object> response = apiInstance.SiteProxySnippetWithHttpInfo(platform, path, host, subpages);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -287,6 +290,7 @@ catch (ApiException e)
 | **platform** | **string** |  |  |
 | **path** | **string?** |  | [optional]  |
 | **host** | **string?** |  | [optional]  |
+| **subpages** | **bool?** |  | [optional]  |
 
 ### Return type
 

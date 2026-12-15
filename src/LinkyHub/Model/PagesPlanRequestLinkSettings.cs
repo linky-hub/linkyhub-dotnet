@@ -83,6 +83,39 @@ namespace LinkyHub.Model
         [DataMember(Name = "defaultFollow", EmitDefaultValue = false)]
         public DefaultFollowEnum? DefaultFollow { get; set; }
         /// <summary>
+        /// Mark every link on the page as sensitive or age-restricted (links can override).
+        /// </summary>
+        /// <value>Mark every link on the page as sensitive or age-restricted (links can override).</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum DefaultGateEnum
+        {
+            /// <summary>
+            /// Enum None for value: none
+            /// </summary>
+            [EnumMember(Value = "none")]
+            None = 1,
+
+            /// <summary>
+            /// Enum Sensitive for value: sensitive
+            /// </summary>
+            [EnumMember(Value = "sensitive")]
+            Sensitive = 2,
+
+            /// <summary>
+            /// Enum Age for value: age
+            /// </summary>
+            [EnumMember(Value = "age")]
+            Age = 3
+        }
+
+
+        /// <summary>
+        /// Mark every link on the page as sensitive or age-restricted (links can override).
+        /// </summary>
+        /// <value>Mark every link on the page as sensitive or age-restricted (links can override).</value>
+        [DataMember(Name = "defaultGate", EmitDefaultValue = false)]
+        public DefaultGateEnum? DefaultGate { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="PagesPlanRequestLinkSettings" /> class.
         /// </summary>
         /// <param name="linkRouting">linkRouting.</param>
@@ -95,7 +128,9 @@ namespace LinkyHub.Model
         /// <param name="sponsoredDomains">sponsoredDomains.</param>
         /// <param name="followDomains">followDomains.</param>
         /// <param name="nofollowDomains">nofollowDomains.</param>
-        public PagesPlanRequestLinkSettings(LinkRoutingEnum? linkRouting = default, string utmSource = default, string utmMedium = default, string utmCampaign = default, string utmContent = default, DefaultFollowEnum? defaultFollow = default, bool autoSponsored = default, List<string> sponsoredDomains = default, List<string> followDomains = default, List<string> nofollowDomains = default)
+        /// <param name="defaultGate">Mark every link on the page as sensitive or age-restricted (links can override)..</param>
+        /// <param name="attributionDays">Credit a sale to the last link clicked within this many days (0 &#x3D; off)..</param>
+        public PagesPlanRequestLinkSettings(LinkRoutingEnum? linkRouting = default, string utmSource = default, string utmMedium = default, string utmCampaign = default, string utmContent = default, DefaultFollowEnum? defaultFollow = default, bool autoSponsored = default, List<string> sponsoredDomains = default, List<string> followDomains = default, List<string> nofollowDomains = default, DefaultGateEnum? defaultGate = default, int attributionDays = default)
         {
             this.LinkRouting = linkRouting;
             this.UtmSource = utmSource;
@@ -107,6 +142,8 @@ namespace LinkyHub.Model
             this.SponsoredDomains = sponsoredDomains;
             this.FollowDomains = followDomains;
             this.NofollowDomains = nofollowDomains;
+            this.DefaultGate = defaultGate;
+            this.AttributionDays = attributionDays;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -159,6 +196,13 @@ namespace LinkyHub.Model
         public List<string> NofollowDomains { get; set; }
 
         /// <summary>
+        /// Credit a sale to the last link clicked within this many days (0 &#x3D; off).
+        /// </summary>
+        /// <value>Credit a sale to the last link clicked within this many days (0 &#x3D; off).</value>
+        [DataMember(Name = "attributionDays", EmitDefaultValue = false)]
+        public int AttributionDays { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -182,6 +226,8 @@ namespace LinkyHub.Model
             sb.Append("  SponsoredDomains: ").Append(SponsoredDomains).Append("\n");
             sb.Append("  FollowDomains: ").Append(FollowDomains).Append("\n");
             sb.Append("  NofollowDomains: ").Append(NofollowDomains).Append("\n");
+            sb.Append("  DefaultGate: ").Append(DefaultGate).Append("\n");
+            sb.Append("  AttributionDays: ").Append(AttributionDays).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -225,6 +271,18 @@ namespace LinkyHub.Model
             if (this.UtmContent != null && this.UtmContent.Length > 100)
             {
                 yield return new ValidationResult("Invalid value for UtmContent, length must be less than 100.", new [] { "UtmContent" });
+            }
+
+            // AttributionDays (int) maximum
+            if (this.AttributionDays > (int)90)
+            {
+                yield return new ValidationResult("Invalid value for AttributionDays, must be a value less than or equal to 90.", new [] { "AttributionDays" });
+            }
+
+            // AttributionDays (int) minimum
+            if (this.AttributionDays < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for AttributionDays, must be a value greater than or equal to 0.", new [] { "AttributionDays" });
             }
 
             yield break;

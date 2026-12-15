@@ -48,7 +48,7 @@ namespace LinkyHub.Model
         /// <param name="seoTitle">seoTitle.</param>
         /// <param name="seoDescription">seoDescription.</param>
         /// <param name="isPublished">isPublished.</param>
-        public DraftsSaveRequestTranslationsInner(string locale = default, TranslationsSaveRequestProfileOverrides profileOverrides = default, string seoTitle = default, string seoDescription = default, bool isPublished = default)
+        public DraftsSaveRequestTranslationsInner(string locale = default, DraftsSaveRequestTranslationsInnerProfileOverrides profileOverrides = default, string seoTitle = default, string seoDescription = default, bool isPublished = default)
         {
             // to ensure "locale" is required (not null)
             if (locale == null)
@@ -73,7 +73,7 @@ namespace LinkyHub.Model
         /// Gets or Sets ProfileOverrides
         /// </summary>
         [DataMember(Name = "profileOverrides", EmitDefaultValue = false)]
-        public TranslationsSaveRequestProfileOverrides ProfileOverrides { get; set; }
+        public DraftsSaveRequestTranslationsInnerProfileOverrides ProfileOverrides { get; set; }
 
         /// <summary>
         /// Gets or Sets SeoTitle

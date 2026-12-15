@@ -235,45 +235,109 @@ namespace LinkyHub.Model
         [DataMember(Name = "cursor", EmitDefaultValue = false)]
         public CursorEnum? Cursor { get; set; }
         /// <summary>
+        /// A ready-made set of effects for the whole page (avatar, name, buttons, cards…). A block&#39;s own style.effects for a target wins there.
+        /// </summary>
+        /// <value>A ready-made set of effects for the whole page (avatar, name, buttons, cards…). A block&#39;s own style.effects for a target wins there.</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum EffectsPresetEnum
+        {
+            /// <summary>
+            /// Enum None for value: none
+            /// </summary>
+            [EnumMember(Value = "none")]
+            None = 1,
+
+            /// <summary>
+            /// Enum Playful for value: playful
+            /// </summary>
+            [EnumMember(Value = "playful")]
+            Playful = 2,
+
+            /// <summary>
+            /// Enum Premium for value: premium
+            /// </summary>
+            [EnumMember(Value = "premium")]
+            Premium = 3,
+
+            /// <summary>
+            /// Enum Neon for value: neon
+            /// </summary>
+            [EnumMember(Value = "neon")]
+            Neon = 4,
+
+            /// <summary>
+            /// Enum Calm for value: calm
+            /// </summary>
+            [EnumMember(Value = "calm")]
+            Calm = 5
+        }
+
+
+        /// <summary>
+        /// A ready-made set of effects for the whole page (avatar, name, buttons, cards…). A block&#39;s own style.effects for a target wins there.
+        /// </summary>
+        /// <value>A ready-made set of effects for the whole page (avatar, name, buttons, cards…). A block&#39;s own style.effects for a target wins there.</value>
+        [DataMember(Name = "effectsPreset", EmitDefaultValue = false)]
+        public EffectsPresetEnum? EffectsPreset { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="PagesThemeRequestThemeMotion" /> class.
         /// </summary>
         /// <param name="level">none turns every effect off; visitors who prefer reduced motion always get none..</param>
-        /// <param name="reveal">Blocks fade in as they scroll into view..</param>
+        /// <param name="reveal">reveal.</param>
         /// <param name="progressBar">A thin bar at the top that fills as the visitor scrolls..</param>
+        /// <param name="progress">progress.</param>
         /// <param name="intro">A skippable opening: the avatar (logo) or the display name, once per visit..</param>
         /// <param name="introSkip">The skip control: a themed pill button, a plain text link, or none (tapping anywhere or any key still skips)..</param>
         /// <param name="introSkipLabel">introSkipLabel.</param>
         /// <param name="introSkipPosition">introSkipPosition.</param>
         /// <param name="introDurationMs">How long the intro shows before fading out..</param>
         /// <param name="introRepeat">session: once per visit; always: on every page load..</param>
+        /// <param name="introStyle">introStyle.</param>
         /// <param name="cursor">Desktop only; the system cursor stays usable..</param>
         /// <param name="cursorEmoji">cursorEmoji.</param>
+        /// <param name="cursorStyle">cursorStyle.</param>
         /// <param name="cursorTrail">Fading dots behind the pointer; full level only..</param>
-        /// <param name="colorSchemeToggle">Shows a light/dark switch that sets data-lh-scheme on the page..</param>
-        public PagesThemeRequestThemeMotion(LevelEnum? level = default, bool reveal = default, bool progressBar = default, IntroEnum? intro = default, IntroSkipEnum? introSkip = default, string introSkipLabel = default, IntroSkipPositionEnum? introSkipPosition = default, int introDurationMs = default, IntroRepeatEnum? introRepeat = default, CursorEnum? cursor = default, string cursorEmoji = default, bool cursorTrail = default, bool colorSchemeToggle = default)
+        /// <param name="trail">trail.</param>
+        /// <param name="effects">Global switch for effects (page defaults and every block style.effects); false turns them all off..</param>
+        /// <param name="effectsPreset">A ready-made set of effects for the whole page (avatar, name, buttons, cards…). A block&#39;s own style.effects for a target wins there..</param>
+        /// <param name="effectsDefaults">effectsDefaults.</param>
+        /// <param name="effectsIntensity">Multiplies every effect&#39;s intensity; 0 turns them off..</param>
+        /// <param name="effectsSpeed">Speeds every effect up (2 &#x3D; twice as fast) or down (0.5 &#x3D; half speed)..</param>
+        /// <param name="colorSchemeToggle">Legacy: same as scheme.toggle.enabled..</param>
+        /// <param name="scheme">scheme.</param>
+        public PagesThemeRequestThemeMotion(LevelEnum? level = default, PagesThemeRequestThemeMotionReveal reveal = default, bool progressBar = default, PagesThemeRequestThemeMotionProgress progress = default, IntroEnum? intro = default, IntroSkipEnum? introSkip = default, string introSkipLabel = default, IntroSkipPositionEnum? introSkipPosition = default, int introDurationMs = default, IntroRepeatEnum? introRepeat = default, PagesThemeRequestThemeMotionIntroStyle introStyle = default, CursorEnum? cursor = default, string cursorEmoji = default, PagesThemeRequestThemeMotionCursorStyle cursorStyle = default, bool cursorTrail = default, PagesThemeRequestThemeMotionTrail trail = default, bool effects = default, EffectsPresetEnum? effectsPreset = default, PagesThemeRequestThemeMotionEffectsDefaults effectsDefaults = default, decimal effectsIntensity = default, decimal effectsSpeed = default, bool colorSchemeToggle = default, PagesThemeRequestThemeMotionScheme scheme = default)
         {
             this.Level = level;
             this.Reveal = reveal;
             this.ProgressBar = progressBar;
+            this.Progress = progress;
             this.Intro = intro;
             this.IntroSkip = introSkip;
             this.IntroSkipLabel = introSkipLabel;
             this.IntroSkipPosition = introSkipPosition;
             this.IntroDurationMs = introDurationMs;
             this.IntroRepeat = introRepeat;
+            this.IntroStyle = introStyle;
             this.Cursor = cursor;
             this.CursorEmoji = cursorEmoji;
+            this.CursorStyle = cursorStyle;
             this.CursorTrail = cursorTrail;
+            this.Trail = trail;
+            this.Effects = effects;
+            this.EffectsPreset = effectsPreset;
+            this.EffectsDefaults = effectsDefaults;
+            this.EffectsIntensity = effectsIntensity;
+            this.EffectsSpeed = effectsSpeed;
             this.ColorSchemeToggle = colorSchemeToggle;
+            this.Scheme = scheme;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
         /// <summary>
-        /// Blocks fade in as they scroll into view.
+        /// Gets or Sets Reveal
         /// </summary>
-        /// <value>Blocks fade in as they scroll into view.</value>
-        [DataMember(Name = "reveal", EmitDefaultValue = true)]
-        public bool Reveal { get; set; }
+        [DataMember(Name = "reveal", EmitDefaultValue = false)]
+        public PagesThemeRequestThemeMotionReveal Reveal { get; set; }
 
         /// <summary>
         /// A thin bar at the top that fills as the visitor scrolls.
@@ -281,6 +345,12 @@ namespace LinkyHub.Model
         /// <value>A thin bar at the top that fills as the visitor scrolls.</value>
         [DataMember(Name = "progressBar", EmitDefaultValue = true)]
         public bool ProgressBar { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Progress
+        /// </summary>
+        [DataMember(Name = "progress", EmitDefaultValue = false)]
+        public PagesThemeRequestThemeMotionProgress Progress { get; set; }
 
         /// <summary>
         /// Gets or Sets IntroSkipLabel
@@ -296,10 +366,22 @@ namespace LinkyHub.Model
         public int IntroDurationMs { get; set; }
 
         /// <summary>
+        /// Gets or Sets IntroStyle
+        /// </summary>
+        [DataMember(Name = "introStyle", EmitDefaultValue = false)]
+        public PagesThemeRequestThemeMotionIntroStyle IntroStyle { get; set; }
+
+        /// <summary>
         /// Gets or Sets CursorEmoji
         /// </summary>
         [DataMember(Name = "cursorEmoji", EmitDefaultValue = false)]
         public string CursorEmoji { get; set; }
+
+        /// <summary>
+        /// Gets or Sets CursorStyle
+        /// </summary>
+        [DataMember(Name = "cursorStyle", EmitDefaultValue = false)]
+        public PagesThemeRequestThemeMotionCursorStyle CursorStyle { get; set; }
 
         /// <summary>
         /// Fading dots behind the pointer; full level only.
@@ -309,11 +391,50 @@ namespace LinkyHub.Model
         public bool CursorTrail { get; set; }
 
         /// <summary>
-        /// Shows a light/dark switch that sets data-lh-scheme on the page.
+        /// Gets or Sets Trail
         /// </summary>
-        /// <value>Shows a light/dark switch that sets data-lh-scheme on the page.</value>
+        [DataMember(Name = "trail", EmitDefaultValue = false)]
+        public PagesThemeRequestThemeMotionTrail Trail { get; set; }
+
+        /// <summary>
+        /// Global switch for effects (page defaults and every block style.effects); false turns them all off.
+        /// </summary>
+        /// <value>Global switch for effects (page defaults and every block style.effects); false turns them all off.</value>
+        [DataMember(Name = "effects", EmitDefaultValue = true)]
+        public bool Effects { get; set; }
+
+        /// <summary>
+        /// Gets or Sets EffectsDefaults
+        /// </summary>
+        [DataMember(Name = "effectsDefaults", EmitDefaultValue = false)]
+        public PagesThemeRequestThemeMotionEffectsDefaults EffectsDefaults { get; set; }
+
+        /// <summary>
+        /// Multiplies every effect&#39;s intensity; 0 turns them off.
+        /// </summary>
+        /// <value>Multiplies every effect&#39;s intensity; 0 turns them off.</value>
+        [DataMember(Name = "effectsIntensity", EmitDefaultValue = false)]
+        public decimal EffectsIntensity { get; set; }
+
+        /// <summary>
+        /// Speeds every effect up (2 &#x3D; twice as fast) or down (0.5 &#x3D; half speed).
+        /// </summary>
+        /// <value>Speeds every effect up (2 &#x3D; twice as fast) or down (0.5 &#x3D; half speed).</value>
+        [DataMember(Name = "effectsSpeed", EmitDefaultValue = false)]
+        public decimal EffectsSpeed { get; set; }
+
+        /// <summary>
+        /// Legacy: same as scheme.toggle.enabled.
+        /// </summary>
+        /// <value>Legacy: same as scheme.toggle.enabled.</value>
         [DataMember(Name = "colorSchemeToggle", EmitDefaultValue = true)]
         public bool ColorSchemeToggle { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Scheme
+        /// </summary>
+        [DataMember(Name = "scheme", EmitDefaultValue = false)]
+        public PagesThemeRequestThemeMotionScheme Scheme { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -332,16 +453,26 @@ namespace LinkyHub.Model
             sb.Append("  Level: ").Append(Level).Append("\n");
             sb.Append("  Reveal: ").Append(Reveal).Append("\n");
             sb.Append("  ProgressBar: ").Append(ProgressBar).Append("\n");
+            sb.Append("  Progress: ").Append(Progress).Append("\n");
             sb.Append("  Intro: ").Append(Intro).Append("\n");
             sb.Append("  IntroSkip: ").Append(IntroSkip).Append("\n");
             sb.Append("  IntroSkipLabel: ").Append(IntroSkipLabel).Append("\n");
             sb.Append("  IntroSkipPosition: ").Append(IntroSkipPosition).Append("\n");
             sb.Append("  IntroDurationMs: ").Append(IntroDurationMs).Append("\n");
             sb.Append("  IntroRepeat: ").Append(IntroRepeat).Append("\n");
+            sb.Append("  IntroStyle: ").Append(IntroStyle).Append("\n");
             sb.Append("  Cursor: ").Append(Cursor).Append("\n");
             sb.Append("  CursorEmoji: ").Append(CursorEmoji).Append("\n");
+            sb.Append("  CursorStyle: ").Append(CursorStyle).Append("\n");
             sb.Append("  CursorTrail: ").Append(CursorTrail).Append("\n");
+            sb.Append("  Trail: ").Append(Trail).Append("\n");
+            sb.Append("  Effects: ").Append(Effects).Append("\n");
+            sb.Append("  EffectsPreset: ").Append(EffectsPreset).Append("\n");
+            sb.Append("  EffectsDefaults: ").Append(EffectsDefaults).Append("\n");
+            sb.Append("  EffectsIntensity: ").Append(EffectsIntensity).Append("\n");
+            sb.Append("  EffectsSpeed: ").Append(EffectsSpeed).Append("\n");
             sb.Append("  ColorSchemeToggle: ").Append(ColorSchemeToggle).Append("\n");
+            sb.Append("  Scheme: ").Append(Scheme).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -391,6 +522,30 @@ namespace LinkyHub.Model
             if (this.CursorEmoji != null && this.CursorEmoji.Length > 16)
             {
                 yield return new ValidationResult("Invalid value for CursorEmoji, length must be less than 16.", new [] { "CursorEmoji" });
+            }
+
+            // EffectsIntensity (decimal) maximum
+            if (this.EffectsIntensity > (decimal)2)
+            {
+                yield return new ValidationResult("Invalid value for EffectsIntensity, must be a value less than or equal to 2.", new [] { "EffectsIntensity" });
+            }
+
+            // EffectsIntensity (decimal) minimum
+            if (this.EffectsIntensity < (decimal)0)
+            {
+                yield return new ValidationResult("Invalid value for EffectsIntensity, must be a value greater than or equal to 0.", new [] { "EffectsIntensity" });
+            }
+
+            // EffectsSpeed (decimal) maximum
+            if (this.EffectsSpeed > (decimal)3)
+            {
+                yield return new ValidationResult("Invalid value for EffectsSpeed, must be a value less than or equal to 3.", new [] { "EffectsSpeed" });
+            }
+
+            // EffectsSpeed (decimal) minimum
+            if (this.EffectsSpeed < (decimal)0.25)
+            {
+                yield return new ValidationResult("Invalid value for EffectsSpeed, must be a value greater than or equal to 0.25.", new [] { "EffectsSpeed" });
             }
 
             yield break;

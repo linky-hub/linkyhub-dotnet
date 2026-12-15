@@ -203,11 +203,11 @@ namespace LinkyHub.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="PagesPlanRequestTheme" /> class.
         /// </summary>
-        /// <param name="backgroundColor">backgroundColor (required).</param>
-        /// <param name="textColor">textColor (required).</param>
-        /// <param name="buttonColor">buttonColor (required).</param>
-        /// <param name="accentColor">accentColor (required).</param>
-        /// <param name="secondaryColor">secondaryColor (required).</param>
+        /// <param name="backgroundColor">Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. (required).</param>
+        /// <param name="textColor">Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. (required).</param>
+        /// <param name="buttonColor">Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. (required).</param>
+        /// <param name="accentColor">Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. (required).</param>
+        /// <param name="secondaryColor">Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white. (required).</param>
         /// <param name="fontFamily">fontFamily (required).</param>
         /// <param name="fontSource">fontSource (required).</param>
         /// <param name="typography">typography.</param>
@@ -275,32 +275,37 @@ namespace LinkyHub.Model
         }
 
         /// <summary>
-        /// Gets or Sets BackgroundColor
+        /// Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
         /// </summary>
+        /// <value>Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.</value>
         [DataMember(Name = "backgroundColor", IsRequired = true, EmitDefaultValue = true)]
         public string BackgroundColor { get; set; }
 
         /// <summary>
-        /// Gets or Sets TextColor
+        /// Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
         /// </summary>
+        /// <value>Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.</value>
         [DataMember(Name = "textColor", IsRequired = true, EmitDefaultValue = true)]
         public string TextColor { get; set; }
 
         /// <summary>
-        /// Gets or Sets ButtonColor
+        /// Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
         /// </summary>
+        /// <value>Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.</value>
         [DataMember(Name = "buttonColor", IsRequired = true, EmitDefaultValue = true)]
         public string ButtonColor { get; set; }
 
         /// <summary>
-        /// Gets or Sets AccentColor
+        /// Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
         /// </summary>
+        /// <value>Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.</value>
         [DataMember(Name = "accentColor", IsRequired = true, EmitDefaultValue = true)]
         public string AccentColor { get; set; }
 
         /// <summary>
-        /// Gets or Sets SecondaryColor
+        /// Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
         /// </summary>
+        /// <value>Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.</value>
         [DataMember(Name = "secondaryColor", IsRequired = true, EmitDefaultValue = true)]
         public string SecondaryColor { get; set; }
 
@@ -411,6 +416,81 @@ namespace LinkyHub.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // BackgroundColor (string) maxLength
+            if (this.BackgroundColor != null && this.BackgroundColor.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for BackgroundColor, length must be less than 120.", new [] { "BackgroundColor" });
+            }
+
+            if (this.BackgroundColor != null) {
+                // BackgroundColor (string) pattern
+                Regex regexBackgroundColor = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexBackgroundColor.Match(this.BackgroundColor).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for BackgroundColor, must match a pattern of " + regexBackgroundColor, new [] { "BackgroundColor" });
+                }
+            }
+
+            // TextColor (string) maxLength
+            if (this.TextColor != null && this.TextColor.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for TextColor, length must be less than 120.", new [] { "TextColor" });
+            }
+
+            if (this.TextColor != null) {
+                // TextColor (string) pattern
+                Regex regexTextColor = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexTextColor.Match(this.TextColor).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TextColor, must match a pattern of " + regexTextColor, new [] { "TextColor" });
+                }
+            }
+
+            // ButtonColor (string) maxLength
+            if (this.ButtonColor != null && this.ButtonColor.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for ButtonColor, length must be less than 120.", new [] { "ButtonColor" });
+            }
+
+            if (this.ButtonColor != null) {
+                // ButtonColor (string) pattern
+                Regex regexButtonColor = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexButtonColor.Match(this.ButtonColor).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ButtonColor, must match a pattern of " + regexButtonColor, new [] { "ButtonColor" });
+                }
+            }
+
+            // AccentColor (string) maxLength
+            if (this.AccentColor != null && this.AccentColor.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for AccentColor, length must be less than 120.", new [] { "AccentColor" });
+            }
+
+            if (this.AccentColor != null) {
+                // AccentColor (string) pattern
+                Regex regexAccentColor = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexAccentColor.Match(this.AccentColor).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for AccentColor, must match a pattern of " + regexAccentColor, new [] { "AccentColor" });
+                }
+            }
+
+            // SecondaryColor (string) maxLength
+            if (this.SecondaryColor != null && this.SecondaryColor.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for SecondaryColor, length must be less than 120.", new [] { "SecondaryColor" });
+            }
+
+            if (this.SecondaryColor != null) {
+                // SecondaryColor (string) pattern
+                Regex regexSecondaryColor = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexSecondaryColor.Match(this.SecondaryColor).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for SecondaryColor, must match a pattern of " + regexSecondaryColor, new [] { "SecondaryColor" });
+                }
+            }
+
             // FontFamily (string) maxLength
             if (this.FontFamily != null && this.FontFamily.Length > 40)
             {

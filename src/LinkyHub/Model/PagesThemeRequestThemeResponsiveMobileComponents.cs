@@ -35,26 +35,60 @@ namespace LinkyHub.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="PagesThemeRequestThemeResponsiveMobileComponents" /> class.
         /// </summary>
+        /// <param name="text">text.</param>
         /// <param name="inputs">inputs.</param>
         /// <param name="controls">controls.</param>
         /// <param name="slider">slider.</param>
         /// <param name="buttons">buttons.</param>
         /// <param name="page">page.</param>
+        /// <param name="scrollers">scrollers.</param>
         /// <param name="surfaces">surfaces.</param>
         /// <param name="widgets">widgets.</param>
+        /// <param name="commerce">commerce.</param>
+        /// <param name="sheet">sheet.</param>
+        /// <param name="behaviour">behaviour.</param>
+        /// <param name="overlay">overlay.</param>
+        /// <param name="disclosure">disclosure.</param>
+        /// <param name="motion">motion.</param>
+        /// <param name="feedback">feedback.</param>
         /// <param name="spacing">spacing.</param>
-        public PagesThemeRequestThemeResponsiveMobileComponents(PagesThemeRequestThemeResponsiveMobileComponentsInputs inputs = default, PagesThemeRequestThemeResponsiveMobileComponentsControls controls = default, PagesThemeRequestThemeResponsiveMobileComponentsSlider slider = default, PagesThemeRequestThemeResponsiveMobileComponentsButtons buttons = default, PagesThemeRequestThemeResponsiveMobileComponentsPage page = default, PagesThemeRequestThemeResponsiveMobileComponentsSurfaces surfaces = default, PagesThemeRequestThemeResponsiveMobileComponentsWidgets widgets = default, PagesThemeRequestThemeResponsiveMobileComponentsSpacing spacing = default)
+        /// <param name="jumpNav">jumpNav.</param>
+        /// <param name="look">look.</param>
+        /// <param name="media">media.</param>
+        /// <param name="labels">labels.</param>
+        /// <param name="pageSettings">pageSettings.</param>
+        public PagesThemeRequestThemeResponsiveMobileComponents(PagesThemeRequestThemeResponsiveMobileComponentsText text = default, PagesThemeRequestThemeResponsiveMobileComponentsInputs inputs = default, PagesThemeRequestThemeResponsiveMobileComponentsControls controls = default, PagesThemeRequestThemeResponsiveMobileComponentsSlider slider = default, PagesThemeRequestThemeResponsiveMobileComponentsButtons buttons = default, PagesThemeRequestThemeResponsiveMobileComponentsPage page = default, PagesThemeRequestThemeResponsiveMobileComponentsScrollers scrollers = default, PagesThemeRequestThemeResponsiveMobileComponentsSurfaces surfaces = default, PagesThemeRequestThemeResponsiveMobileComponentsWidgets widgets = default, PagesThemeRequestThemeResponsiveMobileComponentsCommerce commerce = default, PagesThemeRequestThemeResponsiveMobileComponentsSheet sheet = default, PagesThemeRequestThemeResponsiveMobileComponentsBehaviour behaviour = default, PagesThemeRequestThemeResponsiveMobileComponentsOverlay overlay = default, PagesThemeRequestThemeResponsiveMobileComponentsDisclosure disclosure = default, PagesThemeRequestThemeResponsiveMobileComponentsMotion motion = default, PagesThemeRequestThemeResponsiveMobileComponentsFeedback feedback = default, PagesThemeRequestThemeResponsiveMobileComponentsSpacing spacing = default, PagesThemeRequestThemeResponsiveMobileComponentsJumpNav jumpNav = default, PagesThemeRequestThemeResponsiveMobileComponentsLook look = default, PagesThemeRequestThemeResponsiveMobileComponentsMedia media = default, PagesThemeRequestThemeResponsiveMobileComponentsLabels labels = default, PagesThemeRequestThemeResponsiveMobileComponentsPageSettings pageSettings = default)
         {
+            this.Text = text;
             this.Inputs = inputs;
             this.Controls = controls;
             this.Slider = slider;
             this.Buttons = buttons;
             this.Page = page;
+            this.Scrollers = scrollers;
             this.Surfaces = surfaces;
             this.Widgets = widgets;
+            this.Commerce = commerce;
+            this.Sheet = sheet;
+            this.Behaviour = behaviour;
+            this.Overlay = overlay;
+            this.Disclosure = disclosure;
+            this.Motion = motion;
+            this.Feedback = feedback;
             this.Spacing = spacing;
+            this.JumpNav = jumpNav;
+            this.Look = look;
+            this.Media = media;
+            this.Labels = labels;
+            this.PageSettings = pageSettings;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
+
+        /// <summary>
+        /// Gets or Sets Text
+        /// </summary>
+        [DataMember(Name = "text", EmitDefaultValue = false)]
+        public PagesThemeRequestThemeResponsiveMobileComponentsText Text { get; set; }
 
         /// <summary>
         /// Gets or Sets Inputs
@@ -87,6 +121,12 @@ namespace LinkyHub.Model
         public PagesThemeRequestThemeResponsiveMobileComponentsPage Page { get; set; }
 
         /// <summary>
+        /// Gets or Sets Scrollers
+        /// </summary>
+        [DataMember(Name = "scrollers", EmitDefaultValue = false)]
+        public PagesThemeRequestThemeResponsiveMobileComponentsScrollers Scrollers { get; set; }
+
+        /// <summary>
         /// Gets or Sets Surfaces
         /// </summary>
         [DataMember(Name = "surfaces", EmitDefaultValue = false)]
@@ -99,10 +139,82 @@ namespace LinkyHub.Model
         public PagesThemeRequestThemeResponsiveMobileComponentsWidgets Widgets { get; set; }
 
         /// <summary>
+        /// Gets or Sets Commerce
+        /// </summary>
+        [DataMember(Name = "commerce", EmitDefaultValue = false)]
+        public PagesThemeRequestThemeResponsiveMobileComponentsCommerce Commerce { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Sheet
+        /// </summary>
+        [DataMember(Name = "sheet", EmitDefaultValue = false)]
+        public PagesThemeRequestThemeResponsiveMobileComponentsSheet Sheet { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Behaviour
+        /// </summary>
+        [DataMember(Name = "behaviour", EmitDefaultValue = false)]
+        public PagesThemeRequestThemeResponsiveMobileComponentsBehaviour Behaviour { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Overlay
+        /// </summary>
+        [DataMember(Name = "overlay", EmitDefaultValue = false)]
+        public PagesThemeRequestThemeResponsiveMobileComponentsOverlay Overlay { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Disclosure
+        /// </summary>
+        [DataMember(Name = "disclosure", EmitDefaultValue = false)]
+        public PagesThemeRequestThemeResponsiveMobileComponentsDisclosure Disclosure { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Motion
+        /// </summary>
+        [DataMember(Name = "motion", EmitDefaultValue = false)]
+        public PagesThemeRequestThemeResponsiveMobileComponentsMotion Motion { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Feedback
+        /// </summary>
+        [DataMember(Name = "feedback", EmitDefaultValue = false)]
+        public PagesThemeRequestThemeResponsiveMobileComponentsFeedback Feedback { get; set; }
+
+        /// <summary>
         /// Gets or Sets Spacing
         /// </summary>
         [DataMember(Name = "spacing", EmitDefaultValue = false)]
         public PagesThemeRequestThemeResponsiveMobileComponentsSpacing Spacing { get; set; }
+
+        /// <summary>
+        /// Gets or Sets JumpNav
+        /// </summary>
+        [DataMember(Name = "jumpNav", EmitDefaultValue = false)]
+        public PagesThemeRequestThemeResponsiveMobileComponentsJumpNav JumpNav { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Look
+        /// </summary>
+        [DataMember(Name = "look", EmitDefaultValue = false)]
+        public PagesThemeRequestThemeResponsiveMobileComponentsLook Look { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Media
+        /// </summary>
+        [DataMember(Name = "media", EmitDefaultValue = false)]
+        public PagesThemeRequestThemeResponsiveMobileComponentsMedia Media { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Labels
+        /// </summary>
+        [DataMember(Name = "labels", EmitDefaultValue = false)]
+        public PagesThemeRequestThemeResponsiveMobileComponentsLabels Labels { get; set; }
+
+        /// <summary>
+        /// Gets or Sets PageSettings
+        /// </summary>
+        [DataMember(Name = "pageSettings", EmitDefaultValue = false)]
+        public PagesThemeRequestThemeResponsiveMobileComponentsPageSettings PageSettings { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -118,14 +230,28 @@ namespace LinkyHub.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class PagesThemeRequestThemeResponsiveMobileComponents {\n");
+            sb.Append("  Text: ").Append(Text).Append("\n");
             sb.Append("  Inputs: ").Append(Inputs).Append("\n");
             sb.Append("  Controls: ").Append(Controls).Append("\n");
             sb.Append("  Slider: ").Append(Slider).Append("\n");
             sb.Append("  Buttons: ").Append(Buttons).Append("\n");
             sb.Append("  Page: ").Append(Page).Append("\n");
+            sb.Append("  Scrollers: ").Append(Scrollers).Append("\n");
             sb.Append("  Surfaces: ").Append(Surfaces).Append("\n");
             sb.Append("  Widgets: ").Append(Widgets).Append("\n");
+            sb.Append("  Commerce: ").Append(Commerce).Append("\n");
+            sb.Append("  Sheet: ").Append(Sheet).Append("\n");
+            sb.Append("  Behaviour: ").Append(Behaviour).Append("\n");
+            sb.Append("  Overlay: ").Append(Overlay).Append("\n");
+            sb.Append("  Disclosure: ").Append(Disclosure).Append("\n");
+            sb.Append("  Motion: ").Append(Motion).Append("\n");
+            sb.Append("  Feedback: ").Append(Feedback).Append("\n");
             sb.Append("  Spacing: ").Append(Spacing).Append("\n");
+            sb.Append("  JumpNav: ").Append(JumpNav).Append("\n");
+            sb.Append("  Look: ").Append(Look).Append("\n");
+            sb.Append("  Media: ").Append(Media).Append("\n");
+            sb.Append("  Labels: ").Append(Labels).Append("\n");
+            sb.Append("  PageSettings: ").Append(PageSettings).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

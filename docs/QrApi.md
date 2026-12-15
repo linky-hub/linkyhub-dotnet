@@ -8,7 +8,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 <a id="qrget"></a>
 # **QrGet**
-> Object QrGet (string? foreground = null, string? background = null, int? size = null, bool? logo = null, int? margin = null)
+> Object QrGet (string? foreground = null, string? background = null, int? size = null, bool? logo = null, int? margin = null, bool? track = null, string? utmMedium = null, string? shortLinkId = null)
 
 An SVG QR code pointing at the creator’s page, in their colours and optionally with their avatar.
 
@@ -43,11 +43,14 @@ namespace Example
             var size = 56;  // int? |  (optional) 
             var logo = true;  // bool? |  (optional) 
             var margin = 56;  // int? |  (optional) 
+            var track = true;  // bool? |  (optional) 
+            var utmMedium = "utmMedium_example";  // string? |  (optional) 
+            var shortLinkId = "shortLinkId_example";  // string? |  (optional) 
 
             try
             {
                 // An SVG QR code pointing at the creator’s page, in their colours and optionally with their avatar.
-                Object result = apiInstance.QrGet(foreground, background, size, logo, margin);
+                Object result = apiInstance.QrGet(foreground, background, size, logo, margin, track, utmMedium, shortLinkId);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -68,7 +71,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // An SVG QR code pointing at the creator’s page, in their colours and optionally with their avatar.
-    ApiResponse<Object> response = apiInstance.QrGetWithHttpInfo(foreground, background, size, logo, margin);
+    ApiResponse<Object> response = apiInstance.QrGetWithHttpInfo(foreground, background, size, logo, margin, track, utmMedium, shortLinkId);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -90,6 +93,9 @@ catch (ApiException e)
 | **size** | **int?** |  | [optional]  |
 | **logo** | **bool?** |  | [optional]  |
 | **margin** | **int?** |  | [optional]  |
+| **track** | **bool?** |  | [optional]  |
+| **utmMedium** | **string?** |  | [optional]  |
+| **shortLinkId** | **string?** |  | [optional]  |
 
 ### Return type
 

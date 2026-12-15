@@ -40,7 +40,7 @@ namespace Example
             HttpClient httpClient = new HttpClient();
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new PixelsApi(httpClient, config, httpClientHandler);
-            var provider = "META";  // string | 
+            var provider = "COOKIEMUNCH";  // string | 
             var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
             try
@@ -235,7 +235,7 @@ namespace Example
             HttpClient httpClient = new HttpClient();
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new PixelsApi(httpClient, config, httpClientHandler);
-            var provider = "META";  // string | 
+            var provider = "COOKIEMUNCH";  // string | 
             var pixelsSetRequest = new PixelsSetRequest(); // PixelsSetRequest | 
             var idempotencyKey = "idempotencyKey_example";  // string? | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional) 
 
