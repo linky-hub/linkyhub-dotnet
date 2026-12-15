@@ -78,10 +78,10 @@ namespace LinkyHub.Model
         /// <param name="mark">Check mark / knob.</param>
         /// <param name="border">Border.</param>
         /// <param name="bg">Unchecked fill.</param>
-        /// <param name="size">Size (px).</param>
-        /// <param name="checkboxRadius">Checkbox radius (px).</param>
+        /// <param name="size">Size (px, 12 to 32).</param>
+        /// <param name="checkboxRadius">Checkbox radius (px, 0 to 16).</param>
         /// <param name="checkStyle">Check style.</param>
-        /// <param name="switchRadius">Switch radius (px).</param>
+        /// <param name="switchRadius">Switch radius (px, 0 to 16).</param>
         public PagesThemeRequestThemeResponsiveMobileComponentsControls(string accent = default, string mark = default, string border = default, string bg = default, int size = default, int checkboxRadius = default, CheckStyleEnum? checkStyle = default, int switchRadius = default)
         {
             this.Accent = accent;
@@ -124,23 +124,23 @@ namespace LinkyHub.Model
         public string Bg { get; set; }
 
         /// <summary>
-        /// Size (px)
+        /// Size (px, 12 to 32)
         /// </summary>
-        /// <value>Size (px)</value>
+        /// <value>Size (px, 12 to 32)</value>
         [DataMember(Name = "size", EmitDefaultValue = false)]
         public int Size { get; set; }
 
         /// <summary>
-        /// Checkbox radius (px)
+        /// Checkbox radius (px, 0 to 16)
         /// </summary>
-        /// <value>Checkbox radius (px)</value>
+        /// <value>Checkbox radius (px, 0 to 16)</value>
         [DataMember(Name = "checkboxRadius", EmitDefaultValue = false)]
         public int CheckboxRadius { get; set; }
 
         /// <summary>
-        /// Switch radius (px)
+        /// Switch radius (px, 0 to 16)
         /// </summary>
-        /// <value>Switch radius (px)</value>
+        /// <value>Switch radius (px, 0 to 16)</value>
         [DataMember(Name = "switchRadius", EmitDefaultValue = false)]
         public int SwitchRadius { get; set; }
 
@@ -187,6 +187,66 @@ namespace LinkyHub.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Accent (string) maxLength
+            if (this.Accent != null && this.Accent.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for Accent, length must be less than 120.", new [] { "Accent" });
+            }
+
+            if (this.Accent != null) {
+                // Accent (string) pattern
+                Regex regexAccent = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexAccent.Match(this.Accent).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Accent, must match a pattern of " + regexAccent, new [] { "Accent" });
+                }
+            }
+
+            // Mark (string) maxLength
+            if (this.Mark != null && this.Mark.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for Mark, length must be less than 120.", new [] { "Mark" });
+            }
+
+            if (this.Mark != null) {
+                // Mark (string) pattern
+                Regex regexMark = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexMark.Match(this.Mark).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Mark, must match a pattern of " + regexMark, new [] { "Mark" });
+                }
+            }
+
+            // Border (string) maxLength
+            if (this.Border != null && this.Border.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for Border, length must be less than 120.", new [] { "Border" });
+            }
+
+            if (this.Border != null) {
+                // Border (string) pattern
+                Regex regexBorder = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexBorder.Match(this.Border).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Border, must match a pattern of " + regexBorder, new [] { "Border" });
+                }
+            }
+
+            // Bg (string) maxLength
+            if (this.Bg != null && this.Bg.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for Bg, length must be less than 120.", new [] { "Bg" });
+            }
+
+            if (this.Bg != null) {
+                // Bg (string) pattern
+                Regex regexBg = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexBg.Match(this.Bg).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Bg, must match a pattern of " + regexBg, new [] { "Bg" });
+                }
+            }
+
             // Size (int) maximum
             if (this.Size > (int)32)
             {

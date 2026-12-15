@@ -5,10 +5,10 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
 | [**PagesApply**](PagesApi.md#pagesapply) | **POST** /pages/{pageId}/apply | Make the page match a spec in one transaction, keeping the old page as a revision (draft: true writes blocks, theme, profile and SEO to the draft and returns previewUrl and draftUpdatedAt; site and settings are live-only and come back in warnings). Applying the same spec twice changes nothing. |
-| [**PagesApplyTemplate**](PagesApi.md#pagesapplytemplate) | **POST** /pages/{pageId}/template | Replace a page’s theme and blocks with a template’s. The old page is kept as a revision. |
+| [**PagesApplyTemplate**](PagesApi.md#pagesapplytemplate) | **POST** /pages/{pageId}/template | Replace a page’s theme and blocks with a template’s (mode full, the default), or only its design (mode themeOnly). The old page is kept as a revision. |
 | [**PagesClickWebhookGet**](PagesApi.md#pagesclickwebhookget) | **GET** /pages/{pageId}/click-webhook | The page’s outgoing click webhook: its URL, and the secret masked (null when none). |
 | [**PagesClickWebhookRotate**](PagesApi.md#pagesclickwebhookrotate) | **POST** /pages/{pageId}/click-webhook/rotate | Replace the click webhook’s secret; the new one is returned once and the old one stops working. |
-| [**PagesClickWebhookSet**](PagesApi.md#pagesclickwebhookset) | **PUT** /pages/{pageId}/click-webhook | Send link clicks on this page to your URL, batched (POST JSON {event:\&quot;link.clicked\&quot;, events:[{pageId, blockId, blockKey, url, referrer, country, device, ts}]}), signed with HMAC-SHA256 in x-linkyhub-signature: sha256&#x3D;&lt;hex&gt;. A new secret is returned in full once; null url removes the webhook. |
+| [**PagesClickWebhookSet**](PagesApi.md#pagesclickwebhookset) | **PUT** /pages/{pageId}/click-webhook | Send link clicks on this page to your URL, batched (POST JSON {event:\&quot;link.clicked\&quot;, events:[{pageId, blockId, blockKey, url, referrer, country, device, ts}]}), signed Standard Webhooks style (webhook-id, webhook-timestamp, webhook-signature: v1,&lt;base64 HMAC-SHA256 of id.timestamp.body&gt;; reject timestamps over 5 minutes off). The body-only x-linkyhub-signature: sha256&#x3D;&lt;hex&gt; is deprecated. A new secret is returned in full once; null url removes the webhook. |
 | [**PagesClickWebhookTest**](PagesApi.md#pagesclickwebhooktest) | **POST** /pages/{pageId}/click-webhook/test | Send one sample signed link.clicked batch to the webhook now and report the HTTP status it got. |
 | [**PagesExport**](PagesApi.md#pagesexport) | **GET** /pages/{pageId}/export | The live page as a spec. Blocks without a key are given one (&#x60;link-1&#x60;, …) and it is saved, so applying the export changes nothing. |
 | [**PagesList**](PagesApi.md#pageslist) | **GET** /pages | The creator’s pages and the blocks on each, in display order. |
@@ -18,7 +18,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 | [**PagesPlan**](PagesApi.md#pagesplan) | **POST** /pages/{pageId}/plan | What applying a spec would change, block by block (matched by key), without changing anything. 422 lists every invalid path. |
 | [**PagesPublish**](PagesApi.md#pagespublish) | **POST** /pages/{pageId}/publish | Put a page on the public internet. |
 | [**PagesRender**](PagesApi.md#pagesrender) | **GET** /pages/{pageId}/render | The page as an image (PNG or WebP bytes; over MCP, image content): draft or live, at a viewport width, full height or cropped, light or dark. A still frame: no motion, animated backgrounds as a representative frame, embeds as their poster. Rendered server-side without a browser; cached for a day per page version and parameters. Rate-limited on cache misses. |
-| [**PagesResponsive**](PagesApi.md#pagesresponsive) | **PUT** /pages/{pageId}/responsive | Theme per device (mobile &lt; 768px ≤ desktop): a different background (type, colour, image, video, config), type scale (nameSize, bodySize, buttonSize, lineHeight, letterSpacing) and content maxWidth. Replaces the whole overlay; {} clears it. Applied with CSS, so cached pages are right on first paint. |
+| [**PagesResponsive**](PagesApi.md#pagesresponsive) | **PUT** /pages/{pageId}/responsive | Theme per device (mobile &lt; 768px ≤ desktop): a different background (type, colour, image, video, config), type scale (nameSize, bodySize, buttonSize, headingSize, bioSize, captionSize, headingWeight, headingLetterSpacing, lineHeight, letterSpacing) and content maxWidth. Replaces the whole overlay; {} clears it. Applied with CSS, so cached pages are right on first paint. |
 | [**PagesSettings**](PagesApi.md#pagessettings) | **GET** /pages/{pageId}/settings | A page’s search title and description, custom CSS, branding, password lock and per-block audiences. |
 | [**PagesTheme**](PagesApi.md#pagestheme) | **PUT** /pages/{pageId}/theme | Replace a page’s theme: layout, colours, background and font, as pages.main returns it. |
 | [**PagesUnpublish**](PagesApi.md#pagesunpublish) | **POST** /pages/{pageId}/unpublish | Take a page offline. |
@@ -131,7 +131,7 @@ catch (ApiException e)
 # **PagesApplyTemplate**
 > Object PagesApplyTemplate (string pageId, PagesApplyTemplateRequest pagesApplyTemplateRequest, string? idempotencyKey = null)
 
-Replace a page’s theme and blocks with a template’s. The old page is kept as a revision.
+Replace a page’s theme and blocks with a template’s (mode full, the default), or only its design (mode themeOnly). The old page is kept as a revision.
 
 ### Example
 ```csharp
@@ -165,7 +165,7 @@ namespace Example
 
             try
             {
-                // Replace a page’s theme and blocks with a template’s. The old page is kept as a revision.
+                // Replace a page’s theme and blocks with a template’s (mode full, the default), or only its design (mode themeOnly). The old page is kept as a revision.
                 Object result = apiInstance.PagesApplyTemplate(pageId, pagesApplyTemplateRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
@@ -186,7 +186,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Replace a page’s theme and blocks with a template’s. The old page is kept as a revision.
+    // Replace a page’s theme and blocks with a template’s (mode full, the default), or only its design (mode themeOnly). The old page is kept as a revision.
     ApiResponse<Object> response = apiInstance.PagesApplyTemplateWithHttpInfo(pageId, pagesApplyTemplateRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
@@ -434,7 +434,7 @@ catch (ApiException e)
 # **PagesClickWebhookSet**
 > Object PagesClickWebhookSet (string pageId, PagesClickWebhookSetRequest pagesClickWebhookSetRequest, string? idempotencyKey = null)
 
-Send link clicks on this page to your URL, batched (POST JSON {event:\"link.clicked\", events:[{pageId, blockId, blockKey, url, referrer, country, device, ts}]}), signed with HMAC-SHA256 in x-linkyhub-signature: sha256=<hex>. A new secret is returned in full once; null url removes the webhook.
+Send link clicks on this page to your URL, batched (POST JSON {event:\"link.clicked\", events:[{pageId, blockId, blockKey, url, referrer, country, device, ts}]}), signed Standard Webhooks style (webhook-id, webhook-timestamp, webhook-signature: v1,<base64 HMAC-SHA256 of id.timestamp.body>; reject timestamps over 5 minutes off). The body-only x-linkyhub-signature: sha256=<hex> is deprecated. A new secret is returned in full once; null url removes the webhook.
 
 ### Example
 ```csharp
@@ -468,7 +468,7 @@ namespace Example
 
             try
             {
-                // Send link clicks on this page to your URL, batched (POST JSON {event:\"link.clicked\", events:[{pageId, blockId, blockKey, url, referrer, country, device, ts}]}), signed with HMAC-SHA256 in x-linkyhub-signature: sha256=<hex>. A new secret is returned in full once; null url removes the webhook.
+                // Send link clicks on this page to your URL, batched (POST JSON {event:\"link.clicked\", events:[{pageId, blockId, blockKey, url, referrer, country, device, ts}]}), signed Standard Webhooks style (webhook-id, webhook-timestamp, webhook-signature: v1,<base64 HMAC-SHA256 of id.timestamp.body>; reject timestamps over 5 minutes off). The body-only x-linkyhub-signature: sha256=<hex> is deprecated. A new secret is returned in full once; null url removes the webhook.
                 Object result = apiInstance.PagesClickWebhookSet(pageId, pagesClickWebhookSetRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
@@ -489,7 +489,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Send link clicks on this page to your URL, batched (POST JSON {event:\"link.clicked\", events:[{pageId, blockId, blockKey, url, referrer, country, device, ts}]}), signed with HMAC-SHA256 in x-linkyhub-signature: sha256=<hex>. A new secret is returned in full once; null url removes the webhook.
+    // Send link clicks on this page to your URL, batched (POST JSON {event:\"link.clicked\", events:[{pageId, blockId, blockKey, url, referrer, country, device, ts}]}), signed Standard Webhooks style (webhook-id, webhook-timestamp, webhook-signature: v1,<base64 HMAC-SHA256 of id.timestamp.body>; reject timestamps over 5 minutes off). The body-only x-linkyhub-signature: sha256=<hex> is deprecated. A new secret is returned in full once; null url removes the webhook.
     ApiResponse<Object> response = apiInstance.PagesClickWebhookSetWithHttpInfo(pageId, pagesClickWebhookSetRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
@@ -1446,7 +1446,7 @@ catch (ApiException e)
 # **PagesResponsive**
 > Object PagesResponsive (string pageId, PagesResponsiveRequest pagesResponsiveRequest, string? idempotencyKey = null)
 
-Theme per device (mobile < 768px ≤ desktop): a different background (type, colour, image, video, config), type scale (nameSize, bodySize, buttonSize, lineHeight, letterSpacing) and content maxWidth. Replaces the whole overlay; {} clears it. Applied with CSS, so cached pages are right on first paint.
+Theme per device (mobile < 768px ≤ desktop): a different background (type, colour, image, video, config), type scale (nameSize, bodySize, buttonSize, headingSize, bioSize, captionSize, headingWeight, headingLetterSpacing, lineHeight, letterSpacing) and content maxWidth. Replaces the whole overlay; {} clears it. Applied with CSS, so cached pages are right on first paint.
 
 ### Example
 ```csharp
@@ -1480,7 +1480,7 @@ namespace Example
 
             try
             {
-                // Theme per device (mobile < 768px ≤ desktop): a different background (type, colour, image, video, config), type scale (nameSize, bodySize, buttonSize, lineHeight, letterSpacing) and content maxWidth. Replaces the whole overlay; {} clears it. Applied with CSS, so cached pages are right on first paint.
+                // Theme per device (mobile < 768px ≤ desktop): a different background (type, colour, image, video, config), type scale (nameSize, bodySize, buttonSize, headingSize, bioSize, captionSize, headingWeight, headingLetterSpacing, lineHeight, letterSpacing) and content maxWidth. Replaces the whole overlay; {} clears it. Applied with CSS, so cached pages are right on first paint.
                 Object result = apiInstance.PagesResponsive(pageId, pagesResponsiveRequest, idempotencyKey);
                 Debug.WriteLine(result);
             }
@@ -1501,7 +1501,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Theme per device (mobile < 768px ≤ desktop): a different background (type, colour, image, video, config), type scale (nameSize, bodySize, buttonSize, lineHeight, letterSpacing) and content maxWidth. Replaces the whole overlay; {} clears it. Applied with CSS, so cached pages are right on first paint.
+    // Theme per device (mobile < 768px ≤ desktop): a different background (type, colour, image, video, config), type scale (nameSize, bodySize, buttonSize, headingSize, bioSize, captionSize, headingWeight, headingLetterSpacing, lineHeight, letterSpacing) and content maxWidth. Replaces the whole overlay; {} clears it. Applied with CSS, so cached pages are right on first paint.
     ApiResponse<Object> response = apiInstance.PagesResponsiveWithHttpInfo(pageId, pagesResponsiveRequest, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);

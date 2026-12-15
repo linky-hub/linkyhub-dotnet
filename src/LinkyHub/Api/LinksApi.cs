@@ -84,6 +84,48 @@ namespace LinkyHub.Api
         /// <returns>ApiResponse of PagesList200Response</returns>
         ApiResponse<PagesList200Response> LinksListWithHttpInfo();
         /// <summary>
+        /// Expiry fallback URL, per-device and per-country destinations, and a password (null clears each).
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="linkId"></param>
+        /// <param name="linksOptionsRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <returns>Object</returns>
+        Object LinksOptions(string linkId, LinksOptionsRequest linksOptionsRequest, string? idempotencyKey = default);
+
+        /// <summary>
+        /// Expiry fallback URL, per-device and per-country destinations, and a password (null clears each).
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="linkId"></param>
+        /// <param name="linksOptionsRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <returns>ApiResponse of Object</returns>
+        ApiResponse<Object> LinksOptionsWithHttpInfo(string linkId, LinksOptionsRequest linksOptionsRequest, string? idempotencyKey = default);
+        /// <summary>
+        /// A short link over a range: daily clicks and unique clickers, and clicks by country, device, source and campaign.
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="linkId"></param>
+        /// <param name="range"> (optional)</param>
+        /// <returns>Object</returns>
+        Object LinksStats(string linkId, string? range = default);
+
+        /// <summary>
+        /// A short link over a range: daily clicks and unique clickers, and clicks by country, device, source and campaign.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="linkId"></param>
+        /// <param name="range"> (optional)</param>
+        /// <returns>ApiResponse of Object</returns>
+        ApiResponse<Object> LinksStatsWithHttpInfo(string linkId, string? range = default);
+        /// <summary>
         /// Change where a short link points, its title, or switch it off.
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
@@ -185,6 +227,58 @@ namespace LinkyHub.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (PagesList200Response)</returns>
         System.Threading.Tasks.Task<ApiResponse<PagesList200Response>> LinksListWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Expiry fallback URL, per-device and per-country destinations, and a password (null clears each).
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="linkId"></param>
+        /// <param name="linksOptionsRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Object</returns>
+        System.Threading.Tasks.Task<Object> LinksOptionsAsync(string linkId, LinksOptionsRequest linksOptionsRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Expiry fallback URL, per-device and per-country destinations, and a password (null clears each).
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="linkId"></param>
+        /// <param name="linksOptionsRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Object)</returns>
+        System.Threading.Tasks.Task<ApiResponse<Object>> LinksOptionsWithHttpInfoAsync(string linkId, LinksOptionsRequest linksOptionsRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// A short link over a range: daily clicks and unique clickers, and clicks by country, device, source and campaign.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="linkId"></param>
+        /// <param name="range"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Object</returns>
+        System.Threading.Tasks.Task<Object> LinksStatsAsync(string linkId, string? range = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// A short link over a range: daily clicks and unique clickers, and clicks by country, device, source and campaign.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="linkId"></param>
+        /// <param name="range"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Object)</returns>
+        System.Threading.Tasks.Task<ApiResponse<Object>> LinksStatsWithHttpInfoAsync(string linkId, string? range = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Change where a short link points, its title, or switch it off.
         /// </summary>
@@ -848,6 +942,324 @@ namespace LinkyHub.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("LinksList", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Expiry fallback URL, per-device and per-country destinations, and a password (null clears each). 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="linkId"></param>
+        /// <param name="linksOptionsRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <returns>Object</returns>
+        public Object LinksOptions(string linkId, LinksOptionsRequest linksOptionsRequest, string? idempotencyKey = default)
+        {
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = LinksOptionsWithHttpInfo(linkId, linksOptionsRequest, idempotencyKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Expiry fallback URL, per-device and per-country destinations, and a password (null clears each). 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="linkId"></param>
+        /// <param name="linksOptionsRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <returns>ApiResponse of Object</returns>
+        public LinkyHub.Client.ApiResponse<Object> LinksOptionsWithHttpInfo(string linkId, LinksOptionsRequest linksOptionsRequest, string? idempotencyKey = default)
+        {
+            // verify the required parameter 'linkId' is set
+            if (linkId == null)
+                throw new LinkyHub.Client.ApiException(400, "Missing required parameter 'linkId' when calling LinksApi->LinksOptions");
+
+            // verify the required parameter 'linksOptionsRequest' is set
+            if (linksOptionsRequest == null)
+                throw new LinkyHub.Client.ApiException(400, "Missing required parameter 'linksOptionsRequest' when calling LinksApi->LinksOptions");
+
+            LinkyHub.Client.RequestOptions localVarRequestOptions = new LinkyHub.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LinkyHub.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("linkId", LinkyHub.Client.ClientUtils.ParameterToString(linkId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = linksOptionsRequest;
+
+            // authentication (personalKey) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+            // authentication (atlas) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Patch<Object>("/links/{linkId}/options", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("LinksOptions", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Expiry fallback URL, per-device and per-country destinations, and a password (null clears each). 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="linkId"></param>
+        /// <param name="linksOptionsRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Object</returns>
+        public async System.Threading.Tasks.Task<Object> LinksOptionsAsync(string linkId, LinksOptionsRequest linksOptionsRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await LinksOptionsWithHttpInfoAsync(linkId, linksOptionsRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Expiry fallback URL, per-device and per-country destinations, and a password (null clears each). 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="linkId"></param>
+        /// <param name="linksOptionsRequest"></param>
+        /// <param name="idempotencyKey">A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Object)</returns>
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> LinksOptionsWithHttpInfoAsync(string linkId, LinksOptionsRequest linksOptionsRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'linkId' is set
+            if (linkId == null)
+                throw new LinkyHub.Client.ApiException(400, "Missing required parameter 'linkId' when calling LinksApi->LinksOptions");
+
+            // verify the required parameter 'linksOptionsRequest' is set
+            if (linksOptionsRequest == null)
+                throw new LinkyHub.Client.ApiException(400, "Missing required parameter 'linksOptionsRequest' when calling LinksApi->LinksOptions");
+
+
+            LinkyHub.Client.RequestOptions localVarRequestOptions = new LinkyHub.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LinkyHub.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("linkId", LinkyHub.Client.ClientUtils.ParameterToString(linkId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", LinkyHub.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = linksOptionsRequest;
+
+            // authentication (personalKey) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+            // authentication (atlas) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PatchAsync<Object>("/links/{linkId}/options", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("LinksOptions", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// A short link over a range: daily clicks and unique clickers, and clicks by country, device, source and campaign. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="linkId"></param>
+        /// <param name="range"> (optional)</param>
+        /// <returns>Object</returns>
+        public Object LinksStats(string linkId, string? range = default)
+        {
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = LinksStatsWithHttpInfo(linkId, range);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// A short link over a range: daily clicks and unique clickers, and clicks by country, device, source and campaign. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="linkId"></param>
+        /// <param name="range"> (optional)</param>
+        /// <returns>ApiResponse of Object</returns>
+        public LinkyHub.Client.ApiResponse<Object> LinksStatsWithHttpInfo(string linkId, string? range = default)
+        {
+            // verify the required parameter 'linkId' is set
+            if (linkId == null)
+                throw new LinkyHub.Client.ApiException(400, "Missing required parameter 'linkId' when calling LinksApi->LinksStats");
+
+            LinkyHub.Client.RequestOptions localVarRequestOptions = new LinkyHub.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LinkyHub.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("linkId", LinkyHub.Client.ClientUtils.ParameterToString(linkId)); // path parameter
+            if (range != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LinkyHub.Client.ClientUtils.ParameterToMultiMap("", "range", range));
+            }
+
+            // authentication (personalKey) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+            // authentication (atlas) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<Object>("/links/{linkId}/stats", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("LinksStats", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// A short link over a range: daily clicks and unique clickers, and clicks by country, device, source and campaign. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="linkId"></param>
+        /// <param name="range"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Object</returns>
+        public async System.Threading.Tasks.Task<Object> LinksStatsAsync(string linkId, string? range = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await LinksStatsWithHttpInfoAsync(linkId, range, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// A short link over a range: daily clicks and unique clickers, and clicks by country, device, source and campaign. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="linkId"></param>
+        /// <param name="range"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Object)</returns>
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> LinksStatsWithHttpInfoAsync(string linkId, string? range = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'linkId' is set
+            if (linkId == null)
+                throw new LinkyHub.Client.ApiException(400, "Missing required parameter 'linkId' when calling LinksApi->LinksStats");
+
+
+            LinkyHub.Client.RequestOptions localVarRequestOptions = new LinkyHub.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LinkyHub.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("linkId", LinkyHub.Client.ClientUtils.ParameterToString(linkId)); // path parameter
+            if (range != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LinkyHub.Client.ClientUtils.ParameterToMultiMap("", "range", range));
+            }
+
+            // authentication (personalKey) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+            // authentication (atlas) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<Object>("/links/{linkId}/stats", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("LinksStats", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

@@ -33,499 +33,6 @@ namespace LinkyHub.Model
     public partial class BlocksCreateRequestStyle : IValidatableObject
     {
         /// <summary>
-        /// Defines FontFamily
-        /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
-        public enum FontFamilyEnum
-        {
-            /// <summary>
-            /// Enum System for value: System
-            /// </summary>
-            [EnumMember(Value = "System")]
-            System = 1,
-
-            /// <summary>
-            /// Enum Georgia for value: Georgia
-            /// </summary>
-            [EnumMember(Value = "Georgia")]
-            Georgia = 2,
-
-            /// <summary>
-            /// Enum TimesNewRoman for value: Times New Roman
-            /// </summary>
-            [EnumMember(Value = "Times New Roman")]
-            TimesNewRoman = 3,
-
-            /// <summary>
-            /// Enum CourierNew for value: Courier New
-            /// </summary>
-            [EnumMember(Value = "Courier New")]
-            CourierNew = 4,
-
-            /// <summary>
-            /// Enum Inter for value: Inter
-            /// </summary>
-            [EnumMember(Value = "Inter")]
-            Inter = 5,
-
-            /// <summary>
-            /// Enum Roboto for value: Roboto
-            /// </summary>
-            [EnumMember(Value = "Roboto")]
-            Roboto = 6,
-
-            /// <summary>
-            /// Enum OpenSans for value: Open Sans
-            /// </summary>
-            [EnumMember(Value = "Open Sans")]
-            OpenSans = 7,
-
-            /// <summary>
-            /// Enum Lato for value: Lato
-            /// </summary>
-            [EnumMember(Value = "Lato")]
-            Lato = 8,
-
-            /// <summary>
-            /// Enum Montserrat for value: Montserrat
-            /// </summary>
-            [EnumMember(Value = "Montserrat")]
-            Montserrat = 9,
-
-            /// <summary>
-            /// Enum Poppins for value: Poppins
-            /// </summary>
-            [EnumMember(Value = "Poppins")]
-            Poppins = 10,
-
-            /// <summary>
-            /// Enum Raleway for value: Raleway
-            /// </summary>
-            [EnumMember(Value = "Raleway")]
-            Raleway = 11,
-
-            /// <summary>
-            /// Enum Nunito for value: Nunito
-            /// </summary>
-            [EnumMember(Value = "Nunito")]
-            Nunito = 12,
-
-            /// <summary>
-            /// Enum SpaceGrotesk for value: Space Grotesk
-            /// </summary>
-            [EnumMember(Value = "Space Grotesk")]
-            SpaceGrotesk = 13,
-
-            /// <summary>
-            /// Enum DMSans for value: DM Sans
-            /// </summary>
-            [EnumMember(Value = "DM Sans")]
-            DMSans = 14,
-
-            /// <summary>
-            /// Enum WorkSans for value: Work Sans
-            /// </summary>
-            [EnumMember(Value = "Work Sans")]
-            WorkSans = 15,
-
-            /// <summary>
-            /// Enum Outfit for value: Outfit
-            /// </summary>
-            [EnumMember(Value = "Outfit")]
-            Outfit = 16,
-
-            /// <summary>
-            /// Enum Manrope for value: Manrope
-            /// </summary>
-            [EnumMember(Value = "Manrope")]
-            Manrope = 17,
-
-            /// <summary>
-            /// Enum PlusJakartaSans for value: Plus Jakarta Sans
-            /// </summary>
-            [EnumMember(Value = "Plus Jakarta Sans")]
-            PlusJakartaSans = 18,
-
-            /// <summary>
-            /// Enum Sora for value: Sora
-            /// </summary>
-            [EnumMember(Value = "Sora")]
-            Sora = 19,
-
-            /// <summary>
-            /// Enum Figtree for value: Figtree
-            /// </summary>
-            [EnumMember(Value = "Figtree")]
-            Figtree = 20,
-
-            /// <summary>
-            /// Enum Rubik for value: Rubik
-            /// </summary>
-            [EnumMember(Value = "Rubik")]
-            Rubik = 21,
-
-            /// <summary>
-            /// Enum Karla for value: Karla
-            /// </summary>
-            [EnumMember(Value = "Karla")]
-            Karla = 22,
-
-            /// <summary>
-            /// Enum Mulish for value: Mulish
-            /// </summary>
-            [EnumMember(Value = "Mulish")]
-            Mulish = 23,
-
-            /// <summary>
-            /// Enum Urbanist for value: Urbanist
-            /// </summary>
-            [EnumMember(Value = "Urbanist")]
-            Urbanist = 24,
-
-            /// <summary>
-            /// Enum Lexend for value: Lexend
-            /// </summary>
-            [EnumMember(Value = "Lexend")]
-            Lexend = 25,
-
-            /// <summary>
-            /// Enum Barlow for value: Barlow
-            /// </summary>
-            [EnumMember(Value = "Barlow")]
-            Barlow = 26,
-
-            /// <summary>
-            /// Enum IBMPlexSans for value: IBM Plex Sans
-            /// </summary>
-            [EnumMember(Value = "IBM Plex Sans")]
-            IBMPlexSans = 27,
-
-            /// <summary>
-            /// Enum SourceSans3 for value: Source Sans 3
-            /// </summary>
-            [EnumMember(Value = "Source Sans 3")]
-            SourceSans3 = 28,
-
-            /// <summary>
-            /// Enum NotoSans for value: Noto Sans
-            /// </summary>
-            [EnumMember(Value = "Noto Sans")]
-            NotoSans = 29,
-
-            /// <summary>
-            /// Enum Quicksand for value: Quicksand
-            /// </summary>
-            [EnumMember(Value = "Quicksand")]
-            Quicksand = 30,
-
-            /// <summary>
-            /// Enum JosefinSans for value: Josefin Sans
-            /// </summary>
-            [EnumMember(Value = "Josefin Sans")]
-            JosefinSans = 31,
-
-            /// <summary>
-            /// Enum Archivo for value: Archivo
-            /// </summary>
-            [EnumMember(Value = "Archivo")]
-            Archivo = 32,
-
-            /// <summary>
-            /// Enum RedHatDisplay for value: Red Hat Display
-            /// </summary>
-            [EnumMember(Value = "Red Hat Display")]
-            RedHatDisplay = 33,
-
-            /// <summary>
-            /// Enum Epilogue for value: Epilogue
-            /// </summary>
-            [EnumMember(Value = "Epilogue")]
-            Epilogue = 34,
-
-            /// <summary>
-            /// Enum AlbertSans for value: Albert Sans
-            /// </summary>
-            [EnumMember(Value = "Albert Sans")]
-            AlbertSans = 35,
-
-            /// <summary>
-            /// Enum Onest for value: Onest
-            /// </summary>
-            [EnumMember(Value = "Onest")]
-            Onest = 36,
-
-            /// <summary>
-            /// Enum InstrumentSans for value: Instrument Sans
-            /// </summary>
-            [EnumMember(Value = "Instrument Sans")]
-            InstrumentSans = 37,
-
-            /// <summary>
-            /// Enum BricolageGrotesque for value: Bricolage Grotesque
-            /// </summary>
-            [EnumMember(Value = "Bricolage Grotesque")]
-            BricolageGrotesque = 38,
-
-            /// <summary>
-            /// Enum SchibstedGrotesk for value: Schibsted Grotesk
-            /// </summary>
-            [EnumMember(Value = "Schibsted Grotesk")]
-            SchibstedGrotesk = 39,
-
-            /// <summary>
-            /// Enum PlayfairDisplay for value: Playfair Display
-            /// </summary>
-            [EnumMember(Value = "Playfair Display")]
-            PlayfairDisplay = 40,
-
-            /// <summary>
-            /// Enum Merriweather for value: Merriweather
-            /// </summary>
-            [EnumMember(Value = "Merriweather")]
-            Merriweather = 41,
-
-            /// <summary>
-            /// Enum Lora for value: Lora
-            /// </summary>
-            [EnumMember(Value = "Lora")]
-            Lora = 42,
-
-            /// <summary>
-            /// Enum LibreBaskerville for value: Libre Baskerville
-            /// </summary>
-            [EnumMember(Value = "Libre Baskerville")]
-            LibreBaskerville = 43,
-
-            /// <summary>
-            /// Enum CormorantGaramond for value: Cormorant Garamond
-            /// </summary>
-            [EnumMember(Value = "Cormorant Garamond")]
-            CormorantGaramond = 44,
-
-            /// <summary>
-            /// Enum EBGaramond for value: EB Garamond
-            /// </summary>
-            [EnumMember(Value = "EB Garamond")]
-            EBGaramond = 45,
-
-            /// <summary>
-            /// Enum CrimsonPro for value: Crimson Pro
-            /// </summary>
-            [EnumMember(Value = "Crimson Pro")]
-            CrimsonPro = 46,
-
-            /// <summary>
-            /// Enum DMSerifDisplay for value: DM Serif Display
-            /// </summary>
-            [EnumMember(Value = "DM Serif Display")]
-            DMSerifDisplay = 47,
-
-            /// <summary>
-            /// Enum Fraunces for value: Fraunces
-            /// </summary>
-            [EnumMember(Value = "Fraunces")]
-            Fraunces = 48,
-
-            /// <summary>
-            /// Enum InstrumentSerif for value: Instrument Serif
-            /// </summary>
-            [EnumMember(Value = "Instrument Serif")]
-            InstrumentSerif = 49,
-
-            /// <summary>
-            /// Enum SourceSerif4 for value: Source Serif 4
-            /// </summary>
-            [EnumMember(Value = "Source Serif 4")]
-            SourceSerif4 = 50,
-
-            /// <summary>
-            /// Enum NotoSerif for value: Noto Serif
-            /// </summary>
-            [EnumMember(Value = "Noto Serif")]
-            NotoSerif = 51,
-
-            /// <summary>
-            /// Enum BodoniModa for value: Bodoni Moda
-            /// </summary>
-            [EnumMember(Value = "Bodoni Moda")]
-            BodoniModa = 52,
-
-            /// <summary>
-            /// Enum YoungSerif for value: Young Serif
-            /// </summary>
-            [EnumMember(Value = "Young Serif")]
-            YoungSerif = 53,
-
-            /// <summary>
-            /// Enum BebasNeue for value: Bebas Neue
-            /// </summary>
-            [EnumMember(Value = "Bebas Neue")]
-            BebasNeue = 54,
-
-            /// <summary>
-            /// Enum Oswald for value: Oswald
-            /// </summary>
-            [EnumMember(Value = "Oswald")]
-            Oswald = 55,
-
-            /// <summary>
-            /// Enum Anton for value: Anton
-            /// </summary>
-            [EnumMember(Value = "Anton")]
-            Anton = 56,
-
-            /// <summary>
-            /// Enum ArchivoBlack for value: Archivo Black
-            /// </summary>
-            [EnumMember(Value = "Archivo Black")]
-            ArchivoBlack = 57,
-
-            /// <summary>
-            /// Enum AbrilFatface for value: Abril Fatface
-            /// </summary>
-            [EnumMember(Value = "Abril Fatface")]
-            AbrilFatface = 58,
-
-            /// <summary>
-            /// Enum Righteous for value: Righteous
-            /// </summary>
-            [EnumMember(Value = "Righteous")]
-            Righteous = 59,
-
-            /// <summary>
-            /// Enum Unbounded for value: Unbounded
-            /// </summary>
-            [EnumMember(Value = "Unbounded")]
-            Unbounded = 60,
-
-            /// <summary>
-            /// Enum Syne for value: Syne
-            /// </summary>
-            [EnumMember(Value = "Syne")]
-            Syne = 61,
-
-            /// <summary>
-            /// Enum Lobster for value: Lobster
-            /// </summary>
-            [EnumMember(Value = "Lobster")]
-            Lobster = 62,
-
-            /// <summary>
-            /// Enum Bungee for value: Bungee
-            /// </summary>
-            [EnumMember(Value = "Bungee")]
-            Bungee = 63,
-
-            /// <summary>
-            /// Enum Monoton for value: Monoton
-            /// </summary>
-            [EnumMember(Value = "Monoton")]
-            Monoton = 64,
-
-            /// <summary>
-            /// Enum RubikMonoOne for value: Rubik Mono One
-            /// </summary>
-            [EnumMember(Value = "Rubik Mono One")]
-            RubikMonoOne = 65,
-
-            /// <summary>
-            /// Enum DelaGothicOne for value: Dela Gothic One
-            /// </summary>
-            [EnumMember(Value = "Dela Gothic One")]
-            DelaGothicOne = 66,
-
-            /// <summary>
-            /// Enum Pacifico for value: Pacifico
-            /// </summary>
-            [EnumMember(Value = "Pacifico")]
-            Pacifico = 67,
-
-            /// <summary>
-            /// Enum Caveat for value: Caveat
-            /// </summary>
-            [EnumMember(Value = "Caveat")]
-            Caveat = 68,
-
-            /// <summary>
-            /// Enum DancingScript for value: Dancing Script
-            /// </summary>
-            [EnumMember(Value = "Dancing Script")]
-            DancingScript = 69,
-
-            /// <summary>
-            /// Enum Satisfy for value: Satisfy
-            /// </summary>
-            [EnumMember(Value = "Satisfy")]
-            Satisfy = 70,
-
-            /// <summary>
-            /// Enum GreatVibes for value: Great Vibes
-            /// </summary>
-            [EnumMember(Value = "Great Vibes")]
-            GreatVibes = 71,
-
-            /// <summary>
-            /// Enum PermanentMarker for value: Permanent Marker
-            /// </summary>
-            [EnumMember(Value = "Permanent Marker")]
-            PermanentMarker = 72,
-
-            /// <summary>
-            /// Enum ShadowsIntoLight for value: Shadows Into Light
-            /// </summary>
-            [EnumMember(Value = "Shadows Into Light")]
-            ShadowsIntoLight = 73,
-
-            /// <summary>
-            /// Enum Kalam for value: Kalam
-            /// </summary>
-            [EnumMember(Value = "Kalam")]
-            Kalam = 74,
-
-            /// <summary>
-            /// Enum JetBrainsMono for value: JetBrains Mono
-            /// </summary>
-            [EnumMember(Value = "JetBrains Mono")]
-            JetBrainsMono = 75,
-
-            /// <summary>
-            /// Enum SpaceMono for value: Space Mono
-            /// </summary>
-            [EnumMember(Value = "Space Mono")]
-            SpaceMono = 76,
-
-            /// <summary>
-            /// Enum IBMPlexMono for value: IBM Plex Mono
-            /// </summary>
-            [EnumMember(Value = "IBM Plex Mono")]
-            IBMPlexMono = 77,
-
-            /// <summary>
-            /// Enum FiraCode for value: Fira Code
-            /// </summary>
-            [EnumMember(Value = "Fira Code")]
-            FiraCode = 78,
-
-            /// <summary>
-            /// Enum DMMono for value: DM Mono
-            /// </summary>
-            [EnumMember(Value = "DM Mono")]
-            DMMono = 79,
-
-            /// <summary>
-            /// Enum RobotoMono for value: Roboto Mono
-            /// </summary>
-            [EnumMember(Value = "Roboto Mono")]
-            RobotoMono = 80
-        }
-
-
-        /// <summary>
-        /// Gets or Sets FontFamily
-        /// </summary>
-        [DataMember(Name = "fontFamily", EmitDefaultValue = false)]
-        public FontFamilyEnum? FontFamily { get; set; }
-        /// <summary>
         /// Content alignment; overrides the theme default (components.spacing.align).
         /// </summary>
         /// <value>Content alignment; overrides the theme default (components.spacing.align).</value>
@@ -620,6 +127,69 @@ namespace LinkyHub.Model
         [DataMember(Name = "animation", EmitDefaultValue = false)]
         public AnimationEnum? Animation { get; set; }
         /// <summary>
+        /// How this block enters with the page&#39;s reveal on scroll (theme motion.reveal); none opts it out. Absent &#x3D; the page&#39;s style.
+        /// </summary>
+        /// <value>How this block enters with the page&#39;s reveal on scroll (theme motion.reveal); none opts it out. Absent &#x3D; the page&#39;s style.</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum RevealEnum
+        {
+            /// <summary>
+            /// Enum Fade for value: fade
+            /// </summary>
+            [EnumMember(Value = "fade")]
+            Fade = 1,
+
+            /// <summary>
+            /// Enum Up for value: up
+            /// </summary>
+            [EnumMember(Value = "up")]
+            Up = 2,
+
+            /// <summary>
+            /// Enum Down for value: down
+            /// </summary>
+            [EnumMember(Value = "down")]
+            Down = 3,
+
+            /// <summary>
+            /// Enum Left for value: left
+            /// </summary>
+            [EnumMember(Value = "left")]
+            Left = 4,
+
+            /// <summary>
+            /// Enum Right for value: right
+            /// </summary>
+            [EnumMember(Value = "right")]
+            Right = 5,
+
+            /// <summary>
+            /// Enum Zoom for value: zoom
+            /// </summary>
+            [EnumMember(Value = "zoom")]
+            Zoom = 6,
+
+            /// <summary>
+            /// Enum Blur for value: blur
+            /// </summary>
+            [EnumMember(Value = "blur")]
+            Blur = 7,
+
+            /// <summary>
+            /// Enum None for value: none
+            /// </summary>
+            [EnumMember(Value = "none")]
+            None = 8
+        }
+
+
+        /// <summary>
+        /// How this block enters with the page&#39;s reveal on scroll (theme motion.reveal); none opts it out. Absent &#x3D; the page&#39;s style.
+        /// </summary>
+        /// <value>How this block enters with the page&#39;s reveal on scroll (theme motion.reveal); none opts it out. Absent &#x3D; the page&#39;s style.</value>
+        [DataMember(Name = "reveal", EmitDefaultValue = false)]
+        public RevealEnum? Reveal { get; set; }
+        /// <summary>
         /// Show the block only on this device (CSS, breakpoint 768px). Absent &#x3D; both.
         /// </summary>
         /// <value>Show the block only on this device (CSS, breakpoint 768px). Absent &#x3D; both.</value>
@@ -649,19 +219,31 @@ namespace LinkyHub.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="BlocksCreateRequestStyle" /> class.
         /// </summary>
-        /// <param name="textColor">textColor.</param>
+        /// <param name="textColor">Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white..</param>
         /// <param name="backgroundColor">Fills the block wrapper..</param>
         /// <param name="buttonColor">Overrides the theme button colour inside this block..</param>
-        /// <param name="accentColor">accentColor.</param>
-        /// <param name="borderColor">borderColor.</param>
-        /// <param name="radius">Corner radius in px, for the wrapper and the buttons in it..</param>
+        /// <param name="accentColor">Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white..</param>
+        /// <param name="borderColor">Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white..</param>
+        /// <param name="radius">Corner radius in px for this block: its wrapper, buttons and every surface in it (cards, tiles, chips, inputs, media). Overrides the theme corners..</param>
         /// <param name="padding">Inner padding in px..</param>
+        /// <param name="spaceAbove">Space above this block in px (-32 to 160); replaces the theme gap between blocks there. Unset &#x3D; the theme gap..</param>
+        /// <param name="spaceBelow">Space below this block in px (-32 to 160); replaces the theme gap between blocks there. Unset &#x3D; the theme gap..</param>
         /// <param name="fontFamily">fontFamily.</param>
         /// <param name="align">Content alignment; overrides the theme default (components.spacing.align)..</param>
+        /// <param name="look">look.</param>
+        /// <param name="mediaLoad">mediaLoad.</param>
+        /// <param name="surface">surface.</param>
         /// <param name="animation">animation.</param>
+        /// <param name="animationOptions">animationOptions.</param>
+        /// <param name="reveal">How this block enters with the page&#39;s reveal on scroll (theme motion.reveal); none opts it out. Absent &#x3D; the page&#39;s style..</param>
+        /// <param name="itemStagger">Items of this block (cards, stats, images…) enter one after another, this many ms apart (0 to 400), when the block appears. Off for reduced motion. Absent/0 &#x3D; together..</param>
+        /// <param name="effects">effects.</param>
+        /// <param name="itemEffects">Effects on one item only (the Nth link, card, image…): [{ item: 2, effects: [{ kind: \&quot;glow\&quot; }] }]. Wins over the item effects above..</param>
         /// <param name="device">Show the block only on this device (CSS, breakpoint 768px). Absent &#x3D; both..</param>
         /// <param name="responsive">responsive.</param>
-        public BlocksCreateRequestStyle(string textColor = default, string backgroundColor = default, string buttonColor = default, string accentColor = default, string borderColor = default, int radius = default, int padding = default, FontFamilyEnum? fontFamily = default, AlignEnum? align = default, AnimationEnum? animation = default, DeviceEnum? device = default, BlocksCreateRequestStyleResponsive responsive = default)
+        /// <param name="responsiveStyle">responsiveStyle.</param>
+        /// <param name="order">order.</param>
+        public BlocksCreateRequestStyle(string textColor = default, string backgroundColor = default, string buttonColor = default, string accentColor = default, string borderColor = default, int radius = default, int padding = default, int spaceAbove = default, int spaceBelow = default, BlocksCreateRequestStyleFontFamily fontFamily = default, AlignEnum? align = default, BlocksCreateRequestStyleLook look = default, BlocksCreateRequestStyleMediaLoad mediaLoad = default, BlocksCreateRequestStyleSurface surface = default, AnimationEnum? animation = default, BlocksCreateRequestStyleAnimationOptions animationOptions = default, RevealEnum? reveal = default, int itemStagger = default, BlocksCreateRequestStyleEffects effects = default, List<BlocksCreateRequestStyleItemEffectsInner> itemEffects = default, DeviceEnum? device = default, BlocksCreateRequestStyleResponsive responsive = default, BlocksCreateRequestStyleResponsiveStyle responsiveStyle = default, BlocksCreateRequestStyleOrder order = default)
         {
             this.TextColor = textColor;
             this.BackgroundColor = backgroundColor;
@@ -670,17 +252,30 @@ namespace LinkyHub.Model
             this.BorderColor = borderColor;
             this.Radius = radius;
             this.Padding = padding;
+            this.SpaceAbove = spaceAbove;
+            this.SpaceBelow = spaceBelow;
             this.FontFamily = fontFamily;
             this.Align = align;
+            this.Look = look;
+            this.MediaLoad = mediaLoad;
+            this.Surface = surface;
             this.Animation = animation;
+            this.AnimationOptions = animationOptions;
+            this.Reveal = reveal;
+            this.ItemStagger = itemStagger;
+            this.Effects = effects;
+            this.ItemEffects = itemEffects;
             this.Device = device;
             this.Responsive = responsive;
+            this.ResponsiveStyle = responsiveStyle;
+            this.Order = order;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
         /// <summary>
-        /// Gets or Sets TextColor
+        /// Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
         /// </summary>
+        /// <value>Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.</value>
         [DataMember(Name = "textColor", EmitDefaultValue = false)]
         public string TextColor { get; set; }
 
@@ -699,21 +294,23 @@ namespace LinkyHub.Model
         public string ButtonColor { get; set; }
 
         /// <summary>
-        /// Gets or Sets AccentColor
+        /// Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
         /// </summary>
-        [DataMember(Name = "accentColor", EmitDefaultValue = false)]
+        /// <value>Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.</value>
+        [DataMember(Name = "accentColor", EmitDefaultValue = true)]
         public string AccentColor { get; set; }
 
         /// <summary>
-        /// Gets or Sets BorderColor
+        /// Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
         /// </summary>
-        [DataMember(Name = "borderColor", EmitDefaultValue = false)]
+        /// <value>Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.</value>
+        [DataMember(Name = "borderColor", EmitDefaultValue = true)]
         public string BorderColor { get; set; }
 
         /// <summary>
-        /// Corner radius in px, for the wrapper and the buttons in it.
+        /// Corner radius in px for this block: its wrapper, buttons and every surface in it (cards, tiles, chips, inputs, media). Overrides the theme corners.
         /// </summary>
-        /// <value>Corner radius in px, for the wrapper and the buttons in it.</value>
+        /// <value>Corner radius in px for this block: its wrapper, buttons and every surface in it (cards, tiles, chips, inputs, media). Overrides the theme corners.</value>
         [DataMember(Name = "radius", EmitDefaultValue = false)]
         public int Radius { get; set; }
 
@@ -725,10 +322,86 @@ namespace LinkyHub.Model
         public int Padding { get; set; }
 
         /// <summary>
+        /// Space above this block in px (-32 to 160); replaces the theme gap between blocks there. Unset &#x3D; the theme gap.
+        /// </summary>
+        /// <value>Space above this block in px (-32 to 160); replaces the theme gap between blocks there. Unset &#x3D; the theme gap.</value>
+        [DataMember(Name = "spaceAbove", EmitDefaultValue = false)]
+        public int SpaceAbove { get; set; }
+
+        /// <summary>
+        /// Space below this block in px (-32 to 160); replaces the theme gap between blocks there. Unset &#x3D; the theme gap.
+        /// </summary>
+        /// <value>Space below this block in px (-32 to 160); replaces the theme gap between blocks there. Unset &#x3D; the theme gap.</value>
+        [DataMember(Name = "spaceBelow", EmitDefaultValue = false)]
+        public int SpaceBelow { get; set; }
+
+        /// <summary>
+        /// Gets or Sets FontFamily
+        /// </summary>
+        [DataMember(Name = "fontFamily", EmitDefaultValue = false)]
+        public BlocksCreateRequestStyleFontFamily FontFamily { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Look
+        /// </summary>
+        [DataMember(Name = "look", EmitDefaultValue = false)]
+        public BlocksCreateRequestStyleLook Look { get; set; }
+
+        /// <summary>
+        /// Gets or Sets MediaLoad
+        /// </summary>
+        [DataMember(Name = "mediaLoad", EmitDefaultValue = false)]
+        public BlocksCreateRequestStyleMediaLoad MediaLoad { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Surface
+        /// </summary>
+        [DataMember(Name = "surface", EmitDefaultValue = false)]
+        public BlocksCreateRequestStyleSurface Surface { get; set; }
+
+        /// <summary>
+        /// Gets or Sets AnimationOptions
+        /// </summary>
+        [DataMember(Name = "animationOptions", EmitDefaultValue = false)]
+        public BlocksCreateRequestStyleAnimationOptions AnimationOptions { get; set; }
+
+        /// <summary>
+        /// Items of this block (cards, stats, images…) enter one after another, this many ms apart (0 to 400), when the block appears. Off for reduced motion. Absent/0 &#x3D; together.
+        /// </summary>
+        /// <value>Items of this block (cards, stats, images…) enter one after another, this many ms apart (0 to 400), when the block appears. Off for reduced motion. Absent/0 &#x3D; together.</value>
+        [DataMember(Name = "itemStagger", EmitDefaultValue = false)]
+        public int ItemStagger { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Effects
+        /// </summary>
+        [DataMember(Name = "effects", EmitDefaultValue = false)]
+        public BlocksCreateRequestStyleEffects Effects { get; set; }
+
+        /// <summary>
+        /// Effects on one item only (the Nth link, card, image…): [{ item: 2, effects: [{ kind: \&quot;glow\&quot; }] }]. Wins over the item effects above.
+        /// </summary>
+        /// <value>Effects on one item only (the Nth link, card, image…): [{ item: 2, effects: [{ kind: \&quot;glow\&quot; }] }]. Wins over the item effects above.</value>
+        [DataMember(Name = "itemEffects", EmitDefaultValue = false)]
+        public List<BlocksCreateRequestStyleItemEffectsInner> ItemEffects { get; set; }
+
+        /// <summary>
         /// Gets or Sets Responsive
         /// </summary>
         [DataMember(Name = "responsive", EmitDefaultValue = false)]
         public BlocksCreateRequestStyleResponsive Responsive { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ResponsiveStyle
+        /// </summary>
+        [DataMember(Name = "responsiveStyle", EmitDefaultValue = false)]
+        public BlocksCreateRequestStyleResponsiveStyle ResponsiveStyle { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Order
+        /// </summary>
+        [DataMember(Name = "order", EmitDefaultValue = false)]
+        public BlocksCreateRequestStyleOrder Order { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -751,11 +424,23 @@ namespace LinkyHub.Model
             sb.Append("  BorderColor: ").Append(BorderColor).Append("\n");
             sb.Append("  Radius: ").Append(Radius).Append("\n");
             sb.Append("  Padding: ").Append(Padding).Append("\n");
+            sb.Append("  SpaceAbove: ").Append(SpaceAbove).Append("\n");
+            sb.Append("  SpaceBelow: ").Append(SpaceBelow).Append("\n");
             sb.Append("  FontFamily: ").Append(FontFamily).Append("\n");
             sb.Append("  Align: ").Append(Align).Append("\n");
+            sb.Append("  Look: ").Append(Look).Append("\n");
+            sb.Append("  MediaLoad: ").Append(MediaLoad).Append("\n");
+            sb.Append("  Surface: ").Append(Surface).Append("\n");
             sb.Append("  Animation: ").Append(Animation).Append("\n");
+            sb.Append("  AnimationOptions: ").Append(AnimationOptions).Append("\n");
+            sb.Append("  Reveal: ").Append(Reveal).Append("\n");
+            sb.Append("  ItemStagger: ").Append(ItemStagger).Append("\n");
+            sb.Append("  Effects: ").Append(Effects).Append("\n");
+            sb.Append("  ItemEffects: ").Append(ItemEffects).Append("\n");
             sb.Append("  Device: ").Append(Device).Append("\n");
             sb.Append("  Responsive: ").Append(Responsive).Append("\n");
+            sb.Append("  ResponsiveStyle: ").Append(ResponsiveStyle).Append("\n");
+            sb.Append("  Order: ").Append(Order).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -777,6 +462,81 @@ namespace LinkyHub.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // TextColor (string) maxLength
+            if (this.TextColor != null && this.TextColor.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for TextColor, length must be less than 120.", new [] { "TextColor" });
+            }
+
+            if (this.TextColor != null) {
+                // TextColor (string) pattern
+                Regex regexTextColor = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexTextColor.Match(this.TextColor).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TextColor, must match a pattern of " + regexTextColor, new [] { "TextColor" });
+                }
+            }
+
+            // BackgroundColor (string) maxLength
+            if (this.BackgroundColor != null && this.BackgroundColor.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for BackgroundColor, length must be less than 120.", new [] { "BackgroundColor" });
+            }
+
+            if (this.BackgroundColor != null) {
+                // BackgroundColor (string) pattern
+                Regex regexBackgroundColor = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexBackgroundColor.Match(this.BackgroundColor).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for BackgroundColor, must match a pattern of " + regexBackgroundColor, new [] { "BackgroundColor" });
+                }
+            }
+
+            // ButtonColor (string) maxLength
+            if (this.ButtonColor != null && this.ButtonColor.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for ButtonColor, length must be less than 120.", new [] { "ButtonColor" });
+            }
+
+            if (this.ButtonColor != null) {
+                // ButtonColor (string) pattern
+                Regex regexButtonColor = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexButtonColor.Match(this.ButtonColor).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ButtonColor, must match a pattern of " + regexButtonColor, new [] { "ButtonColor" });
+                }
+            }
+
+            // AccentColor (string) maxLength
+            if (this.AccentColor != null && this.AccentColor.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for AccentColor, length must be less than 120.", new [] { "AccentColor" });
+            }
+
+            if (this.AccentColor != null) {
+                // AccentColor (string) pattern
+                Regex regexAccentColor = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexAccentColor.Match(this.AccentColor).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for AccentColor, must match a pattern of " + regexAccentColor, new [] { "AccentColor" });
+                }
+            }
+
+            // BorderColor (string) maxLength
+            if (this.BorderColor != null && this.BorderColor.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for BorderColor, length must be less than 120.", new [] { "BorderColor" });
+            }
+
+            if (this.BorderColor != null) {
+                // BorderColor (string) pattern
+                Regex regexBorderColor = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexBorderColor.Match(this.BorderColor).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for BorderColor, must match a pattern of " + regexBorderColor, new [] { "BorderColor" });
+                }
+            }
+
             // Radius (int) maximum
             if (this.Radius > (int)64)
             {
@@ -799,6 +559,42 @@ namespace LinkyHub.Model
             if (this.Padding < (int)0)
             {
                 yield return new ValidationResult("Invalid value for Padding, must be a value greater than or equal to 0.", new [] { "Padding" });
+            }
+
+            // SpaceAbove (int) maximum
+            if (this.SpaceAbove > (int)160)
+            {
+                yield return new ValidationResult("Invalid value for SpaceAbove, must be a value less than or equal to 160.", new [] { "SpaceAbove" });
+            }
+
+            // SpaceAbove (int) minimum
+            if (this.SpaceAbove < (int)-32)
+            {
+                yield return new ValidationResult("Invalid value for SpaceAbove, must be a value greater than or equal to -32.", new [] { "SpaceAbove" });
+            }
+
+            // SpaceBelow (int) maximum
+            if (this.SpaceBelow > (int)160)
+            {
+                yield return new ValidationResult("Invalid value for SpaceBelow, must be a value less than or equal to 160.", new [] { "SpaceBelow" });
+            }
+
+            // SpaceBelow (int) minimum
+            if (this.SpaceBelow < (int)-32)
+            {
+                yield return new ValidationResult("Invalid value for SpaceBelow, must be a value greater than or equal to -32.", new [] { "SpaceBelow" });
+            }
+
+            // ItemStagger (int) maximum
+            if (this.ItemStagger > (int)400)
+            {
+                yield return new ValidationResult("Invalid value for ItemStagger, must be a value less than or equal to 400.", new [] { "ItemStagger" });
+            }
+
+            // ItemStagger (int) minimum
+            if (this.ItemStagger < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for ItemStagger, must be a value greater than or equal to 0.", new [] { "ItemStagger" });
             }
 
             yield break;

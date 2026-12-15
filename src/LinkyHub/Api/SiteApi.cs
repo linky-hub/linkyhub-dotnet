@@ -50,8 +50,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="path"> (optional)</param>
+        /// <param name="subpages"> (optional)</param>
         /// <returns>Object</returns>
-        Object SiteGet(string? path = default);
+        Object SiteGet(string? path = default, bool? subpages = default);
 
         /// <summary>
         /// Serving the page on your own site: its address there (the canonical) and ready-made setups. A proxy must send the &#x60;x-linkhub-proxy: 1&#x60; header.
@@ -61,8 +62,9 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="path"> (optional)</param>
+        /// <param name="subpages"> (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> SiteGetWithHttpInfo(string? path = default);
+        ApiResponse<Object> SiteGetWithHttpInfo(string? path = default, bool? subpages = default);
         /// <summary>
         /// One ready-made proxy setup for serving the page at a path on your site: nginx, cloudflare-worker, vercel, next, caddy (or iframe). Serves /path and /path/ without a redirect, rewrites redirects, strips Cookie/Authorization and Set-Cookie, answers only on your host.
         /// </summary>
@@ -70,8 +72,9 @@ namespace LinkyHub.Api
         /// <param name="platform"></param>
         /// <param name="path"> (optional)</param>
         /// <param name="host"> (optional)</param>
+        /// <param name="subpages"> (optional)</param>
         /// <returns>Object</returns>
-        Object SiteProxySnippet(string platform, string? path = default, string? host = default);
+        Object SiteProxySnippet(string platform, string? path = default, string? host = default, bool? subpages = default);
 
         /// <summary>
         /// One ready-made proxy setup for serving the page at a path on your site: nginx, cloudflare-worker, vercel, next, caddy (or iframe). Serves /path and /path/ without a redirect, rewrites redirects, strips Cookie/Authorization and Set-Cookie, answers only on your host.
@@ -83,8 +86,9 @@ namespace LinkyHub.Api
         /// <param name="platform"></param>
         /// <param name="path"> (optional)</param>
         /// <param name="host"> (optional)</param>
+        /// <param name="subpages"> (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        ApiResponse<Object> SiteProxySnippetWithHttpInfo(string platform, string? path = default, string? host = default);
+        ApiResponse<Object> SiteProxySnippetWithHttpInfo(string platform, string? path = default, string? host = default, bool? subpages = default);
         /// <summary>
         /// Set where the page lives on your own site (Pro); search engines are pointed there. An empty siteUrl clears it.
         /// </summary>
@@ -145,9 +149,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="path"> (optional)</param>
+        /// <param name="subpages"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> SiteGetAsync(string? path = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> SiteGetAsync(string? path = default, bool? subpages = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Serving the page on your own site: its address there (the canonical) and ready-made setups. A proxy must send the &#x60;x-linkhub-proxy: 1&#x60; header.
@@ -157,9 +162,10 @@ namespace LinkyHub.Api
         /// </remarks>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="path"> (optional)</param>
+        /// <param name="subpages"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> SiteGetWithHttpInfoAsync(string? path = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> SiteGetWithHttpInfoAsync(string? path = default, bool? subpages = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// One ready-made proxy setup for serving the page at a path on your site: nginx, cloudflare-worker, vercel, next, caddy (or iframe). Serves /path and /path/ without a redirect, rewrites redirects, strips Cookie/Authorization and Set-Cookie, answers only on your host.
         /// </summary>
@@ -170,9 +176,10 @@ namespace LinkyHub.Api
         /// <param name="platform"></param>
         /// <param name="path"> (optional)</param>
         /// <param name="host"> (optional)</param>
+        /// <param name="subpages"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        System.Threading.Tasks.Task<Object> SiteProxySnippetAsync(string platform, string? path = default, string? host = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Object> SiteProxySnippetAsync(string platform, string? path = default, string? host = default, bool? subpages = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// One ready-made proxy setup for serving the page at a path on your site: nginx, cloudflare-worker, vercel, next, caddy (or iframe). Serves /path and /path/ without a redirect, rewrites redirects, strips Cookie/Authorization and Set-Cookie, answers only on your host.
@@ -184,9 +191,10 @@ namespace LinkyHub.Api
         /// <param name="platform"></param>
         /// <param name="path"> (optional)</param>
         /// <param name="host"> (optional)</param>
+        /// <param name="subpages"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> SiteProxySnippetWithHttpInfoAsync(string platform, string? path = default, string? host = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> SiteProxySnippetWithHttpInfoAsync(string platform, string? path = default, string? host = default, bool? subpages = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Set where the page lives on your own site (Pro); search engines are pointed there. An empty siteUrl clears it.
         /// </summary>
@@ -567,10 +575,11 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="path"> (optional)</param>
+        /// <param name="subpages"> (optional)</param>
         /// <returns>Object</returns>
-        public Object SiteGet(string? path = default)
+        public Object SiteGet(string? path = default, bool? subpages = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = SiteGetWithHttpInfo(path);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = SiteGetWithHttpInfo(path, subpages);
             return localVarResponse.Data;
         }
 
@@ -579,8 +588,9 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="path"> (optional)</param>
+        /// <param name="subpages"> (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> SiteGetWithHttpInfo(string? path = default)
+        public LinkyHub.Client.ApiResponse<Object> SiteGetWithHttpInfo(string? path = default, bool? subpages = default)
         {
             LinkyHub.Client.RequestOptions localVarRequestOptions = new LinkyHub.Client.RequestOptions();
 
@@ -601,6 +611,10 @@ namespace LinkyHub.Api
             if (path != null)
             {
                 localVarRequestOptions.QueryParameters.Add(LinkyHub.Client.ClientUtils.ParameterToMultiMap("", "path", path));
+            }
+            if (subpages != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LinkyHub.Client.ClientUtils.ParameterToMultiMap("", "subpages", subpages));
             }
 
             // authentication (personalKey) required
@@ -633,11 +647,12 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="path"> (optional)</param>
+        /// <param name="subpages"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> SiteGetAsync(string? path = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> SiteGetAsync(string? path = default, bool? subpages = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await SiteGetWithHttpInfoAsync(path, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await SiteGetWithHttpInfoAsync(path, subpages, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -646,9 +661,10 @@ namespace LinkyHub.Api
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="path"> (optional)</param>
+        /// <param name="subpages"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> SiteGetWithHttpInfoAsync(string? path = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> SiteGetWithHttpInfoAsync(string? path = default, bool? subpages = default, System.Threading.CancellationToken cancellationToken = default)
         {
 
             LinkyHub.Client.RequestOptions localVarRequestOptions = new LinkyHub.Client.RequestOptions();
@@ -671,6 +687,10 @@ namespace LinkyHub.Api
             if (path != null)
             {
                 localVarRequestOptions.QueryParameters.Add(LinkyHub.Client.ClientUtils.ParameterToMultiMap("", "path", path));
+            }
+            if (subpages != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LinkyHub.Client.ClientUtils.ParameterToMultiMap("", "subpages", subpages));
             }
 
             // authentication (personalKey) required
@@ -706,10 +726,11 @@ namespace LinkyHub.Api
         /// <param name="platform"></param>
         /// <param name="path"> (optional)</param>
         /// <param name="host"> (optional)</param>
+        /// <param name="subpages"> (optional)</param>
         /// <returns>Object</returns>
-        public Object SiteProxySnippet(string platform, string? path = default, string? host = default)
+        public Object SiteProxySnippet(string platform, string? path = default, string? host = default, bool? subpages = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = SiteProxySnippetWithHttpInfo(platform, path, host);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = SiteProxySnippetWithHttpInfo(platform, path, host, subpages);
             return localVarResponse.Data;
         }
 
@@ -720,8 +741,9 @@ namespace LinkyHub.Api
         /// <param name="platform"></param>
         /// <param name="path"> (optional)</param>
         /// <param name="host"> (optional)</param>
+        /// <param name="subpages"> (optional)</param>
         /// <returns>ApiResponse of Object</returns>
-        public LinkyHub.Client.ApiResponse<Object> SiteProxySnippetWithHttpInfo(string platform, string? path = default, string? host = default)
+        public LinkyHub.Client.ApiResponse<Object> SiteProxySnippetWithHttpInfo(string platform, string? path = default, string? host = default, bool? subpages = default)
         {
             // verify the required parameter 'platform' is set
             if (platform == null)
@@ -751,6 +773,10 @@ namespace LinkyHub.Api
             if (host != null)
             {
                 localVarRequestOptions.QueryParameters.Add(LinkyHub.Client.ClientUtils.ParameterToMultiMap("", "host", host));
+            }
+            if (subpages != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LinkyHub.Client.ClientUtils.ParameterToMultiMap("", "subpages", subpages));
             }
 
             // authentication (personalKey) required
@@ -785,11 +811,12 @@ namespace LinkyHub.Api
         /// <param name="platform"></param>
         /// <param name="path"> (optional)</param>
         /// <param name="host"> (optional)</param>
+        /// <param name="subpages"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Object</returns>
-        public async System.Threading.Tasks.Task<Object> SiteProxySnippetAsync(string platform, string? path = default, string? host = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Object> SiteProxySnippetAsync(string platform, string? path = default, string? host = default, bool? subpages = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LinkyHub.Client.ApiResponse<Object> localVarResponse = await SiteProxySnippetWithHttpInfoAsync(platform, path, host, cancellationToken).ConfigureAwait(false);
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await SiteProxySnippetWithHttpInfoAsync(platform, path, host, subpages, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -800,9 +827,10 @@ namespace LinkyHub.Api
         /// <param name="platform"></param>
         /// <param name="path"> (optional)</param>
         /// <param name="host"> (optional)</param>
+        /// <param name="subpages"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
-        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> SiteProxySnippetWithHttpInfoAsync(string platform, string? path = default, string? host = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> SiteProxySnippetWithHttpInfoAsync(string platform, string? path = default, string? host = default, bool? subpages = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'platform' is set
             if (platform == null)
@@ -834,6 +862,10 @@ namespace LinkyHub.Api
             if (host != null)
             {
                 localVarRequestOptions.QueryParameters.Add(LinkyHub.Client.ClientUtils.ParameterToMultiMap("", "host", host));
+            }
+            if (subpages != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LinkyHub.Client.ClientUtils.ParameterToMultiMap("", "subpages", subpages));
             }
 
             // authentication (personalKey) required

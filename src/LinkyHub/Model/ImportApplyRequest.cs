@@ -45,7 +45,12 @@ namespace LinkyHub.Model
         /// </summary>
         /// <param name="links">links (required).</param>
         /// <param name="replaceExisting">replaceExisting (required).</param>
-        public ImportApplyRequest(List<ImportApplyRequestLinksInner> links = default, bool replaceExisting = default)
+        /// <param name="includeSocials">includeSocials.</param>
+        /// <param name="socials">socials.</param>
+        /// <param name="includeTheme">includeTheme.</param>
+        /// <param name="theme">theme.</param>
+        /// <param name="hideImportedLinks">hideImportedLinks.</param>
+        public ImportApplyRequest(List<ImportApplyRequestLinksInner> links = default, bool replaceExisting = default, bool includeSocials = default, List<ImportApplyRequestSocialsInner> socials = default, bool includeTheme = default, ImportApplyRequestTheme theme = default, bool hideImportedLinks = default)
         {
             // to ensure "links" is required (not null)
             if (links == null)
@@ -54,6 +59,11 @@ namespace LinkyHub.Model
             }
             this.Links = links;
             this.ReplaceExisting = replaceExisting;
+            this.IncludeSocials = includeSocials;
+            this.Socials = socials;
+            this.IncludeTheme = includeTheme;
+            this.Theme = theme;
+            this.HideImportedLinks = hideImportedLinks;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -68,6 +78,36 @@ namespace LinkyHub.Model
         /// </summary>
         [DataMember(Name = "replaceExisting", IsRequired = true, EmitDefaultValue = true)]
         public bool ReplaceExisting { get; set; }
+
+        /// <summary>
+        /// Gets or Sets IncludeSocials
+        /// </summary>
+        [DataMember(Name = "includeSocials", EmitDefaultValue = true)]
+        public bool IncludeSocials { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Socials
+        /// </summary>
+        [DataMember(Name = "socials", EmitDefaultValue = false)]
+        public List<ImportApplyRequestSocialsInner> Socials { get; set; }
+
+        /// <summary>
+        /// Gets or Sets IncludeTheme
+        /// </summary>
+        [DataMember(Name = "includeTheme", EmitDefaultValue = true)]
+        public bool IncludeTheme { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Theme
+        /// </summary>
+        [DataMember(Name = "theme", EmitDefaultValue = false)]
+        public ImportApplyRequestTheme Theme { get; set; }
+
+        /// <summary>
+        /// Gets or Sets HideImportedLinks
+        /// </summary>
+        [DataMember(Name = "hideImportedLinks", EmitDefaultValue = true)]
+        public bool HideImportedLinks { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -85,6 +125,11 @@ namespace LinkyHub.Model
             sb.Append("class ImportApplyRequest {\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
             sb.Append("  ReplaceExisting: ").Append(ReplaceExisting).Append("\n");
+            sb.Append("  IncludeSocials: ").Append(IncludeSocials).Append("\n");
+            sb.Append("  Socials: ").Append(Socials).Append("\n");
+            sb.Append("  IncludeTheme: ").Append(IncludeTheme).Append("\n");
+            sb.Append("  Theme: ").Append(Theme).Append("\n");
+            sb.Append("  HideImportedLinks: ").Append(HideImportedLinks).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

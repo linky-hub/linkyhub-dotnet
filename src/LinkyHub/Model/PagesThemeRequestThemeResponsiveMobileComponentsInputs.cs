@@ -156,19 +156,23 @@ namespace LinkyHub.Model
         /// <param name="text">Text.</param>
         /// <param name="placeholder">Placeholder.</param>
         /// <param name="borderColor">Border colour.</param>
-        /// <param name="borderWidth">Border width (px).</param>
+        /// <param name="borderWidth">Border width (px, 0 to 8).</param>
         /// <param name="borderStyle">Border style.</param>
-        /// <param name="radius">Radius (px).</param>
-        /// <param name="paddingY">Padding (vertical) (px).</param>
-        /// <param name="paddingX">Padding (horizontal) (px).</param>
+        /// <param name="radius">Radius (px, 0 to 40).</param>
+        /// <param name="paddingY">Padding (vertical) (px, 0 to 32).</param>
+        /// <param name="paddingX">Padding (horizontal) (px, 0 to 40).</param>
         /// <param name="focusColor">Focus ring colour.</param>
-        /// <param name="focusWidth">Focus ring width (px).</param>
-        /// <param name="focusOffset">Focus ring offset (px).</param>
+        /// <param name="focusWidth">Focus ring width (px, 0 to 8).</param>
+        /// <param name="focusOffset">Focus ring offset (px, -4 to 8).</param>
         /// <param name="shadow">Shadow.</param>
-        /// <param name="blur">Glass blur (px).</param>
+        /// <param name="blur">Glass blur (px, 0 to 40).</param>
         /// <param name="errorColor">Error colour.</param>
         /// <param name="scheme">Date/time picker scheme.</param>
-        public PagesThemeRequestThemeResponsiveMobileComponentsInputs(string bg = default, string text = default, string placeholder = default, string borderColor = default, int borderWidth = default, BorderStyleEnum? borderStyle = default, int radius = default, int paddingY = default, int paddingX = default, string focusColor = default, int focusWidth = default, int focusOffset = default, ShadowEnum? shadow = default, int blur = default, string errorColor = default, SchemeEnum? scheme = default)
+        /// <param name="fontSize">Text size (px, 12 to 20).</param>
+        /// <param name="hoverBorderColor">Border colour on hover.</param>
+        /// <param name="labelColor">Label colour.</param>
+        /// <param name="labelSize">Label size (px, 10 to 18).</param>
+        public PagesThemeRequestThemeResponsiveMobileComponentsInputs(string bg = default, string text = default, string placeholder = default, string borderColor = default, int borderWidth = default, BorderStyleEnum? borderStyle = default, int radius = default, int paddingY = default, int paddingX = default, string focusColor = default, int focusWidth = default, int focusOffset = default, ShadowEnum? shadow = default, int blur = default, string errorColor = default, SchemeEnum? scheme = default, int fontSize = default, string hoverBorderColor = default, string labelColor = default, int labelSize = default)
         {
             this.Bg = bg;
             this.Text = text;
@@ -186,6 +190,10 @@ namespace LinkyHub.Model
             this.Blur = blur;
             this.ErrorColor = errorColor;
             this.Scheme = scheme;
+            this.FontSize = fontSize;
+            this.HoverBorderColor = hoverBorderColor;
+            this.LabelColor = labelColor;
+            this.LabelSize = labelSize;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -218,30 +226,30 @@ namespace LinkyHub.Model
         public string BorderColor { get; set; }
 
         /// <summary>
-        /// Border width (px)
+        /// Border width (px, 0 to 8)
         /// </summary>
-        /// <value>Border width (px)</value>
+        /// <value>Border width (px, 0 to 8)</value>
         [DataMember(Name = "borderWidth", EmitDefaultValue = false)]
         public int BorderWidth { get; set; }
 
         /// <summary>
-        /// Radius (px)
+        /// Radius (px, 0 to 40)
         /// </summary>
-        /// <value>Radius (px)</value>
+        /// <value>Radius (px, 0 to 40)</value>
         [DataMember(Name = "radius", EmitDefaultValue = false)]
         public int Radius { get; set; }
 
         /// <summary>
-        /// Padding (vertical) (px)
+        /// Padding (vertical) (px, 0 to 32)
         /// </summary>
-        /// <value>Padding (vertical) (px)</value>
+        /// <value>Padding (vertical) (px, 0 to 32)</value>
         [DataMember(Name = "paddingY", EmitDefaultValue = false)]
         public int PaddingY { get; set; }
 
         /// <summary>
-        /// Padding (horizontal) (px)
+        /// Padding (horizontal) (px, 0 to 40)
         /// </summary>
-        /// <value>Padding (horizontal) (px)</value>
+        /// <value>Padding (horizontal) (px, 0 to 40)</value>
         [DataMember(Name = "paddingX", EmitDefaultValue = false)]
         public int PaddingX { get; set; }
 
@@ -253,23 +261,23 @@ namespace LinkyHub.Model
         public string FocusColor { get; set; }
 
         /// <summary>
-        /// Focus ring width (px)
+        /// Focus ring width (px, 0 to 8)
         /// </summary>
-        /// <value>Focus ring width (px)</value>
+        /// <value>Focus ring width (px, 0 to 8)</value>
         [DataMember(Name = "focusWidth", EmitDefaultValue = false)]
         public int FocusWidth { get; set; }
 
         /// <summary>
-        /// Focus ring offset (px)
+        /// Focus ring offset (px, -4 to 8)
         /// </summary>
-        /// <value>Focus ring offset (px)</value>
+        /// <value>Focus ring offset (px, -4 to 8)</value>
         [DataMember(Name = "focusOffset", EmitDefaultValue = false)]
         public int FocusOffset { get; set; }
 
         /// <summary>
-        /// Glass blur (px)
+        /// Glass blur (px, 0 to 40)
         /// </summary>
-        /// <value>Glass blur (px)</value>
+        /// <value>Glass blur (px, 0 to 40)</value>
         [DataMember(Name = "blur", EmitDefaultValue = false)]
         public int Blur { get; set; }
 
@@ -279,6 +287,34 @@ namespace LinkyHub.Model
         /// <value>Error colour</value>
         [DataMember(Name = "errorColor", EmitDefaultValue = false)]
         public string ErrorColor { get; set; }
+
+        /// <summary>
+        /// Text size (px, 12 to 20)
+        /// </summary>
+        /// <value>Text size (px, 12 to 20)</value>
+        [DataMember(Name = "fontSize", EmitDefaultValue = false)]
+        public int FontSize { get; set; }
+
+        /// <summary>
+        /// Border colour on hover
+        /// </summary>
+        /// <value>Border colour on hover</value>
+        [DataMember(Name = "hoverBorderColor", EmitDefaultValue = false)]
+        public string HoverBorderColor { get; set; }
+
+        /// <summary>
+        /// Label colour
+        /// </summary>
+        /// <value>Label colour</value>
+        [DataMember(Name = "labelColor", EmitDefaultValue = false)]
+        public string LabelColor { get; set; }
+
+        /// <summary>
+        /// Label size (px, 10 to 18)
+        /// </summary>
+        /// <value>Label size (px, 10 to 18)</value>
+        [DataMember(Name = "labelSize", EmitDefaultValue = false)]
+        public int LabelSize { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -310,6 +346,10 @@ namespace LinkyHub.Model
             sb.Append("  Blur: ").Append(Blur).Append("\n");
             sb.Append("  ErrorColor: ").Append(ErrorColor).Append("\n");
             sb.Append("  Scheme: ").Append(Scheme).Append("\n");
+            sb.Append("  FontSize: ").Append(FontSize).Append("\n");
+            sb.Append("  HoverBorderColor: ").Append(HoverBorderColor).Append("\n");
+            sb.Append("  LabelColor: ").Append(LabelColor).Append("\n");
+            sb.Append("  LabelSize: ").Append(LabelSize).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -331,6 +371,66 @@ namespace LinkyHub.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Bg (string) maxLength
+            if (this.Bg != null && this.Bg.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for Bg, length must be less than 120.", new [] { "Bg" });
+            }
+
+            if (this.Bg != null) {
+                // Bg (string) pattern
+                Regex regexBg = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexBg.Match(this.Bg).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Bg, must match a pattern of " + regexBg, new [] { "Bg" });
+                }
+            }
+
+            // Text (string) maxLength
+            if (this.Text != null && this.Text.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for Text, length must be less than 120.", new [] { "Text" });
+            }
+
+            if (this.Text != null) {
+                // Text (string) pattern
+                Regex regexText = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexText.Match(this.Text).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Text, must match a pattern of " + regexText, new [] { "Text" });
+                }
+            }
+
+            // Placeholder (string) maxLength
+            if (this.Placeholder != null && this.Placeholder.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for Placeholder, length must be less than 120.", new [] { "Placeholder" });
+            }
+
+            if (this.Placeholder != null) {
+                // Placeholder (string) pattern
+                Regex regexPlaceholder = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexPlaceholder.Match(this.Placeholder).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Placeholder, must match a pattern of " + regexPlaceholder, new [] { "Placeholder" });
+                }
+            }
+
+            // BorderColor (string) maxLength
+            if (this.BorderColor != null && this.BorderColor.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for BorderColor, length must be less than 120.", new [] { "BorderColor" });
+            }
+
+            if (this.BorderColor != null) {
+                // BorderColor (string) pattern
+                Regex regexBorderColor = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexBorderColor.Match(this.BorderColor).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for BorderColor, must match a pattern of " + regexBorderColor, new [] { "BorderColor" });
+                }
+            }
+
             // BorderWidth (int) maximum
             if (this.BorderWidth > (int)8)
             {
@@ -379,6 +479,21 @@ namespace LinkyHub.Model
                 yield return new ValidationResult("Invalid value for PaddingX, must be a value greater than or equal to 0.", new [] { "PaddingX" });
             }
 
+            // FocusColor (string) maxLength
+            if (this.FocusColor != null && this.FocusColor.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for FocusColor, length must be less than 120.", new [] { "FocusColor" });
+            }
+
+            if (this.FocusColor != null) {
+                // FocusColor (string) pattern
+                Regex regexFocusColor = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexFocusColor.Match(this.FocusColor).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for FocusColor, must match a pattern of " + regexFocusColor, new [] { "FocusColor" });
+                }
+            }
+
             // FocusWidth (int) maximum
             if (this.FocusWidth > (int)8)
             {
@@ -413,6 +528,75 @@ namespace LinkyHub.Model
             if (this.Blur < (int)0)
             {
                 yield return new ValidationResult("Invalid value for Blur, must be a value greater than or equal to 0.", new [] { "Blur" });
+            }
+
+            // ErrorColor (string) maxLength
+            if (this.ErrorColor != null && this.ErrorColor.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for ErrorColor, length must be less than 120.", new [] { "ErrorColor" });
+            }
+
+            if (this.ErrorColor != null) {
+                // ErrorColor (string) pattern
+                Regex regexErrorColor = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexErrorColor.Match(this.ErrorColor).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ErrorColor, must match a pattern of " + regexErrorColor, new [] { "ErrorColor" });
+                }
+            }
+
+            // FontSize (int) maximum
+            if (this.FontSize > (int)20)
+            {
+                yield return new ValidationResult("Invalid value for FontSize, must be a value less than or equal to 20.", new [] { "FontSize" });
+            }
+
+            // FontSize (int) minimum
+            if (this.FontSize < (int)12)
+            {
+                yield return new ValidationResult("Invalid value for FontSize, must be a value greater than or equal to 12.", new [] { "FontSize" });
+            }
+
+            // HoverBorderColor (string) maxLength
+            if (this.HoverBorderColor != null && this.HoverBorderColor.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for HoverBorderColor, length must be less than 120.", new [] { "HoverBorderColor" });
+            }
+
+            if (this.HoverBorderColor != null) {
+                // HoverBorderColor (string) pattern
+                Regex regexHoverBorderColor = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexHoverBorderColor.Match(this.HoverBorderColor).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for HoverBorderColor, must match a pattern of " + regexHoverBorderColor, new [] { "HoverBorderColor" });
+                }
+            }
+
+            // LabelColor (string) maxLength
+            if (this.LabelColor != null && this.LabelColor.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for LabelColor, length must be less than 120.", new [] { "LabelColor" });
+            }
+
+            if (this.LabelColor != null) {
+                // LabelColor (string) pattern
+                Regex regexLabelColor = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexLabelColor.Match(this.LabelColor).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LabelColor, must match a pattern of " + regexLabelColor, new [] { "LabelColor" });
+                }
+            }
+
+            // LabelSize (int) maximum
+            if (this.LabelSize > (int)18)
+            {
+                yield return new ValidationResult("Invalid value for LabelSize, must be a value less than or equal to 18.", new [] { "LabelSize" });
+            }
+
+            // LabelSize (int) minimum
+            if (this.LabelSize < (int)10)
+            {
+                yield return new ValidationResult("Invalid value for LabelSize, must be a value greater than or equal to 10.", new [] { "LabelSize" });
             }
 
             yield break;

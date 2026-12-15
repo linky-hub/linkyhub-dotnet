@@ -33,9 +33,75 @@ namespace LinkyHub.Model
     public partial class PagesThemeRequestThemeResponsiveMobileComponentsPage : IValidatableObject
     {
         /// <summary>
-        /// Scrollbar
+        /// Focus ring style (app &#x3D; the built-in indigo)
         /// </summary>
-        /// <value>Scrollbar</value>
+        /// <value>Focus ring style (app &#x3D; the built-in indigo)</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum FocusStyleEnum
+        {
+            /// <summary>
+            /// Enum App for value: app
+            /// </summary>
+            [EnumMember(Value = "app")]
+            App = 1,
+
+            /// <summary>
+            /// Enum Accent for value: accent
+            /// </summary>
+            [EnumMember(Value = "accent")]
+            Accent = 2,
+
+            /// <summary>
+            /// Enum Ring for value: ring
+            /// </summary>
+            [EnumMember(Value = "ring")]
+            Ring = 3,
+
+            /// <summary>
+            /// Enum Glow for value: glow
+            /// </summary>
+            [EnumMember(Value = "glow")]
+            Glow = 4
+        }
+
+
+        /// <summary>
+        /// Focus ring style (app &#x3D; the built-in indigo)
+        /// </summary>
+        /// <value>Focus ring style (app &#x3D; the built-in indigo)</value>
+        [DataMember(Name = "focusStyle", EmitDefaultValue = false)]
+        public FocusStyleEnum? FocusStyle { get; set; }
+        /// <summary>
+        /// Show the focus ring on click too (not only keyboard)
+        /// </summary>
+        /// <value>Show the focus ring on click too (not only keyboard)</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum FocusOnClickEnum
+        {
+            /// <summary>
+            /// Enum Off for value: off
+            /// </summary>
+            [EnumMember(Value = "off")]
+            Off = 1,
+
+            /// <summary>
+            /// Enum On for value: on
+            /// </summary>
+            [EnumMember(Value = "on")]
+            On = 2
+        }
+
+
+        /// <summary>
+        /// Show the focus ring on click too (not only keyboard)
+        /// </summary>
+        /// <value>Show the focus ring on click too (not only keyboard)</value>
+        [DataMember(Name = "focusOnClick", EmitDefaultValue = false)]
+        public FocusOnClickEnum? FocusOnClick { get; set; }
+        /// <summary>
+        /// Page scrollbar
+        /// </summary>
+        /// <value>Page scrollbar</value>
         [JsonConverter(typeof(StringEnumConverter))]
         public enum ScrollbarEnum
         {
@@ -60,9 +126,9 @@ namespace LinkyHub.Model
 
 
         /// <summary>
-        /// Scrollbar
+        /// Page scrollbar
         /// </summary>
-        /// <value>Scrollbar</value>
+        /// <value>Page scrollbar</value>
         [DataMember(Name = "scrollbar", EmitDefaultValue = false)]
         public ScrollbarEnum? Scrollbar { get; set; }
         /// <summary>
@@ -159,25 +225,29 @@ namespace LinkyHub.Model
         /// Initializes a new instance of the <see cref="PagesThemeRequestThemeResponsiveMobileComponentsPage" /> class.
         /// </summary>
         /// <param name="focusColor">Focus ring colour.</param>
-        /// <param name="focusWidth">Focus ring width (px).</param>
-        /// <param name="focusOffset">Focus ring offset (px).</param>
+        /// <param name="focusWidth">Focus ring width (px, 0 to 6).</param>
+        /// <param name="focusOffset">Focus ring offset (px, -2 to 8).</param>
+        /// <param name="focusStyle">Focus ring style (app &#x3D; the built-in indigo).</param>
+        /// <param name="focusOnClick">Show the focus ring on click too (not only keyboard).</param>
         /// <param name="selectionBg">Selection background.</param>
         /// <param name="selectionText">Selection text.</param>
         /// <param name="caret">Caret.</param>
-        /// <param name="scrollbar">Scrollbar.</param>
-        /// <param name="scrollbarWidth">Scrollbar width (px).</param>
-        /// <param name="scrollbarTrack">Scrollbar track.</param>
-        /// <param name="scrollbarThumb">Scrollbar thumb.</param>
-        /// <param name="scrollbarRadius">Scrollbar radius (px).</param>
+        /// <param name="scrollbar">Page scrollbar.</param>
+        /// <param name="scrollbarWidth">Page scrollbar width (px, 2 to 20).</param>
+        /// <param name="scrollbarTrack">Page scrollbar track.</param>
+        /// <param name="scrollbarThumb">Page scrollbar thumb.</param>
+        /// <param name="scrollbarRadius">Page scrollbar radius (px, 0 to 12).</param>
         /// <param name="linkColor">Link colour.</param>
         /// <param name="linkHoverColor">Link hover colour.</param>
         /// <param name="linkUnderline">Link underline.</param>
         /// <param name="cursor">Cursor.</param>
-        public PagesThemeRequestThemeResponsiveMobileComponentsPage(string focusColor = default, int focusWidth = default, int focusOffset = default, string selectionBg = default, string selectionText = default, string caret = default, ScrollbarEnum? scrollbar = default, int scrollbarWidth = default, string scrollbarTrack = default, string scrollbarThumb = default, int scrollbarRadius = default, string linkColor = default, string linkHoverColor = default, LinkUnderlineEnum? linkUnderline = default, CursorEnum? cursor = default)
+        public PagesThemeRequestThemeResponsiveMobileComponentsPage(string focusColor = default, int focusWidth = default, int focusOffset = default, FocusStyleEnum? focusStyle = default, FocusOnClickEnum? focusOnClick = default, string selectionBg = default, string selectionText = default, string caret = default, ScrollbarEnum? scrollbar = default, int scrollbarWidth = default, string scrollbarTrack = default, string scrollbarThumb = default, int scrollbarRadius = default, string linkColor = default, string linkHoverColor = default, LinkUnderlineEnum? linkUnderline = default, CursorEnum? cursor = default)
         {
             this.FocusColor = focusColor;
             this.FocusWidth = focusWidth;
             this.FocusOffset = focusOffset;
+            this.FocusStyle = focusStyle;
+            this.FocusOnClick = focusOnClick;
             this.SelectionBg = selectionBg;
             this.SelectionText = selectionText;
             this.Caret = caret;
@@ -201,16 +271,16 @@ namespace LinkyHub.Model
         public string FocusColor { get; set; }
 
         /// <summary>
-        /// Focus ring width (px)
+        /// Focus ring width (px, 0 to 6)
         /// </summary>
-        /// <value>Focus ring width (px)</value>
+        /// <value>Focus ring width (px, 0 to 6)</value>
         [DataMember(Name = "focusWidth", EmitDefaultValue = false)]
         public int FocusWidth { get; set; }
 
         /// <summary>
-        /// Focus ring offset (px)
+        /// Focus ring offset (px, -2 to 8)
         /// </summary>
-        /// <value>Focus ring offset (px)</value>
+        /// <value>Focus ring offset (px, -2 to 8)</value>
         [DataMember(Name = "focusOffset", EmitDefaultValue = false)]
         public int FocusOffset { get; set; }
 
@@ -236,30 +306,30 @@ namespace LinkyHub.Model
         public string Caret { get; set; }
 
         /// <summary>
-        /// Scrollbar width (px)
+        /// Page scrollbar width (px, 2 to 20)
         /// </summary>
-        /// <value>Scrollbar width (px)</value>
+        /// <value>Page scrollbar width (px, 2 to 20)</value>
         [DataMember(Name = "scrollbarWidth", EmitDefaultValue = false)]
         public int ScrollbarWidth { get; set; }
 
         /// <summary>
-        /// Scrollbar track
+        /// Page scrollbar track
         /// </summary>
-        /// <value>Scrollbar track</value>
+        /// <value>Page scrollbar track</value>
         [DataMember(Name = "scrollbarTrack", EmitDefaultValue = false)]
         public string ScrollbarTrack { get; set; }
 
         /// <summary>
-        /// Scrollbar thumb
+        /// Page scrollbar thumb
         /// </summary>
-        /// <value>Scrollbar thumb</value>
+        /// <value>Page scrollbar thumb</value>
         [DataMember(Name = "scrollbarThumb", EmitDefaultValue = false)]
         public string ScrollbarThumb { get; set; }
 
         /// <summary>
-        /// Scrollbar radius (px)
+        /// Page scrollbar radius (px, 0 to 12)
         /// </summary>
-        /// <value>Scrollbar radius (px)</value>
+        /// <value>Page scrollbar radius (px, 0 to 12)</value>
         [DataMember(Name = "scrollbarRadius", EmitDefaultValue = false)]
         public int ScrollbarRadius { get; set; }
 
@@ -294,6 +364,8 @@ namespace LinkyHub.Model
             sb.Append("  FocusColor: ").Append(FocusColor).Append("\n");
             sb.Append("  FocusWidth: ").Append(FocusWidth).Append("\n");
             sb.Append("  FocusOffset: ").Append(FocusOffset).Append("\n");
+            sb.Append("  FocusStyle: ").Append(FocusStyle).Append("\n");
+            sb.Append("  FocusOnClick: ").Append(FocusOnClick).Append("\n");
             sb.Append("  SelectionBg: ").Append(SelectionBg).Append("\n");
             sb.Append("  SelectionText: ").Append(SelectionText).Append("\n");
             sb.Append("  Caret: ").Append(Caret).Append("\n");
@@ -327,6 +399,21 @@ namespace LinkyHub.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // FocusColor (string) maxLength
+            if (this.FocusColor != null && this.FocusColor.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for FocusColor, length must be less than 120.", new [] { "FocusColor" });
+            }
+
+            if (this.FocusColor != null) {
+                // FocusColor (string) pattern
+                Regex regexFocusColor = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexFocusColor.Match(this.FocusColor).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for FocusColor, must match a pattern of " + regexFocusColor, new [] { "FocusColor" });
+                }
+            }
+
             // FocusWidth (int) maximum
             if (this.FocusWidth > (int)6)
             {
@@ -351,6 +438,51 @@ namespace LinkyHub.Model
                 yield return new ValidationResult("Invalid value for FocusOffset, must be a value greater than or equal to -2.", new [] { "FocusOffset" });
             }
 
+            // SelectionBg (string) maxLength
+            if (this.SelectionBg != null && this.SelectionBg.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for SelectionBg, length must be less than 120.", new [] { "SelectionBg" });
+            }
+
+            if (this.SelectionBg != null) {
+                // SelectionBg (string) pattern
+                Regex regexSelectionBg = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexSelectionBg.Match(this.SelectionBg).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for SelectionBg, must match a pattern of " + regexSelectionBg, new [] { "SelectionBg" });
+                }
+            }
+
+            // SelectionText (string) maxLength
+            if (this.SelectionText != null && this.SelectionText.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for SelectionText, length must be less than 120.", new [] { "SelectionText" });
+            }
+
+            if (this.SelectionText != null) {
+                // SelectionText (string) pattern
+                Regex regexSelectionText = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexSelectionText.Match(this.SelectionText).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for SelectionText, must match a pattern of " + regexSelectionText, new [] { "SelectionText" });
+                }
+            }
+
+            // Caret (string) maxLength
+            if (this.Caret != null && this.Caret.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for Caret, length must be less than 120.", new [] { "Caret" });
+            }
+
+            if (this.Caret != null) {
+                // Caret (string) pattern
+                Regex regexCaret = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexCaret.Match(this.Caret).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Caret, must match a pattern of " + regexCaret, new [] { "Caret" });
+                }
+            }
+
             // ScrollbarWidth (int) maximum
             if (this.ScrollbarWidth > (int)20)
             {
@@ -363,6 +495,36 @@ namespace LinkyHub.Model
                 yield return new ValidationResult("Invalid value for ScrollbarWidth, must be a value greater than or equal to 2.", new [] { "ScrollbarWidth" });
             }
 
+            // ScrollbarTrack (string) maxLength
+            if (this.ScrollbarTrack != null && this.ScrollbarTrack.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for ScrollbarTrack, length must be less than 120.", new [] { "ScrollbarTrack" });
+            }
+
+            if (this.ScrollbarTrack != null) {
+                // ScrollbarTrack (string) pattern
+                Regex regexScrollbarTrack = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexScrollbarTrack.Match(this.ScrollbarTrack).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ScrollbarTrack, must match a pattern of " + regexScrollbarTrack, new [] { "ScrollbarTrack" });
+                }
+            }
+
+            // ScrollbarThumb (string) maxLength
+            if (this.ScrollbarThumb != null && this.ScrollbarThumb.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for ScrollbarThumb, length must be less than 120.", new [] { "ScrollbarThumb" });
+            }
+
+            if (this.ScrollbarThumb != null) {
+                // ScrollbarThumb (string) pattern
+                Regex regexScrollbarThumb = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexScrollbarThumb.Match(this.ScrollbarThumb).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ScrollbarThumb, must match a pattern of " + regexScrollbarThumb, new [] { "ScrollbarThumb" });
+                }
+            }
+
             // ScrollbarRadius (int) maximum
             if (this.ScrollbarRadius > (int)12)
             {
@@ -373,6 +535,36 @@ namespace LinkyHub.Model
             if (this.ScrollbarRadius < (int)0)
             {
                 yield return new ValidationResult("Invalid value for ScrollbarRadius, must be a value greater than or equal to 0.", new [] { "ScrollbarRadius" });
+            }
+
+            // LinkColor (string) maxLength
+            if (this.LinkColor != null && this.LinkColor.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for LinkColor, length must be less than 120.", new [] { "LinkColor" });
+            }
+
+            if (this.LinkColor != null) {
+                // LinkColor (string) pattern
+                Regex regexLinkColor = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexLinkColor.Match(this.LinkColor).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LinkColor, must match a pattern of " + regexLinkColor, new [] { "LinkColor" });
+                }
+            }
+
+            // LinkHoverColor (string) maxLength
+            if (this.LinkHoverColor != null && this.LinkHoverColor.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for LinkHoverColor, length must be less than 120.", new [] { "LinkHoverColor" });
+            }
+
+            if (this.LinkHoverColor != null) {
+                // LinkHoverColor (string) pattern
+                Regex regexLinkHoverColor = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexLinkHoverColor.Match(this.LinkHoverColor).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LinkHoverColor, must match a pattern of " + regexLinkHoverColor, new [] { "LinkHoverColor" });
+                }
             }
 
             yield break;

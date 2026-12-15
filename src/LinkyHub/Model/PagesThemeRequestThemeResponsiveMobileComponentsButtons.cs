@@ -33,6 +33,33 @@ namespace LinkyHub.Model
     public partial class PagesThemeRequestThemeResponsiveMobileComponentsButtons : IValidatableObject
     {
         /// <summary>
+        /// Link blocks use this padding
+        /// </summary>
+        /// <value>Link blocks use this padding</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum LinkPaddingEnum
+        {
+            /// <summary>
+            /// Enum Preset for value: preset
+            /// </summary>
+            [EnumMember(Value = "preset")]
+            Preset = 1,
+
+            /// <summary>
+            /// Enum Theme for value: theme
+            /// </summary>
+            [EnumMember(Value = "theme")]
+            Theme = 2
+        }
+
+
+        /// <summary>
+        /// Link blocks use this padding
+        /// </summary>
+        /// <value>Link blocks use this padding</value>
+        [DataMember(Name = "linkPadding", EmitDefaultValue = false)]
+        public LinkPaddingEnum? LinkPadding { get; set; }
+        /// <summary>
         /// Shadow
         /// </summary>
         /// <value>Shadow</value>
@@ -156,15 +183,226 @@ namespace LinkyHub.Model
         [DataMember(Name = "textCase", EmitDefaultValue = false)]
         public TextCaseEnum? TextCase { get; set; }
         /// <summary>
+        /// Primary text auto-contrast (black or white, whichever reads best on the button colour; overrides Primary text)
+        /// </summary>
+        /// <value>Primary text auto-contrast (black or white, whichever reads best on the button colour; overrides Primary text)</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum AutoTextEnum
+        {
+            /// <summary>
+            /// Enum On for value: on
+            /// </summary>
+            [EnumMember(Value = "on")]
+            On = 1,
+
+            /// <summary>
+            /// Enum Off for value: off
+            /// </summary>
+            [EnumMember(Value = "off")]
+            Off = 2
+        }
+
+
+        /// <summary>
+        /// Primary text auto-contrast (black or white, whichever reads best on the button colour; overrides Primary text)
+        /// </summary>
+        /// <value>Primary text auto-contrast (black or white, whichever reads best on the button colour; overrides Primary text)</value>
+        [DataMember(Name = "autoText", EmitDefaultValue = false)]
+        public AutoTextEnum? AutoText { get; set; }
+        /// <summary>
+        /// Hover
+        /// </summary>
+        /// <value>Hover</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum HoverEnum
+        {
+            /// <summary>
+            /// Enum Brighten for value: brighten
+            /// </summary>
+            [EnumMember(Value = "brighten")]
+            Brighten = 1,
+
+            /// <summary>
+            /// Enum Darken for value: darken
+            /// </summary>
+            [EnumMember(Value = "darken")]
+            Darken = 2,
+
+            /// <summary>
+            /// Enum Lift for value: lift
+            /// </summary>
+            [EnumMember(Value = "lift")]
+            Lift = 3,
+
+            /// <summary>
+            /// Enum Scale for value: scale
+            /// </summary>
+            [EnumMember(Value = "scale")]
+            Scale = 4,
+
+            /// <summary>
+            /// Enum None for value: none
+            /// </summary>
+            [EnumMember(Value = "none")]
+            None = 5
+        }
+
+
+        /// <summary>
+        /// Hover
+        /// </summary>
+        /// <value>Hover</value>
+        [DataMember(Name = "hover", EmitDefaultValue = false)]
+        public HoverEnum? Hover { get; set; }
+        /// <summary>
+        /// Link blocks use this hover/press too
+        /// </summary>
+        /// <value>Link blocks use this hover/press too</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum LinkHoverEnum
+        {
+            /// <summary>
+            /// Enum Off for value: off
+            /// </summary>
+            [EnumMember(Value = "off")]
+            Off = 1,
+
+            /// <summary>
+            /// Enum On for value: on
+            /// </summary>
+            [EnumMember(Value = "on")]
+            On = 2
+        }
+
+
+        /// <summary>
+        /// Link blocks use this hover/press too
+        /// </summary>
+        /// <value>Link blocks use this hover/press too</value>
+        [DataMember(Name = "linkHover", EmitDefaultValue = false)]
+        public LinkHoverEnum? LinkHover { get; set; }
+        /// <summary>
+        /// Link \&quot;Copied\&quot; feedback
+        /// </summary>
+        /// <value>Link \&quot;Copied\&quot; feedback</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum FeedbackStyleEnum
+        {
+            /// <summary>
+            /// Enum Overlay for value: overlay
+            /// </summary>
+            [EnumMember(Value = "overlay")]
+            Overlay = 1,
+
+            /// <summary>
+            /// Enum ReplaceText for value: replaceText
+            /// </summary>
+            [EnumMember(Value = "replaceText")]
+            ReplaceText = 2,
+
+            /// <summary>
+            /// Enum Toast for value: toast
+            /// </summary>
+            [EnumMember(Value = "toast")]
+            Toast = 3
+        }
+
+
+        /// <summary>
+        /// Link \&quot;Copied\&quot; feedback
+        /// </summary>
+        /// <value>Link \&quot;Copied\&quot; feedback</value>
+        [DataMember(Name = "feedbackStyle", EmitDefaultValue = false)]
+        public FeedbackStyleEnum? FeedbackStyle { get; set; }
+        /// <summary>
+        /// Hover/press easing
+        /// </summary>
+        /// <value>Hover/press easing</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum TransitionEaseEnum
+        {
+            /// <summary>
+            /// Enum Ease for value: ease
+            /// </summary>
+            [EnumMember(Value = "ease")]
+            Ease = 1,
+
+            /// <summary>
+            /// Enum EaseOut for value: ease-out
+            /// </summary>
+            [EnumMember(Value = "ease-out")]
+            EaseOut = 2,
+
+            /// <summary>
+            /// Enum EaseInOut for value: ease-in-out
+            /// </summary>
+            [EnumMember(Value = "ease-in-out")]
+            EaseInOut = 3,
+
+            /// <summary>
+            /// Enum Linear for value: linear
+            /// </summary>
+            [EnumMember(Value = "linear")]
+            Linear = 4,
+
+            /// <summary>
+            /// Enum Spring for value: spring
+            /// </summary>
+            [EnumMember(Value = "spring")]
+            Spring = 5
+        }
+
+
+        /// <summary>
+        /// Hover/press easing
+        /// </summary>
+        /// <value>Hover/press easing</value>
+        [DataMember(Name = "transitionEase", EmitDefaultValue = false)]
+        public TransitionEaseEnum? TransitionEase { get; set; }
+        /// <summary>
+        /// While submitting
+        /// </summary>
+        /// <value>While submitting</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum LoadingStyleEnum
+        {
+            /// <summary>
+            /// Enum Text for value: text
+            /// </summary>
+            [EnumMember(Value = "text")]
+            Text = 1,
+
+            /// <summary>
+            /// Enum Spinner for value: spinner
+            /// </summary>
+            [EnumMember(Value = "spinner")]
+            Spinner = 2,
+
+            /// <summary>
+            /// Enum Spinnertext for value: spinner+text
+            /// </summary>
+            [EnumMember(Value = "spinner+text")]
+            Spinnertext = 3
+        }
+
+
+        /// <summary>
+        /// While submitting
+        /// </summary>
+        /// <value>While submitting</value>
+        [DataMember(Name = "loadingStyle", EmitDefaultValue = false)]
+        public LoadingStyleEnum? LoadingStyle { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="PagesThemeRequestThemeResponsiveMobileComponentsButtons" /> class.
         /// </summary>
         /// <param name="primaryBg">Primary background.</param>
         /// <param name="primaryText">Primary text.</param>
         /// <param name="primaryBorder">Primary border.</param>
-        /// <param name="borderWidth">Border width (px).</param>
-        /// <param name="radius">Radius (px).</param>
-        /// <param name="paddingY">Padding (vertical) (px).</param>
-        /// <param name="paddingX">Padding (horizontal) (px).</param>
+        /// <param name="borderWidth">Border width (px, 0 to 6).</param>
+        /// <param name="radius">Radius (px, 0 to 40).</param>
+        /// <param name="paddingY">Padding (vertical) (px, 0 to 32).</param>
+        /// <param name="paddingX">Padding (horizontal) (px, 0 to 48).</param>
+        /// <param name="linkPadding">Link blocks use this padding.</param>
         /// <param name="shadow">Shadow.</param>
         /// <param name="weight">Weight.</param>
         /// <param name="textCase">Text case.</param>
@@ -172,7 +410,22 @@ namespace LinkyHub.Model
         /// <param name="secondaryText">Secondary text.</param>
         /// <param name="secondaryBorder">Secondary border.</param>
         /// <param name="ghostText">Ghost text.</param>
-        public PagesThemeRequestThemeResponsiveMobileComponentsButtons(string primaryBg = default, string primaryText = default, string primaryBorder = default, int borderWidth = default, int radius = default, int paddingY = default, int paddingX = default, ShadowEnum? shadow = default, WeightEnum? weight = default, TextCaseEnum? textCase = default, string secondaryBg = default, string secondaryText = default, string secondaryBorder = default, string ghostText = default)
+        /// <param name="autoText">Primary text auto-contrast (black or white, whichever reads best on the button colour; overrides Primary text).</param>
+        /// <param name="hover">Hover.</param>
+        /// <param name="hoverAmount">Hover amount (%, 0 to 30).</param>
+        /// <param name="hoverBg">Primary background on hover.</param>
+        /// <param name="hoverText">Primary text on hover.</param>
+        /// <param name="linkHover">Link blocks use this hover/press too.</param>
+        /// <param name="feedbackStyle">Link \&quot;Copied\&quot; feedback.</param>
+        /// <param name="pressScale">Size while pressed (%, 90 to 100).</param>
+        /// <param name="transitionMs">Hover/press transition (ms, 0 to 600).</param>
+        /// <param name="transitionEase">Hover/press easing.</param>
+        /// <param name="loadingStyle">While submitting.</param>
+        /// <param name="fontSize">Text size (px, 11 to 22).</param>
+        /// <param name="gap">Gap between icon and text (px, 0 to 24).</param>
+        /// <param name="secondaryBorderWidth">Secondary border width (px, 0 to 6).</param>
+        /// <param name="ghostHoverTint">Ghost hover tint (%, 0 to 30).</param>
+        public PagesThemeRequestThemeResponsiveMobileComponentsButtons(string primaryBg = default, string primaryText = default, string primaryBorder = default, int borderWidth = default, int radius = default, int paddingY = default, int paddingX = default, LinkPaddingEnum? linkPadding = default, ShadowEnum? shadow = default, WeightEnum? weight = default, TextCaseEnum? textCase = default, string secondaryBg = default, string secondaryText = default, string secondaryBorder = default, string ghostText = default, AutoTextEnum? autoText = default, HoverEnum? hover = default, int hoverAmount = default, string hoverBg = default, string hoverText = default, LinkHoverEnum? linkHover = default, FeedbackStyleEnum? feedbackStyle = default, int pressScale = default, int transitionMs = default, TransitionEaseEnum? transitionEase = default, LoadingStyleEnum? loadingStyle = default, int fontSize = default, int gap = default, int secondaryBorderWidth = default, int ghostHoverTint = default)
         {
             this.PrimaryBg = primaryBg;
             this.PrimaryText = primaryText;
@@ -181,6 +434,7 @@ namespace LinkyHub.Model
             this.Radius = radius;
             this.PaddingY = paddingY;
             this.PaddingX = paddingX;
+            this.LinkPadding = linkPadding;
             this.Shadow = shadow;
             this.Weight = weight;
             this.TextCase = textCase;
@@ -188,6 +442,21 @@ namespace LinkyHub.Model
             this.SecondaryText = secondaryText;
             this.SecondaryBorder = secondaryBorder;
             this.GhostText = ghostText;
+            this.AutoText = autoText;
+            this.Hover = hover;
+            this.HoverAmount = hoverAmount;
+            this.HoverBg = hoverBg;
+            this.HoverText = hoverText;
+            this.LinkHover = linkHover;
+            this.FeedbackStyle = feedbackStyle;
+            this.PressScale = pressScale;
+            this.TransitionMs = transitionMs;
+            this.TransitionEase = transitionEase;
+            this.LoadingStyle = loadingStyle;
+            this.FontSize = fontSize;
+            this.Gap = gap;
+            this.SecondaryBorderWidth = secondaryBorderWidth;
+            this.GhostHoverTint = ghostHoverTint;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -213,30 +482,30 @@ namespace LinkyHub.Model
         public string PrimaryBorder { get; set; }
 
         /// <summary>
-        /// Border width (px)
+        /// Border width (px, 0 to 6)
         /// </summary>
-        /// <value>Border width (px)</value>
+        /// <value>Border width (px, 0 to 6)</value>
         [DataMember(Name = "borderWidth", EmitDefaultValue = false)]
         public int BorderWidth { get; set; }
 
         /// <summary>
-        /// Radius (px)
+        /// Radius (px, 0 to 40)
         /// </summary>
-        /// <value>Radius (px)</value>
+        /// <value>Radius (px, 0 to 40)</value>
         [DataMember(Name = "radius", EmitDefaultValue = false)]
         public int Radius { get; set; }
 
         /// <summary>
-        /// Padding (vertical) (px)
+        /// Padding (vertical) (px, 0 to 32)
         /// </summary>
-        /// <value>Padding (vertical) (px)</value>
+        /// <value>Padding (vertical) (px, 0 to 32)</value>
         [DataMember(Name = "paddingY", EmitDefaultValue = false)]
         public int PaddingY { get; set; }
 
         /// <summary>
-        /// Padding (horizontal) (px)
+        /// Padding (horizontal) (px, 0 to 48)
         /// </summary>
-        /// <value>Padding (horizontal) (px)</value>
+        /// <value>Padding (horizontal) (px, 0 to 48)</value>
         [DataMember(Name = "paddingX", EmitDefaultValue = false)]
         public int PaddingX { get; set; }
 
@@ -269,6 +538,69 @@ namespace LinkyHub.Model
         public string GhostText { get; set; }
 
         /// <summary>
+        /// Hover amount (%, 0 to 30)
+        /// </summary>
+        /// <value>Hover amount (%, 0 to 30)</value>
+        [DataMember(Name = "hoverAmount", EmitDefaultValue = false)]
+        public int HoverAmount { get; set; }
+
+        /// <summary>
+        /// Primary background on hover
+        /// </summary>
+        /// <value>Primary background on hover</value>
+        [DataMember(Name = "hoverBg", EmitDefaultValue = false)]
+        public string HoverBg { get; set; }
+
+        /// <summary>
+        /// Primary text on hover
+        /// </summary>
+        /// <value>Primary text on hover</value>
+        [DataMember(Name = "hoverText", EmitDefaultValue = false)]
+        public string HoverText { get; set; }
+
+        /// <summary>
+        /// Size while pressed (%, 90 to 100)
+        /// </summary>
+        /// <value>Size while pressed (%, 90 to 100)</value>
+        [DataMember(Name = "pressScale", EmitDefaultValue = false)]
+        public int PressScale { get; set; }
+
+        /// <summary>
+        /// Hover/press transition (ms, 0 to 600)
+        /// </summary>
+        /// <value>Hover/press transition (ms, 0 to 600)</value>
+        [DataMember(Name = "transitionMs", EmitDefaultValue = false)]
+        public int TransitionMs { get; set; }
+
+        /// <summary>
+        /// Text size (px, 11 to 22)
+        /// </summary>
+        /// <value>Text size (px, 11 to 22)</value>
+        [DataMember(Name = "fontSize", EmitDefaultValue = false)]
+        public int FontSize { get; set; }
+
+        /// <summary>
+        /// Gap between icon and text (px, 0 to 24)
+        /// </summary>
+        /// <value>Gap between icon and text (px, 0 to 24)</value>
+        [DataMember(Name = "gap", EmitDefaultValue = false)]
+        public int Gap { get; set; }
+
+        /// <summary>
+        /// Secondary border width (px, 0 to 6)
+        /// </summary>
+        /// <value>Secondary border width (px, 0 to 6)</value>
+        [DataMember(Name = "secondaryBorderWidth", EmitDefaultValue = false)]
+        public int SecondaryBorderWidth { get; set; }
+
+        /// <summary>
+        /// Ghost hover tint (%, 0 to 30)
+        /// </summary>
+        /// <value>Ghost hover tint (%, 0 to 30)</value>
+        [DataMember(Name = "ghostHoverTint", EmitDefaultValue = false)]
+        public int GhostHoverTint { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -289,6 +621,7 @@ namespace LinkyHub.Model
             sb.Append("  Radius: ").Append(Radius).Append("\n");
             sb.Append("  PaddingY: ").Append(PaddingY).Append("\n");
             sb.Append("  PaddingX: ").Append(PaddingX).Append("\n");
+            sb.Append("  LinkPadding: ").Append(LinkPadding).Append("\n");
             sb.Append("  Shadow: ").Append(Shadow).Append("\n");
             sb.Append("  Weight: ").Append(Weight).Append("\n");
             sb.Append("  TextCase: ").Append(TextCase).Append("\n");
@@ -296,6 +629,21 @@ namespace LinkyHub.Model
             sb.Append("  SecondaryText: ").Append(SecondaryText).Append("\n");
             sb.Append("  SecondaryBorder: ").Append(SecondaryBorder).Append("\n");
             sb.Append("  GhostText: ").Append(GhostText).Append("\n");
+            sb.Append("  AutoText: ").Append(AutoText).Append("\n");
+            sb.Append("  Hover: ").Append(Hover).Append("\n");
+            sb.Append("  HoverAmount: ").Append(HoverAmount).Append("\n");
+            sb.Append("  HoverBg: ").Append(HoverBg).Append("\n");
+            sb.Append("  HoverText: ").Append(HoverText).Append("\n");
+            sb.Append("  LinkHover: ").Append(LinkHover).Append("\n");
+            sb.Append("  FeedbackStyle: ").Append(FeedbackStyle).Append("\n");
+            sb.Append("  PressScale: ").Append(PressScale).Append("\n");
+            sb.Append("  TransitionMs: ").Append(TransitionMs).Append("\n");
+            sb.Append("  TransitionEase: ").Append(TransitionEase).Append("\n");
+            sb.Append("  LoadingStyle: ").Append(LoadingStyle).Append("\n");
+            sb.Append("  FontSize: ").Append(FontSize).Append("\n");
+            sb.Append("  Gap: ").Append(Gap).Append("\n");
+            sb.Append("  SecondaryBorderWidth: ").Append(SecondaryBorderWidth).Append("\n");
+            sb.Append("  GhostHoverTint: ").Append(GhostHoverTint).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -317,6 +665,51 @@ namespace LinkyHub.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // PrimaryBg (string) maxLength
+            if (this.PrimaryBg != null && this.PrimaryBg.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for PrimaryBg, length must be less than 120.", new [] { "PrimaryBg" });
+            }
+
+            if (this.PrimaryBg != null) {
+                // PrimaryBg (string) pattern
+                Regex regexPrimaryBg = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexPrimaryBg.Match(this.PrimaryBg).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PrimaryBg, must match a pattern of " + regexPrimaryBg, new [] { "PrimaryBg" });
+                }
+            }
+
+            // PrimaryText (string) maxLength
+            if (this.PrimaryText != null && this.PrimaryText.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for PrimaryText, length must be less than 120.", new [] { "PrimaryText" });
+            }
+
+            if (this.PrimaryText != null) {
+                // PrimaryText (string) pattern
+                Regex regexPrimaryText = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexPrimaryText.Match(this.PrimaryText).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PrimaryText, must match a pattern of " + regexPrimaryText, new [] { "PrimaryText" });
+                }
+            }
+
+            // PrimaryBorder (string) maxLength
+            if (this.PrimaryBorder != null && this.PrimaryBorder.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for PrimaryBorder, length must be less than 120.", new [] { "PrimaryBorder" });
+            }
+
+            if (this.PrimaryBorder != null) {
+                // PrimaryBorder (string) pattern
+                Regex regexPrimaryBorder = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexPrimaryBorder.Match(this.PrimaryBorder).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PrimaryBorder, must match a pattern of " + regexPrimaryBorder, new [] { "PrimaryBorder" });
+                }
+            }
+
             // BorderWidth (int) maximum
             if (this.BorderWidth > (int)6)
             {
@@ -363,6 +756,180 @@ namespace LinkyHub.Model
             if (this.PaddingX < (int)0)
             {
                 yield return new ValidationResult("Invalid value for PaddingX, must be a value greater than or equal to 0.", new [] { "PaddingX" });
+            }
+
+            // SecondaryBg (string) maxLength
+            if (this.SecondaryBg != null && this.SecondaryBg.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for SecondaryBg, length must be less than 120.", new [] { "SecondaryBg" });
+            }
+
+            if (this.SecondaryBg != null) {
+                // SecondaryBg (string) pattern
+                Regex regexSecondaryBg = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexSecondaryBg.Match(this.SecondaryBg).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for SecondaryBg, must match a pattern of " + regexSecondaryBg, new [] { "SecondaryBg" });
+                }
+            }
+
+            // SecondaryText (string) maxLength
+            if (this.SecondaryText != null && this.SecondaryText.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for SecondaryText, length must be less than 120.", new [] { "SecondaryText" });
+            }
+
+            if (this.SecondaryText != null) {
+                // SecondaryText (string) pattern
+                Regex regexSecondaryText = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexSecondaryText.Match(this.SecondaryText).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for SecondaryText, must match a pattern of " + regexSecondaryText, new [] { "SecondaryText" });
+                }
+            }
+
+            // SecondaryBorder (string) maxLength
+            if (this.SecondaryBorder != null && this.SecondaryBorder.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for SecondaryBorder, length must be less than 120.", new [] { "SecondaryBorder" });
+            }
+
+            if (this.SecondaryBorder != null) {
+                // SecondaryBorder (string) pattern
+                Regex regexSecondaryBorder = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexSecondaryBorder.Match(this.SecondaryBorder).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for SecondaryBorder, must match a pattern of " + regexSecondaryBorder, new [] { "SecondaryBorder" });
+                }
+            }
+
+            // GhostText (string) maxLength
+            if (this.GhostText != null && this.GhostText.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for GhostText, length must be less than 120.", new [] { "GhostText" });
+            }
+
+            if (this.GhostText != null) {
+                // GhostText (string) pattern
+                Regex regexGhostText = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexGhostText.Match(this.GhostText).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for GhostText, must match a pattern of " + regexGhostText, new [] { "GhostText" });
+                }
+            }
+
+            // HoverAmount (int) maximum
+            if (this.HoverAmount > (int)30)
+            {
+                yield return new ValidationResult("Invalid value for HoverAmount, must be a value less than or equal to 30.", new [] { "HoverAmount" });
+            }
+
+            // HoverAmount (int) minimum
+            if (this.HoverAmount < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for HoverAmount, must be a value greater than or equal to 0.", new [] { "HoverAmount" });
+            }
+
+            // HoverBg (string) maxLength
+            if (this.HoverBg != null && this.HoverBg.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for HoverBg, length must be less than 120.", new [] { "HoverBg" });
+            }
+
+            if (this.HoverBg != null) {
+                // HoverBg (string) pattern
+                Regex regexHoverBg = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexHoverBg.Match(this.HoverBg).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for HoverBg, must match a pattern of " + regexHoverBg, new [] { "HoverBg" });
+                }
+            }
+
+            // HoverText (string) maxLength
+            if (this.HoverText != null && this.HoverText.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for HoverText, length must be less than 120.", new [] { "HoverText" });
+            }
+
+            if (this.HoverText != null) {
+                // HoverText (string) pattern
+                Regex regexHoverText = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexHoverText.Match(this.HoverText).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for HoverText, must match a pattern of " + regexHoverText, new [] { "HoverText" });
+                }
+            }
+
+            // PressScale (int) maximum
+            if (this.PressScale > (int)100)
+            {
+                yield return new ValidationResult("Invalid value for PressScale, must be a value less than or equal to 100.", new [] { "PressScale" });
+            }
+
+            // PressScale (int) minimum
+            if (this.PressScale < (int)90)
+            {
+                yield return new ValidationResult("Invalid value for PressScale, must be a value greater than or equal to 90.", new [] { "PressScale" });
+            }
+
+            // TransitionMs (int) maximum
+            if (this.TransitionMs > (int)600)
+            {
+                yield return new ValidationResult("Invalid value for TransitionMs, must be a value less than or equal to 600.", new [] { "TransitionMs" });
+            }
+
+            // TransitionMs (int) minimum
+            if (this.TransitionMs < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for TransitionMs, must be a value greater than or equal to 0.", new [] { "TransitionMs" });
+            }
+
+            // FontSize (int) maximum
+            if (this.FontSize > (int)22)
+            {
+                yield return new ValidationResult("Invalid value for FontSize, must be a value less than or equal to 22.", new [] { "FontSize" });
+            }
+
+            // FontSize (int) minimum
+            if (this.FontSize < (int)11)
+            {
+                yield return new ValidationResult("Invalid value for FontSize, must be a value greater than or equal to 11.", new [] { "FontSize" });
+            }
+
+            // Gap (int) maximum
+            if (this.Gap > (int)24)
+            {
+                yield return new ValidationResult("Invalid value for Gap, must be a value less than or equal to 24.", new [] { "Gap" });
+            }
+
+            // Gap (int) minimum
+            if (this.Gap < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for Gap, must be a value greater than or equal to 0.", new [] { "Gap" });
+            }
+
+            // SecondaryBorderWidth (int) maximum
+            if (this.SecondaryBorderWidth > (int)6)
+            {
+                yield return new ValidationResult("Invalid value for SecondaryBorderWidth, must be a value less than or equal to 6.", new [] { "SecondaryBorderWidth" });
+            }
+
+            // SecondaryBorderWidth (int) minimum
+            if (this.SecondaryBorderWidth < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for SecondaryBorderWidth, must be a value greater than or equal to 0.", new [] { "SecondaryBorderWidth" });
+            }
+
+            // GhostHoverTint (int) maximum
+            if (this.GhostHoverTint > (int)30)
+            {
+                yield return new ValidationResult("Invalid value for GhostHoverTint, must be a value less than or equal to 30.", new [] { "GhostHoverTint" });
+            }
+
+            // GhostHoverTint (int) minimum
+            if (this.GhostHoverTint < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for GhostHoverTint, must be a value greater than or equal to 0.", new [] { "GhostHoverTint" });
             }
 
             yield break;

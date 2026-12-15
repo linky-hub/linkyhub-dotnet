@@ -4,15 +4,15 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
-| [**MediaFonts**](MediaApi.md#mediafonts) | **POST** /media/fonts | Upload a custom font (Pro; multipart part \&quot;file\&quot;; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts. |
-| [**MediaUpload**](MediaApi.md#mediaupload) | **POST** /media | Upload an image (multipart, part \&quot;file\&quot;) and get a URL for product images or block settings. |
-| [**MediaVideos**](MediaApi.md#mediavideos) | **POST** /media/videos | Upload a video (Pro) for a video background or block: multipart part \&quot;file\&quot; (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side &#x60;width&#x60;, default 720) and a WebP poster. Optional start, duration (≤120 s), mute. |
+| [**MediaFonts**](MediaApi.md#mediafonts) | **POST** /media/fonts | Upload a custom font (Pro; multipart part \&quot;file\&quot;; WOFF2, WOFF, TTF or OTF, ≤2 MB; 10 font uploads an hour; rebuilt and stored as WOFF2). Use the url in theme.typography.customFonts. |
+| [**MediaUpload**](MediaApi.md#mediaupload) | **POST** /media | Upload an image or SVG icon (multipart, part \&quot;file\&quot;; images ≤8 MB, SVG ≤100 KB, sanitised) and get a URL for product images or block settings. |
+| [**MediaVideos**](MediaApi.md#mediavideos) | **POST** /media/videos | Upload a video (Pro) for a video background or block: multipart part \&quot;file\&quot;, or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB either way, streamed to disk; 10 video uploads an hour). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side &#x60;width&#x60;, default 720) and a WebP poster. Optional start, duration (≤120 s), mute. |
 
 <a id="mediafonts"></a>
 # **MediaFonts**
 > Object MediaFonts (string file, string? idempotencyKey = null, string? family = null)
 
-Upload a custom font (Pro; multipart part \"file\"; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts.
+Upload a custom font (Pro; multipart part \"file\"; WOFF2, WOFF, TTF or OTF, ≤2 MB; 10 font uploads an hour; rebuilt and stored as WOFF2). Use the url in theme.typography.customFonts.
 
 ### Example
 ```csharp
@@ -46,7 +46,7 @@ namespace Example
 
             try
             {
-                // Upload a custom font (Pro; multipart part \"file\"; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts.
+                // Upload a custom font (Pro; multipart part \"file\"; WOFF2, WOFF, TTF or OTF, ≤2 MB; 10 font uploads an hour; rebuilt and stored as WOFF2). Use the url in theme.typography.customFonts.
                 Object result = apiInstance.MediaFonts(file, idempotencyKey, family);
                 Debug.WriteLine(result);
             }
@@ -67,7 +67,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Upload a custom font (Pro; multipart part \"file\"; WOFF2, WOFF, TTF or OTF, ≤1.5 MB). Use the url in theme.typography.customFonts.
+    // Upload a custom font (Pro; multipart part \"file\"; WOFF2, WOFF, TTF or OTF, ≤2 MB; 10 font uploads an hour; rebuilt and stored as WOFF2). Use the url in theme.typography.customFonts.
     ApiResponse<Object> response = apiInstance.MediaFontsWithHttpInfo(file, idempotencyKey, family);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
@@ -115,7 +115,7 @@ catch (ApiException e)
 # **MediaUpload**
 > Object MediaUpload (string file, string? idempotencyKey = null)
 
-Upload an image (multipart, part \"file\") and get a URL for product images or block settings.
+Upload an image or SVG icon (multipart, part \"file\"; images ≤8 MB, SVG ≤100 KB, sanitised) and get a URL for product images or block settings.
 
 ### Example
 ```csharp
@@ -148,7 +148,7 @@ namespace Example
 
             try
             {
-                // Upload an image (multipart, part \"file\") and get a URL for product images or block settings.
+                // Upload an image or SVG icon (multipart, part \"file\"; images ≤8 MB, SVG ≤100 KB, sanitised) and get a URL for product images or block settings.
                 Object result = apiInstance.MediaUpload(file, idempotencyKey);
                 Debug.WriteLine(result);
             }
@@ -169,7 +169,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Upload an image (multipart, part \"file\") and get a URL for product images or block settings.
+    // Upload an image or SVG icon (multipart, part \"file\"; images ≤8 MB, SVG ≤100 KB, sanitised) and get a URL for product images or block settings.
     ApiResponse<Object> response = apiInstance.MediaUploadWithHttpInfo(file, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
@@ -216,7 +216,7 @@ catch (ApiException e)
 # **MediaVideos**
 > Object MediaVideos (string file, string? idempotencyKey = null, int? width = null, decimal? start = null, decimal? duration = null, bool? mute = null)
 
-Upload a video (Pro) for a video background or block: multipart part \"file\" (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side `width`, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
+Upload a video (Pro) for a video background or block: multipart part \"file\", or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB either way, streamed to disk; 10 video uploads an hour). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side `width`, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
 
 ### Example
 ```csharp
@@ -253,7 +253,7 @@ namespace Example
 
             try
             {
-                // Upload a video (Pro) for a video background or block: multipart part \"file\" (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side `width`, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
+                // Upload a video (Pro) for a video background or block: multipart part \"file\", or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB either way, streamed to disk; 10 video uploads an hour). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side `width`, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
                 Object result = apiInstance.MediaVideos(file, idempotencyKey, width, start, duration, mute);
                 Debug.WriteLine(result);
             }
@@ -274,7 +274,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Upload a video (Pro) for a video background or block: multipart part \"file\" (≤25 MB), or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB, streamed). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side `width`, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
+    // Upload a video (Pro) for a video background or block: multipart part \"file\", or the raw bytes with Content-Type: video/mp4|video/webm|video/quicktime and options in the query (≤200 MB either way, streamed to disk; 10 video uploads an hour). MP4, MOV or WebM in; out comes a web-ready H.264 MP4 (faststart, longest side `width`, default 720) and a WebP poster. Optional start, duration (≤120 s), mute.
     ApiResponse<Object> response = apiInstance.MediaVideosWithHttpInfo(file, idempotencyKey, width, start, duration, mute);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);

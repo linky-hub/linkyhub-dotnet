@@ -130,8 +130,6 @@ namespace Example
             config.BasePath = "https://linkyhub.net/api/v3";
             // Configure Bearer token for authorization: personalKey
             config.AccessToken = "YOUR_BEARER_TOKEN";
-            // Configure OAuth2 access token for authorization: atlas
-            config.AccessToken = "YOUR_ACCESS_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
             HttpClient httpClient = new HttpClient();
@@ -188,7 +186,7 @@ catch (ApiException e)
 
 ### Authorization
 
-[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+[personalKey](../README.md#personalKey)
 
 ### HTTP request headers
 
@@ -229,8 +227,6 @@ namespace Example
             config.BasePath = "https://linkyhub.net/api/v3";
             // Configure Bearer token for authorization: personalKey
             config.AccessToken = "YOUR_BEARER_TOKEN";
-            // Configure OAuth2 access token for authorization: atlas
-            config.AccessToken = "YOUR_ACCESS_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
             HttpClient httpClient = new HttpClient();
@@ -287,7 +283,7 @@ catch (ApiException e)
 
 ### Authorization
 
-[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+[personalKey](../README.md#personalKey)
 
 ### HTTP request headers
 
@@ -427,8 +423,6 @@ namespace Example
             config.BasePath = "https://linkyhub.net/api/v3";
             // Configure Bearer token for authorization: personalKey
             config.AccessToken = "YOUR_BEARER_TOKEN";
-            // Configure OAuth2 access token for authorization: atlas
-            config.AccessToken = "YOUR_ACCESS_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
             HttpClient httpClient = new HttpClient();
@@ -485,7 +479,7 @@ catch (ApiException e)
 
 ### Authorization
 
-[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+[personalKey](../README.md#personalKey)
 
 ### HTTP request headers
 
@@ -526,8 +520,6 @@ namespace Example
             config.BasePath = "https://linkyhub.net/api/v3";
             // Configure Bearer token for authorization: personalKey
             config.AccessToken = "YOUR_BEARER_TOKEN";
-            // Configure OAuth2 access token for authorization: atlas
-            config.AccessToken = "YOUR_ACCESS_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
             HttpClient httpClient = new HttpClient();
@@ -584,7 +576,7 @@ catch (ApiException e)
 
 ### Authorization
 
-[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+[personalKey](../README.md#personalKey)
 
 ### HTTP request headers
 

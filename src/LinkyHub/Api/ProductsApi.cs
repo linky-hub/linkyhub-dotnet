@@ -68,7 +68,7 @@ namespace LinkyHub.Api
         /// <returns>ApiResponse of Object</returns>
         ApiResponse<Object> ProductsDeleteWithHttpInfo(string productId, string? idempotencyKey = default);
         /// <summary>
-        /// Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;).
+        /// Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;; ≤500 MB).
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId"></param>
@@ -78,7 +78,7 @@ namespace LinkyHub.Api
         Object ProductsFilesAdd(string productId, string file, string? idempotencyKey = default);
 
         /// <summary>
-        /// Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;).
+        /// Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;; ≤500 MB).
         /// </summary>
         /// <remarks>
         /// 
@@ -255,7 +255,7 @@ namespace LinkyHub.Api
         /// <returns>Task of ApiResponse (Object)</returns>
         System.Threading.Tasks.Task<ApiResponse<Object>> ProductsDeleteWithHttpInfoAsync(string productId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
-        /// Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;).
+        /// Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;; ≤500 MB).
         /// </summary>
         /// <remarks>
         /// 
@@ -269,7 +269,7 @@ namespace LinkyHub.Api
         System.Threading.Tasks.Task<Object> ProductsFilesAddAsync(string productId, string file, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;).
+        /// Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;; ≤500 MB).
         /// </summary>
         /// <remarks>
         /// 
@@ -930,7 +930,7 @@ namespace LinkyHub.Api
         }
 
         /// <summary>
-        /// Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;). 
+        /// Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;; ≤500 MB). 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId"></param>
@@ -944,7 +944,7 @@ namespace LinkyHub.Api
         }
 
         /// <summary>
-        /// Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;). 
+        /// Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;; ≤500 MB). 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId"></param>
@@ -1011,7 +1011,7 @@ namespace LinkyHub.Api
         }
 
         /// <summary>
-        /// Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;). 
+        /// Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;; ≤500 MB). 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId"></param>
@@ -1026,7 +1026,7 @@ namespace LinkyHub.Api
         }
 
         /// <summary>
-        /// Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;). 
+        /// Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;; ≤500 MB). 
         /// </summary>
         /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="productId"></param>

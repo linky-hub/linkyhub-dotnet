@@ -41,7 +41,8 @@ namespace LinkyHub.Model
         /// <param name="publicationId">publicationId.</param>
         /// <param name="webhookUrl">webhookUrl.</param>
         /// <param name="webhookSecret">webhookSecret.</param>
-        public IntegrationsSetRequestCredentials(string apiKey = default, string listId = default, string serverPrefix = default, string publicationId = default, string webhookUrl = default, string webhookSecret = default)
+        /// <param name="tagApiKey">tagApiKey.</param>
+        public IntegrationsSetRequestCredentials(string apiKey = default, string listId = default, string serverPrefix = default, string publicationId = default, string webhookUrl = default, string webhookSecret = default, string tagApiKey = default)
         {
             this.ApiKey = apiKey;
             this.ListId = listId;
@@ -49,6 +50,7 @@ namespace LinkyHub.Model
             this.PublicationId = publicationId;
             this.WebhookUrl = webhookUrl;
             this.WebhookSecret = webhookSecret;
+            this.TagApiKey = tagApiKey;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -89,6 +91,12 @@ namespace LinkyHub.Model
         public string WebhookSecret { get; set; }
 
         /// <summary>
+        /// Gets or Sets TagApiKey
+        /// </summary>
+        [DataMember(Name = "tagApiKey", EmitDefaultValue = false)]
+        public string TagApiKey { get; set; }
+
+        /// <summary>
         /// Gets or Sets additional properties
         /// </summary>
         [JsonExtensionData]
@@ -108,6 +116,7 @@ namespace LinkyHub.Model
             sb.Append("  PublicationId: ").Append(PublicationId).Append("\n");
             sb.Append("  WebhookUrl: ").Append(WebhookUrl).Append("\n");
             sb.Append("  WebhookSecret: ").Append(WebhookSecret).Append("\n");
+            sb.Append("  TagApiKey: ").Append(TagApiKey).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -157,6 +166,12 @@ namespace LinkyHub.Model
             if (this.WebhookSecret != null && this.WebhookSecret.Length > 200)
             {
                 yield return new ValidationResult("Invalid value for WebhookSecret, length must be less than 200.", new [] { "WebhookSecret" });
+            }
+
+            // TagApiKey (string) maxLength
+            if (this.TagApiKey != null && this.TagApiKey.Length > 200)
+            {
+                yield return new ValidationResult("Invalid value for TagApiKey, length must be less than 200.", new [] { "TagApiKey" });
             }
 
             yield break;

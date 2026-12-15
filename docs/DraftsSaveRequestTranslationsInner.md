@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Locale** | **string** |  | 
-**ProfileOverrides** | [**TranslationsSaveRequestProfileOverrides**](TranslationsSaveRequestProfileOverrides.md) |  | [optional] 
+**ProfileOverrides** | [**DraftsSaveRequestTranslationsInnerProfileOverrides**](DraftsSaveRequestTranslationsInnerProfileOverrides.md) |  | [optional] 
 **SeoTitle** | **string** |  | [optional] 
 **SeoDescription** | **string** |  | [optional] 
 **IsPublished** | **bool** |  | [optional] 

@@ -33,52 +33,144 @@ namespace LinkyHub.Model
     public partial class PagesThemeRequestThemeResponsiveMobileTypography : IValidatableObject
     {
         /// <summary>
+        /// Defines HeadingWeight
+        /// </summary>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum HeadingWeightEnum
+        {
+            /// <summary>
+            /// Enum _400 for value: 400
+            /// </summary>
+            [EnumMember(Value = "400")]
+            _400 = 1,
+
+            /// <summary>
+            /// Enum _500 for value: 500
+            /// </summary>
+            [EnumMember(Value = "500")]
+            _500 = 2,
+
+            /// <summary>
+            /// Enum _600 for value: 600
+            /// </summary>
+            [EnumMember(Value = "600")]
+            _600 = 3,
+
+            /// <summary>
+            /// Enum _700 for value: 700
+            /// </summary>
+            [EnumMember(Value = "700")]
+            _700 = 4,
+
+            /// <summary>
+            /// Enum _800 for value: 800
+            /// </summary>
+            [EnumMember(Value = "800")]
+            _800 = 5,
+
+            /// <summary>
+            /// Enum _900 for value: 900
+            /// </summary>
+            [EnumMember(Value = "900")]
+            _900 = 6
+        }
+
+
+        /// <summary>
+        /// Gets or Sets HeadingWeight
+        /// </summary>
+        [DataMember(Name = "headingWeight", EmitDefaultValue = false)]
+        public HeadingWeightEnum? HeadingWeight { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="PagesThemeRequestThemeResponsiveMobileTypography" /> class.
         /// </summary>
-        /// <param name="nameSize">nameSize.</param>
-        /// <param name="bodySize">bodySize.</param>
-        /// <param name="buttonSize">buttonSize.</param>
-        /// <param name="lineHeight">lineHeight.</param>
-        /// <param name="letterSpacing">letterSpacing.</param>
-        public PagesThemeRequestThemeResponsiveMobileTypography(int nameSize = default, int bodySize = default, int buttonSize = default, decimal lineHeight = default, decimal letterSpacing = default)
+        /// <param name="nameSize">Number in px, 14 to 72..</param>
+        /// <param name="bodySize">Number in px, 12 to 22..</param>
+        /// <param name="buttonSize">Number in px, 12 to 22..</param>
+        /// <param name="lineHeight">Number in × the font size (unitless), 1 to 2.2..</param>
+        /// <param name="letterSpacing">Number in em, -0.05 to 0.3..</param>
+        /// <param name="headingSize">Block titles and section headings (h2, h3). Absent &#x3D; each one&#39;s built-in size..</param>
+        /// <param name="bioSize">Number in px, 11 to 24..</param>
+        /// <param name="captionSize">Image and media captions..</param>
+        /// <param name="headingWeight">headingWeight.</param>
+        /// <param name="headingLetterSpacing">Number in em, -0.05 to 0.3..</param>
+        public PagesThemeRequestThemeResponsiveMobileTypography(int nameSize = default, int bodySize = default, int buttonSize = default, decimal lineHeight = default, decimal letterSpacing = default, int headingSize = default, int bioSize = default, int captionSize = default, HeadingWeightEnum? headingWeight = default, decimal headingLetterSpacing = default)
         {
             this.NameSize = nameSize;
             this.BodySize = bodySize;
             this.ButtonSize = buttonSize;
             this.LineHeight = lineHeight;
             this.LetterSpacing = letterSpacing;
+            this.HeadingSize = headingSize;
+            this.BioSize = bioSize;
+            this.CaptionSize = captionSize;
+            this.HeadingWeight = headingWeight;
+            this.HeadingLetterSpacing = headingLetterSpacing;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
         /// <summary>
-        /// Gets or Sets NameSize
+        /// Number in px, 14 to 72.
         /// </summary>
+        /// <value>Number in px, 14 to 72.</value>
         [DataMember(Name = "nameSize", EmitDefaultValue = false)]
         public int NameSize { get; set; }
 
         /// <summary>
-        /// Gets or Sets BodySize
+        /// Number in px, 12 to 22.
         /// </summary>
+        /// <value>Number in px, 12 to 22.</value>
         [DataMember(Name = "bodySize", EmitDefaultValue = false)]
         public int BodySize { get; set; }
 
         /// <summary>
-        /// Gets or Sets ButtonSize
+        /// Number in px, 12 to 22.
         /// </summary>
+        /// <value>Number in px, 12 to 22.</value>
         [DataMember(Name = "buttonSize", EmitDefaultValue = false)]
         public int ButtonSize { get; set; }
 
         /// <summary>
-        /// Gets or Sets LineHeight
+        /// Number in × the font size (unitless), 1 to 2.2.
         /// </summary>
+        /// <value>Number in × the font size (unitless), 1 to 2.2.</value>
         [DataMember(Name = "lineHeight", EmitDefaultValue = false)]
         public decimal LineHeight { get; set; }
 
         /// <summary>
-        /// Gets or Sets LetterSpacing
+        /// Number in em, -0.05 to 0.3.
         /// </summary>
+        /// <value>Number in em, -0.05 to 0.3.</value>
         [DataMember(Name = "letterSpacing", EmitDefaultValue = false)]
         public decimal LetterSpacing { get; set; }
+
+        /// <summary>
+        /// Block titles and section headings (h2, h3). Absent &#x3D; each one&#39;s built-in size.
+        /// </summary>
+        /// <value>Block titles and section headings (h2, h3). Absent &#x3D; each one&#39;s built-in size.</value>
+        [DataMember(Name = "headingSize", EmitDefaultValue = false)]
+        public int HeadingSize { get; set; }
+
+        /// <summary>
+        /// Number in px, 11 to 24.
+        /// </summary>
+        /// <value>Number in px, 11 to 24.</value>
+        [DataMember(Name = "bioSize", EmitDefaultValue = false)]
+        public int BioSize { get; set; }
+
+        /// <summary>
+        /// Image and media captions.
+        /// </summary>
+        /// <value>Image and media captions.</value>
+        [DataMember(Name = "captionSize", EmitDefaultValue = false)]
+        public int CaptionSize { get; set; }
+
+        /// <summary>
+        /// Number in em, -0.05 to 0.3.
+        /// </summary>
+        /// <value>Number in em, -0.05 to 0.3.</value>
+        [DataMember(Name = "headingLetterSpacing", EmitDefaultValue = false)]
+        public decimal HeadingLetterSpacing { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -99,6 +191,11 @@ namespace LinkyHub.Model
             sb.Append("  ButtonSize: ").Append(ButtonSize).Append("\n");
             sb.Append("  LineHeight: ").Append(LineHeight).Append("\n");
             sb.Append("  LetterSpacing: ").Append(LetterSpacing).Append("\n");
+            sb.Append("  HeadingSize: ").Append(HeadingSize).Append("\n");
+            sb.Append("  BioSize: ").Append(BioSize).Append("\n");
+            sb.Append("  CaptionSize: ").Append(CaptionSize).Append("\n");
+            sb.Append("  HeadingWeight: ").Append(HeadingWeight).Append("\n");
+            sb.Append("  HeadingLetterSpacing: ").Append(HeadingLetterSpacing).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -178,6 +275,54 @@ namespace LinkyHub.Model
             if (this.LetterSpacing < (decimal)-0.05)
             {
                 yield return new ValidationResult("Invalid value for LetterSpacing, must be a value greater than or equal to -0.05.", new [] { "LetterSpacing" });
+            }
+
+            // HeadingSize (int) maximum
+            if (this.HeadingSize > (int)64)
+            {
+                yield return new ValidationResult("Invalid value for HeadingSize, must be a value less than or equal to 64.", new [] { "HeadingSize" });
+            }
+
+            // HeadingSize (int) minimum
+            if (this.HeadingSize < (int)14)
+            {
+                yield return new ValidationResult("Invalid value for HeadingSize, must be a value greater than or equal to 14.", new [] { "HeadingSize" });
+            }
+
+            // BioSize (int) maximum
+            if (this.BioSize > (int)24)
+            {
+                yield return new ValidationResult("Invalid value for BioSize, must be a value less than or equal to 24.", new [] { "BioSize" });
+            }
+
+            // BioSize (int) minimum
+            if (this.BioSize < (int)11)
+            {
+                yield return new ValidationResult("Invalid value for BioSize, must be a value greater than or equal to 11.", new [] { "BioSize" });
+            }
+
+            // CaptionSize (int) maximum
+            if (this.CaptionSize > (int)18)
+            {
+                yield return new ValidationResult("Invalid value for CaptionSize, must be a value less than or equal to 18.", new [] { "CaptionSize" });
+            }
+
+            // CaptionSize (int) minimum
+            if (this.CaptionSize < (int)10)
+            {
+                yield return new ValidationResult("Invalid value for CaptionSize, must be a value greater than or equal to 10.", new [] { "CaptionSize" });
+            }
+
+            // HeadingLetterSpacing (decimal) maximum
+            if (this.HeadingLetterSpacing > (decimal)0.3)
+            {
+                yield return new ValidationResult("Invalid value for HeadingLetterSpacing, must be a value less than or equal to 0.3.", new [] { "HeadingLetterSpacing" });
+            }
+
+            // HeadingLetterSpacing (decimal) minimum
+            if (this.HeadingLetterSpacing < (decimal)-0.05)
+            {
+                yield return new ValidationResult("Invalid value for HeadingLetterSpacing, must be a value greater than or equal to -0.05.", new [] { "HeadingLetterSpacing" });
             }
 
             yield break;

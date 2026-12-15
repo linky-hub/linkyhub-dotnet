@@ -81,6 +81,26 @@ namespace LinkyHub.Api
         /// <param name="range"> (optional)</param>
         /// <returns>ApiResponse of Object</returns>
         ApiResponse<Object> AnalyticsGetWithHttpInfo(string? range = default);
+        /// <summary>
+        /// One page link over a range: daily clicks against page views (CTR), and clicks by country, device, source and campaign.
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="linkId"></param>
+        /// <param name="range"> (optional)</param>
+        /// <returns>Object</returns>
+        Object AnalyticsLink(string linkId, string? range = default);
+
+        /// <summary>
+        /// One page link over a range: daily clicks against page views (CTR), and clicks by country, device, source and campaign.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="linkId"></param>
+        /// <param name="range"> (optional)</param>
+        /// <returns>ApiResponse of Object</returns>
+        ApiResponse<Object> AnalyticsLinkWithHttpInfo(string linkId, string? range = default);
         #endregion Synchronous Operations
     }
 
@@ -159,6 +179,31 @@ namespace LinkyHub.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object)</returns>
         System.Threading.Tasks.Task<ApiResponse<Object>> AnalyticsGetWithHttpInfoAsync(string? range = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// One page link over a range: daily clicks against page views (CTR), and clicks by country, device, source and campaign.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="linkId"></param>
+        /// <param name="range"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Object</returns>
+        System.Threading.Tasks.Task<Object> AnalyticsLinkAsync(string linkId, string? range = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// One page link over a range: daily clicks against page views (CTR), and clicks by country, device, source and campaign.
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="linkId"></param>
+        /// <param name="range"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Object)</returns>
+        System.Threading.Tasks.Task<ApiResponse<Object>> AnalyticsLinkWithHttpInfoAsync(string linkId, string? range = default, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -777,6 +822,157 @@ namespace LinkyHub.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("AnalyticsGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// One page link over a range: daily clicks against page views (CTR), and clicks by country, device, source and campaign. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="linkId"></param>
+        /// <param name="range"> (optional)</param>
+        /// <returns>Object</returns>
+        public Object AnalyticsLink(string linkId, string? range = default)
+        {
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = AnalyticsLinkWithHttpInfo(linkId, range);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// One page link over a range: daily clicks against page views (CTR), and clicks by country, device, source and campaign. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="linkId"></param>
+        /// <param name="range"> (optional)</param>
+        /// <returns>ApiResponse of Object</returns>
+        public LinkyHub.Client.ApiResponse<Object> AnalyticsLinkWithHttpInfo(string linkId, string? range = default)
+        {
+            // verify the required parameter 'linkId' is set
+            if (linkId == null)
+                throw new LinkyHub.Client.ApiException(400, "Missing required parameter 'linkId' when calling AnalyticsApi->AnalyticsLink");
+
+            LinkyHub.Client.RequestOptions localVarRequestOptions = new LinkyHub.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LinkyHub.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("linkId", LinkyHub.Client.ClientUtils.ParameterToString(linkId)); // path parameter
+            if (range != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LinkyHub.Client.ClientUtils.ParameterToMultiMap("", "range", range));
+            }
+
+            // authentication (personalKey) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+            // authentication (atlas) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<Object>("/analytics/links/{linkId}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnalyticsLink", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// One page link over a range: daily clicks against page views (CTR), and clicks by country, device, source and campaign. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="linkId"></param>
+        /// <param name="range"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Object</returns>
+        public async System.Threading.Tasks.Task<Object> AnalyticsLinkAsync(string linkId, string? range = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LinkyHub.Client.ApiResponse<Object> localVarResponse = await AnalyticsLinkWithHttpInfoAsync(linkId, range, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// One page link over a range: daily clicks against page views (CTR), and clicks by country, device, source and campaign. 
+        /// </summary>
+        /// <exception cref="LinkyHub.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="linkId"></param>
+        /// <param name="range"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Object)</returns>
+        public async System.Threading.Tasks.Task<LinkyHub.Client.ApiResponse<Object>> AnalyticsLinkWithHttpInfoAsync(string linkId, string? range = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'linkId' is set
+            if (linkId == null)
+                throw new LinkyHub.Client.ApiException(400, "Missing required parameter 'linkId' when calling AnalyticsApi->AnalyticsLink");
+
+
+            LinkyHub.Client.RequestOptions localVarRequestOptions = new LinkyHub.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LinkyHub.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LinkyHub.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("linkId", LinkyHub.Client.ClientUtils.ParameterToString(linkId)); // path parameter
+            if (range != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LinkyHub.Client.ClientUtils.ParameterToMultiMap("", "range", range));
+            }
+
+            // authentication (personalKey) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+            // authentication (atlas) required
+            // oauth required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<Object>("/analytics/links/{linkId}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnalyticsLink", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

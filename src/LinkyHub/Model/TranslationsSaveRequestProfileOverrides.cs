@@ -37,10 +37,16 @@ namespace LinkyHub.Model
         /// </summary>
         /// <param name="displayName">displayName.</param>
         /// <param name="bio">bio.</param>
-        public TranslationsSaveRequestProfileOverrides(string displayName = default, string bio = default)
+        /// <param name="labels">labels.</param>
+        /// <param name="ogImageUrl">This language’s own share image (http(s)). Unset &#x3D; the page’s..</param>
+        /// <param name="ogImageAlt">This language’s share image alt text..</param>
+        public TranslationsSaveRequestProfileOverrides(string displayName = default, string bio = default, TranslationsSaveRequestProfileOverridesLabels labels = default, string ogImageUrl = default, string ogImageAlt = default)
         {
             this.DisplayName = displayName;
             this.Bio = bio;
+            this.Labels = labels;
+            this.OgImageUrl = ogImageUrl;
+            this.OgImageAlt = ogImageAlt;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -55,6 +61,26 @@ namespace LinkyHub.Model
         /// </summary>
         [DataMember(Name = "bio", EmitDefaultValue = false)]
         public string Bio { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Labels
+        /// </summary>
+        [DataMember(Name = "labels", EmitDefaultValue = false)]
+        public TranslationsSaveRequestProfileOverridesLabels Labels { get; set; }
+
+        /// <summary>
+        /// This language’s own share image (http(s)). Unset &#x3D; the page’s.
+        /// </summary>
+        /// <value>This language’s own share image (http(s)). Unset &#x3D; the page’s.</value>
+        [DataMember(Name = "ogImageUrl", EmitDefaultValue = false)]
+        public string OgImageUrl { get; set; }
+
+        /// <summary>
+        /// This language’s share image alt text.
+        /// </summary>
+        /// <value>This language’s share image alt text.</value>
+        [DataMember(Name = "ogImageAlt", EmitDefaultValue = false)]
+        public string OgImageAlt { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -72,6 +98,9 @@ namespace LinkyHub.Model
             sb.Append("class TranslationsSaveRequestProfileOverrides {\n");
             sb.Append("  DisplayName: ").Append(DisplayName).Append("\n");
             sb.Append("  Bio: ").Append(Bio).Append("\n");
+            sb.Append("  Labels: ").Append(Labels).Append("\n");
+            sb.Append("  OgImageUrl: ").Append(OgImageUrl).Append("\n");
+            sb.Append("  OgImageAlt: ").Append(OgImageAlt).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -103,6 +132,18 @@ namespace LinkyHub.Model
             if (this.Bio != null && this.Bio.Length > 500)
             {
                 yield return new ValidationResult("Invalid value for Bio, length must be less than 500.", new [] { "Bio" });
+            }
+
+            // OgImageUrl (string) maxLength
+            if (this.OgImageUrl != null && this.OgImageUrl.Length > 2000)
+            {
+                yield return new ValidationResult("Invalid value for OgImageUrl, length must be less than 2000.", new [] { "OgImageUrl" });
+            }
+
+            // OgImageAlt (string) maxLength
+            if (this.OgImageAlt != null && this.OgImageAlt.Length > 200)
+            {
+                yield return new ValidationResult("Invalid value for OgImageAlt, length must be less than 200.", new [] { "OgImageAlt" });
             }
 
             yield break;

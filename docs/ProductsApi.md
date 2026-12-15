@@ -6,7 +6,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 |--------|--------------|-------------|
 | [**ProductsCreate**](ProductsApi.md#productscreate) | **POST** /products | Create a product, and the block that sells it, with optional images and variants. Live immediately. An optional Idempotency-Key header makes a retry return the first product (kept 24 hours). |
 | [**ProductsDelete**](ProductsApi.md#productsdelete) | **DELETE** /products/{productId} | Delete a product that has never sold, and its block. Sold products can only be deactivated. |
-| [**ProductsFilesAdd**](ProductsApi.md#productsfilesadd) | **POST** /products/{productId}/files | Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;). |
+| [**ProductsFilesAdd**](ProductsApi.md#productsfilesadd) | **POST** /products/{productId}/files | Attach a file buyers receive after paying (multipart, part \&quot;file\&quot;; ≤500 MB). |
 | [**ProductsFilesDelete**](ProductsApi.md#productsfilesdelete) | **DELETE** /products/{productId}/files/{assetId} | Remove a delivered file. Buyers who already downloaded it keep their copy. |
 | [**ProductsGet**](ProductsApi.md#productsget) | **GET** /products/{productId} | One product in full, with its images and variants. |
 | [**ProductsList**](ProductsApi.md#productslist) | **GET** /products | Products, newest first, with prices, images, variants, stock and sales. Paginated. |
@@ -219,7 +219,7 @@ catch (ApiException e)
 # **ProductsFilesAdd**
 > Object ProductsFilesAdd (string productId, string file, string? idempotencyKey = null)
 
-Attach a file buyers receive after paying (multipart, part \"file\").
+Attach a file buyers receive after paying (multipart, part \"file\"; ≤500 MB).
 
 ### Example
 ```csharp
@@ -253,7 +253,7 @@ namespace Example
 
             try
             {
-                // Attach a file buyers receive after paying (multipart, part \"file\").
+                // Attach a file buyers receive after paying (multipart, part \"file\"; ≤500 MB).
                 Object result = apiInstance.ProductsFilesAdd(productId, file, idempotencyKey);
                 Debug.WriteLine(result);
             }
@@ -274,7 +274,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Attach a file buyers receive after paying (multipart, part \"file\").
+    // Attach a file buyers receive after paying (multipart, part \"file\"; ≤500 MB).
     ApiResponse<Object> response = apiInstance.ProductsFilesAddWithHttpInfo(productId, file, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);

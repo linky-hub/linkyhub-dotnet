@@ -44,7 +44,8 @@ namespace LinkyHub.Model
         /// Initializes a new instance of the <see cref="PixelsSetRequest" /> class.
         /// </summary>
         /// <param name="pixelId">pixelId (required).</param>
-        public PixelsSetRequest(string pixelId = default)
+        /// <param name="extra">Provider fields (see pixels.list &#x60;fields&#x60;) and &#x60;category&#x60;: analytics | marketing..</param>
+        public PixelsSetRequest(string pixelId = default, Dictionary<string, string> extra = default)
         {
             // to ensure "pixelId" is required (not null)
             if (pixelId == null)
@@ -52,6 +53,7 @@ namespace LinkyHub.Model
                 throw new ArgumentNullException("pixelId is a required property for PixelsSetRequest and cannot be null");
             }
             this.PixelId = pixelId;
+            this.Extra = extra;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
 
@@ -60,6 +62,13 @@ namespace LinkyHub.Model
         /// </summary>
         [DataMember(Name = "pixelId", IsRequired = true, EmitDefaultValue = true)]
         public string PixelId { get; set; }
+
+        /// <summary>
+        /// Provider fields (see pixels.list &#x60;fields&#x60;) and &#x60;category&#x60;: analytics | marketing.
+        /// </summary>
+        /// <value>Provider fields (see pixels.list &#x60;fields&#x60;) and &#x60;category&#x60;: analytics | marketing.</value>
+        [DataMember(Name = "extra", EmitDefaultValue = false)]
+        public Dictionary<string, string> Extra { get; set; }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -76,6 +85,7 @@ namespace LinkyHub.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class PixelsSetRequest {\n");
             sb.Append("  PixelId: ").Append(PixelId).Append("\n");
+            sb.Append("  Extra: ").Append(Extra).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -98,9 +108,9 @@ namespace LinkyHub.Model
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // PixelId (string) maxLength
-            if (this.PixelId != null && this.PixelId.Length > 64)
+            if (this.PixelId != null && this.PixelId.Length > 96)
             {
-                yield return new ValidationResult("Invalid value for PixelId, length must be less than 64.", new [] { "PixelId" });
+                yield return new ValidationResult("Invalid value for PixelId, length must be less than 96.", new [] { "PixelId" });
             }
 
             yield break;

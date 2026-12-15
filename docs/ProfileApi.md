@@ -5,7 +5,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
 | [**ProfileAvatarDelete**](ProfileApi.md#profileavatardelete) | **DELETE** /me/avatar | Remove the avatar. |
-| [**ProfileAvatarUpload**](ProfileApi.md#profileavatarupload) | **POST** /me/avatar | Replace the avatar (multipart, part \&quot;file\&quot;). |
+| [**ProfileAvatarUpload**](ProfileApi.md#profileavatarupload) | **POST** /me/avatar | Replace the avatar (multipart, part \&quot;file\&quot;; ≤8 MB; 10 avatar uploads an hour). |
 | [**ProfileGet**](ProfileApi.md#profileget) | **GET** /me | The creator this token acts for: id, username, display name, avatar and public URL. Never their email. |
 | [**ProfileSettingsGet**](ProfileApi.md#profilesettingsget) | **GET** /me/settings | Everything on the settings screen except sign-in: profile, social links, timezone, language and plan. |
 | [**ProfileSettingsUpdate**](ProfileApi.md#profilesettingsupdate) | **PATCH** /me/settings | Change the timezone or language. Name, bio and social links are PATCH /me. |
@@ -116,7 +116,7 @@ catch (ApiException e)
 # **ProfileAvatarUpload**
 > Object ProfileAvatarUpload (string file, string? idempotencyKey = null)
 
-Replace the avatar (multipart, part \"file\").
+Replace the avatar (multipart, part \"file\"; ≤8 MB; 10 avatar uploads an hour).
 
 ### Example
 ```csharp
@@ -149,7 +149,7 @@ namespace Example
 
             try
             {
-                // Replace the avatar (multipart, part \"file\").
+                // Replace the avatar (multipart, part \"file\"; ≤8 MB; 10 avatar uploads an hour).
                 Object result = apiInstance.ProfileAvatarUpload(file, idempotencyKey);
                 Debug.WriteLine(result);
             }
@@ -170,7 +170,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // Replace the avatar (multipart, part \"file\").
+    // Replace the avatar (multipart, part \"file\"; ≤8 MB; 10 avatar uploads an hour).
     ApiResponse<Object> response = apiInstance.ProfileAvatarUploadWithHttpInfo(file, idempotencyKey);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);

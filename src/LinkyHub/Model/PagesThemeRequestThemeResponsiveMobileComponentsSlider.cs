@@ -38,9 +38,9 @@ namespace LinkyHub.Model
         /// <param name="track">Track.</param>
         /// <param name="fill">Fill.</param>
         /// <param name="thumb">Thumb.</param>
-        /// <param name="trackHeight">Track height (px).</param>
-        /// <param name="thumbSize">Thumb size (px).</param>
-        /// <param name="thumbRadius">Thumb radius (px).</param>
+        /// <param name="trackHeight">Track height (px, 2 to 16).</param>
+        /// <param name="thumbSize">Thumb size (px, 8 to 32).</param>
+        /// <param name="thumbRadius">Thumb radius (px, 0 to 16).</param>
         public PagesThemeRequestThemeResponsiveMobileComponentsSlider(string track = default, string fill = default, string thumb = default, int trackHeight = default, int thumbSize = default, int thumbRadius = default)
         {
             this.Track = track;
@@ -74,23 +74,23 @@ namespace LinkyHub.Model
         public string Thumb { get; set; }
 
         /// <summary>
-        /// Track height (px)
+        /// Track height (px, 2 to 16)
         /// </summary>
-        /// <value>Track height (px)</value>
+        /// <value>Track height (px, 2 to 16)</value>
         [DataMember(Name = "trackHeight", EmitDefaultValue = false)]
         public int TrackHeight { get; set; }
 
         /// <summary>
-        /// Thumb size (px)
+        /// Thumb size (px, 8 to 32)
         /// </summary>
-        /// <value>Thumb size (px)</value>
+        /// <value>Thumb size (px, 8 to 32)</value>
         [DataMember(Name = "thumbSize", EmitDefaultValue = false)]
         public int ThumbSize { get; set; }
 
         /// <summary>
-        /// Thumb radius (px)
+        /// Thumb radius (px, 0 to 16)
         /// </summary>
-        /// <value>Thumb radius (px)</value>
+        /// <value>Thumb radius (px, 0 to 16)</value>
         [DataMember(Name = "thumbRadius", EmitDefaultValue = false)]
         public int ThumbRadius { get; set; }
 
@@ -135,6 +135,51 @@ namespace LinkyHub.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Track (string) maxLength
+            if (this.Track != null && this.Track.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for Track, length must be less than 120.", new [] { "Track" });
+            }
+
+            if (this.Track != null) {
+                // Track (string) pattern
+                Regex regexTrack = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexTrack.Match(this.Track).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Track, must match a pattern of " + regexTrack, new [] { "Track" });
+                }
+            }
+
+            // Fill (string) maxLength
+            if (this.Fill != null && this.Fill.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for Fill, length must be less than 120.", new [] { "Fill" });
+            }
+
+            if (this.Fill != null) {
+                // Fill (string) pattern
+                Regex regexFill = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexFill.Match(this.Fill).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Fill, must match a pattern of " + regexFill, new [] { "Fill" });
+                }
+            }
+
+            // Thumb (string) maxLength
+            if (this.Thumb != null && this.Thumb.Length > 120)
+            {
+                yield return new ValidationResult("Invalid value for Thumb, length must be less than 120.", new [] { "Thumb" });
+            }
+
+            if (this.Thumb != null) {
+                // Thumb (string) pattern
+                Regex regexThumb = new Regex(@"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-/,\s]*\))?)$", RegexOptions.CultureInvariant);
+                if (!regexThumb.Match(this.Thumb).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Thumb, must match a pattern of " + regexThumb, new [] { "Thumb" });
+                }
+            }
+
             // TrackHeight (int) maximum
             if (this.TrackHeight > (int)16)
             {
